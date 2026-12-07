@@ -41,7 +41,7 @@
     var track = document.createElement('div'); track.className = 'nzmp-track'; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Carousel'); track.tabIndex = 0;
     cards.forEach(function (c, i) {
       var slot = document.createElement('div'); slot.className = 'nzmp-slot'; slot.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
-      c.removeAttribute('style'); c.classList.remove('swiper-slide'); slot.appendChild(c); track.appendChild(slot);
+      c.removeAttribute('style'); c.classList.remove('swiper-slide'); if (/\d+\s*Day\s*\/\s*\d+\s*Night/i.test(c.textContent)) slot.classList.add('nzmp-pkg'); slot.appendChild(c); track.appendChild(slot);
     });
     var bar = document.createElement('div'); bar.className = 'nzmp-bar';
     bar.innerHTML = '<button type="button" class="nzmp-btn" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
