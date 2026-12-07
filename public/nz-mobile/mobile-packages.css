@@ -9,6 +9,12 @@
   .nzmp-track:focus-visible { outline: 3px solid #EA9216; outline-offset: -3px; }
   .nzmp-slot { flex: 0 0 86%; max-width: 86%; scroll-snap-align: start; min-width: 0; }
   .nzmp-slot > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+  /* uniform boxes: every card fills the whole slot (the tallest card sets the height) and its last row (buttons) sits at the bottom */
+  .nzmp-slot { display: flex; }
+  .nzmp-slot > * { display: flex !important; flex-direction: column; flex: 1 1 auto; min-height: 100%; }
+  .nzmp-slot > * > .e-con, .nzmp-slot > * > .elementor-element { flex: 1 1 auto; }
+  .nzmp-slot .e-loop-item > .e-con > .e-con-inner { flex: 1 1 auto; }
+  .nzmp-slot .e-loop-item .e-con-inner > :last-child { margin-top: auto; }
   .nzmp-bar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; padding: 0 16px; }
   .nzmp-btn {
     display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 9999px;

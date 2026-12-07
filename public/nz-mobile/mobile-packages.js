@@ -103,7 +103,17 @@
     if (document.body.classList.contains('archive')) document.querySelectorAll('main .page-content').forEach(function (pc) { build(pc, pc); });
     var row = tourTypeRow(); if (row && !row.__nzmp) { row.__nzmp = true; build({ querySelector: function () { return null; }, querySelectorAll: function () { return []; } }, row, true); }
   }
+  // all package carousels on a page share one card height (the tallest), so the boxes look the same everywhere
+  function equalize() {
+    var wraps = [].slice.call(document.querySelectorAll('.nzmp')).filter(function (w) { return w.querySelector('.e-loop-item, article') && /\d+\s*Day\s*\/\s*\d+\s*Night|\/package\//.test(w.innerHTML.slice(0, 4000)); });
+    var slots = []; wraps.forEach(function (w) { [].slice.call(w.querySelectorAll('.nzmp-slot')).forEach(function (s) { s.style.minHeight = ''; slots.push(s); }); });
+    var max = 0; slots.forEach(function (s) { max = Math.max(max, s.offsetHeight); });
+    if (max) slots.forEach(function (s) { s.style.minHeight = max + 'px'; });
+  }
+  window.addEventListener('load', function () { setTimeout(equalize, 1500); });
+  window.addEventListener('resize', function () { clearTimeout(equalize.t); equalize.t = setTimeout(equalize, 250); });
+
   var tries = 0;
-  function start() { run(); if (++tries < 6) setTimeout(run, 500 * tries); }
+  function start() { run(); if (++tries < 6) setTimeout(function () { run(); equalize(); }, 500 * tries); }
   if (document.readyState === 'complete') setTimeout(start, 400); else window.addEventListener('load', function () { setTimeout(start, 400); });
 })();
