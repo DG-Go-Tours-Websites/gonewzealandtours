@@ -10,3 +10,6 @@ A minimal Laravel 12 shell that serves a 100% static copy of https://gonewzealan
 Run locally: `php artisan serve --port=8010` then open http://127.0.0.1:8010/
 
 Not copied: the live site's server-side features. Forms, search and reCAPTCHA still call the live site and Google; Google Tag Manager / analytics scripts are still in the pages.
+
+After running the mirror script, also run `node scripts/source-import/fix-asset-urls.mjs` (points absolute live-site asset URLs inside CSS/JS at local paths).
+Elementor loads some bundles only at runtime (public/wp-content/plugins/elementor/assets/js/chunks/*, elementor-pro/assets/js/*.bundle.min.js); these were fetched separately.
