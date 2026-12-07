@@ -1,87 +1,605 @@
 <?php
 
-// Copied from https://goscottishtours.com/private-tours/ (2026-11-30). See selfdrive.php for the format.
-return [
-    'title' => 'Private Tours of Scotland',
-    'seo_title' => 'Private & Bespoke Scotland Vacations | Go Scottish Tours',
-    'meta_description' => 'Explore Scotland on your terms with a dedicated local guide and custom itineraries. No compromises—just your own private adventure.',
-    'sections' => [
-        ['type' => 'hero', 'image' => 'src:2026/06/hero-image-48-scaled.webp', 'eyebrow' => 'Scotland · Your Next Adventure Awaits',
-            'title' => 'Scotland’s Most', 'accent' => 'Private & Bespoke', 'title_after' => 'Vacation.',
-            'text' => 'Explore Scotland on your terms with a dedicated local guide and custom itineraries. No compromises—just your own private adventure.',
-            'trust' => ['Five-star service', 'Exclusive access', 'Personal concierge']],
-        ['type' => 'stats', 'items' => [['Excellent', 'Based on 207+ reviews'], ['Exclusive', 'Private access & experiences'], ['Personal', 'Scottish Guides'], ['Hotels', 'Hand-picked & pre-booked']],
-            'pills' => ['214 Scottish Locations', '149 Escorted Tours', '16 Personal Advisors']],
-        ['type' => 'intro', 'image' => 'src:2026/05/private-tour-img2.png', 'eyebrow' => 'The Private Collection',
-            'title' => 'Every Scotland Vacation Should', 'accent' => 'Feel Personal.',
-            'paras' => ['Custom private Scotland tours tailored to your pace. Discover Highlands, castles, and hidden gems with expert local guides.',
-                'From iconic Highland scenery and historic castles to whisky trails, scenic drives, and hidden local experiences — every itinerary is tailored for couples, families, and small groups travelling from the US and Canada.'],
-            'checks' => [['Fully Bespoke Itineraries', 'Every trip is custom-built around your interests, travel pace, and group size.'],
-                ['Handpicked stays across Scotland', 'From charming countryside inns to boutique hotels and castle stays.'],
-                ['Dedicated Local Expertise & Personal Support', 'Dedicated travel specialists helping you plan every step of your Scotland journey.']],
-            'button' => 'Start Planning Your Private Tour'],
-        ['type' => 'journeys', 'eyebrow' => 'Choose Your Travel Style', 'title' => 'Our Most Popular Ways to', 'accent' => 'Explore Scotland',
-            'text' => 'Discover Scotland your way — from private driver-guided journeys and small group adventures to fully customized itineraries designed around your interests, travel style, and schedule.',
-            'items' => [
-                ['image' => 'src:2026/06/landing-page-img1-6a207cac16a32-scaled.webp', 'title' => 'Private Chauffeur Tours', 'sub' => 'Custom Built Itinerary',
-                    'text' => 'Explore Scotland with your own local driver-guide and a flexible itinerary tailored around you.', 'list' => ['Dedicated local driver-guide', 'Flexible daily itinerary', 'Comfortable private transportation']],
-                ['image' => 'src:2026/06/landing-page-img2-6a207cab39481-scaled.webp', 'title' => 'Small Group Escorted Tours',
-                    'text' => 'Discover Scotland with like-minded travelers on expertly guided small group adventures.', 'list' => ['Expert Local Guides', 'Carefully planned itineraries', 'Authentic Scottish experiences']],
-                ['image' => 'src:2026/06/landing-page-img3-6a207caad5717-scaled.webp', 'title' => 'Private Group Departures',
-                    'text' => 'A fully personalized Scotland journey designed around your interests, dates, and travel style.', 'list' => ['Fully customized itineraries', 'Dedicated travel specialist', 'Personalized planning & support']],
-            ]],
-        ['type' => 'packages', 'eyebrow' => 'Signature Vacation', 'title' => 'Our Most-loved', 'accent' => 'Private Vacation.',
-            'text' => 'A small, considered collection — each itinerary built by hand and led by guides who know where the land speaks loudest.',
-            'packages' => ['chauffeured-signature-scotland-private', 'chauffeured-scottish-highlands-and-skye-private', 'chauffeured-signature-scotland-at-leisure-private', 'chauffeured-best-of-scotland-at-leisure-private', 'chauffeured-best-of-scotland-private', 'chauffeured-essential-scotland-express-private']],
-        ['type' => 'custom', 'eyebrow' => 'Your private Scotland, your way', 'title' => 'Want a Fully Customized', 'accent' => 'Private Tour of Scotland?',
-            'text' => 'We create fully personalized private Scotland experiences built around your interests, travel style, and dates — from Highland castle stays and whisky tastings to dramatic Isle of Skye drives and hidden local gems.',
-            'button' => 'Build My Custom Tour'],
-        ['type' => 'why', 'image' => 'src:2026/06/THE-GO-SCOTTISH-TOURS-DIFFERENCE.webp', 'eyebrow' => 'The Private Difference',
-            'title' => 'Scotland Vacation,', 'accent' => 'Designed Around You.', 'kicker' => 'Personal & Flexible',
-            'lead' => 'Every trip is thoughtfully tailored to your travel style, interests, and pace — never pulled from a rigid, one-size-fits-all itinerary.',
-            'paras' => ['For travelers from the US and Canada looking for a more personal way to experience Scotland, our private tours include:'],
-            'list' => ['Dedicated specialist — A real Scotland expert guiding your journey from first inquiry to homecoming.',
-                'Handpicked stays across Scotland — Carefully chosen hotels, inns, lodges, and castle stays full of comfort and character.',
-                'Meaningful local experiences — Whisky tastings, Highland drives, historic castles, and hidden gems.'],
-            'after' => [['Stress-free from start to finish', 'We take care of the details before you arrive — from accommodations and sightseeing to restaurant recommendations, local guides, and seamless day-to-day planning — so you can simply enjoy Scotland at your own pace.']],
-            'button' => 'Experience Scotland Your Way'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Private Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
-            'text' => 'Your Scotland, designed entirely around you. Your own private guide, your own pace, your own itinerary—no fixed schedules, no other travelers, just an experience shaped completely to you.',
-            'us' => [['Designed Around You', 'Every detail built from a blank page to match your interests and pace'], ['Your Private Guide', 'A born-and-raised Scottish driver-guide dedicated to your party alone'],
-                ['Exclusive Access', 'Private estates, after-hours visits, and doors closed to the public'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
-            'diy' => [['Endless Research', 'Hours lost piecing together routes, stays, and logistics'], ['Fixed & Rigid', 'Locked into set schedules with no room to change your mind'],
-                ['Every Detail on You', 'Driving, directions, bookings—all your responsibility'], ['Hidden Costs', 'Surprise fees, dead ends, and no one to call for help']]],
-        ['type' => 'faq', 'items' => [
-            ['What can we expect from a private Scotland tour?', 'Everything you need for a seamless, worry-free trip: a private vehicle with your own dedicated driver-guide, handpicked hotels, daily breakfasts, all entrance fees to castles and attractions, and exclusive experiences like private whisky tastings. No surprise add-ons—just one clear price and a journey shaped entirely around you.'],
-            ['Is the price all-inclusive, or are there extras?', 'None. We believe in transparent, upfront pricing. Your quote covers accommodation, private transport, your guide, and all listed experiences. The only extras are personal spending and a few optional activities you can choose to add—clearly priced, never sprung on you later.'],
-            ['What does a private tour actually include for me?', 'It means you’re never on your own. A knowledgeable local guide travels with you from start to finish—handling the logistics, sharing the stories behind every stop, and making sure each day runs smoothly. You just relax and enjoy Scotland while an expert takes care of the rest.'],
-            ['How customizable is a private tour?', 'Completely. Your journey is built from a blank page around your interests, your pace, and your party alone. Want more time at the castles, a detour to a hidden glen, or a leisurely morning instead of an early start? Just say the word—your guide adapts the day to you, not the other way around.'],
-            ['Who will I be travelling with?', 'Only the people you choose. Private tours are exclusively for your party—whether that’s a couple, a family, or a group of friends. You’ll have your own guide and vehicle throughout, with no strangers and no fixed group schedule. It’s your Scotland, entirely your own.'],
-        ]],
-        ['type' => 'reviews', 'eyebrow' => 'Travellers’ Words', 'title' => 'From a Quiet Few,', 'accent' => 'Exceptional Reviews.', 'items' => [
-            ['Sarah Mitchell', 'Classic Tour · Solo · USA', 'I was nervous about joining a small group as a solo traveller, but by day two we were all having dinner together every night. Our guide Alasdair knew every loch by name.'],
-            ['James & Rebecca', 'Themed Tour · Couple · UK', 'The small group size made all the difference. We weren’t herded around with 40 people on a coach — we actually had conversations, stopped where we wanted, and felt looked after.'],
-            ['David Kowalski', 'Intimate Walking · Solo · CA', 'Eleven of us, and we’ve already booked a reunion trip together next year. You don’t expect friendships from a holiday — but that’s what made this special.'],
-        ]],
-        ['type' => 'features', 'eyebrow' => 'Travellers’ Words', 'title' => 'The Scotland Experiences', 'accent' => 'We Deliver, Trip After Trip.',
-            'text' => 'Thoughtfully planned private vacation designed for comfort, flexibility, and unforgettable memories — trusted by travelers from the US and Canada.',
-            'items' => [['check', 'Personalized Travel Planning', 'Hotels, transport, meals with the group — all arranged in advance, all on one easy-to-pay invoice.'],
-                ['calendar', 'No Late Decisions', 'Set itineraries, set dates, set hotels — so you can stop planning and start packing.'],
-                ['shield', 'Fully Protected', 'Your money’s safe with us — fully bonded UK tour operator, regulated and guaranteed.'],
-                ['user', 'Real Local Guides', 'Scottish guides who grew up here — not script-readers. Every stop has their personal stories.']],
-            'button' => 'Start Planning Your Scotland Journey'],
-        ['type' => 'steps', 'eyebrow' => 'Our Process', 'title' => 'From Application', 'accent' => 'to Extraordinary.',
-            'text' => 'Three considered stages — the way every bespoke Scotland tour begins.',
-            'items' => [['Get Your Quote', 'Begin a private conversation with your dedicated journey designer about your interests, travel style, and aspirations for Scotland. We listen, we understand, we envision.'],
-                ['Curation', 'Your specialist designs every detail—handpicked hotels, exclusive experiences, scenic routes, dining, and cultural moments—all refined to match your vision and refined taste.'],
-                ['Journey', 'Arrive in Scotland and step into your private vehicle with your dedicated guide. From that moment forward, Scotland is yours alone to explore.']],
-            'button' => 'Start Your Scotland Dream Trip', 'note' => '25% deposit secures your dates · Free consultation · Cancel anytime'],
-        ['type' => 'discount', 'eyebrow' => 'Private Tour Enquiry', 'title' => 'Start Planning &', 'accent' => 'Design Your Vacation.',
-            'text' => 'Discover Scotland on a fully private, bespoke journey—designed entirely around your interests, your pace, and your party alone.',
-            'button' => 'Start Your Private Journey'],
-        ['type' => 'earlybird', 'image' => 'src:2026/06/EXCLUSIVE-2026-DEAL-scaled.webp', 'eyebrow' => 'Early-bird pricing • Now booking',
-            'title' => 'Reserve Your', 'accent' => 'Private Journey.',
-            'text' => 'Secure your dream Scotland private tour before our early-bird window closes, and experience bespoke, personalized travel for considerably less.',
-            'button' => 'Learn How to Save up to 25%', 'note' => '25% deposit secures your dates · Fully protected'],
+// Landing page copied from gonewzealandtours.com/private-tours/ (2026-12-07); generated by scripts/source-import/extract-landings-nz.mjs, then edit freely.
+return json_decode(<<<'JSON'
+{
+ "title": "Private Tours",
+ "seo_title": "Private Tours | Go New Zealand Tours",
+ "meta_description": "Experience New Zealand Exclusively With Your Own Loved Ones",
+ "sections": [
+  {
+   "type": "nzhero",
+   "lines": [
+    "PRIVATE ESCORTED TOURS OF NEW ZEALAND - YOUR TRIP, YOUR WAY"
+   ],
+   "text": [
+    "Experience New Zealand Exclusively With Your Own Loved Ones",
+    "Travel New Zealand exactly the way you want to. Explore in a premium luxury vehicle with a dedicated local driver-guide, stay in handpicked luxury lodges and boutique accommodations, and discover hidden corners at your own perfect pace. Kiwi-owned. Local experts. Effortless from start to finish."
+   ],
+   "image": "src:2026/05/hero-image-private-scaled.webp"
+  },
+  {
+   "type": "nzstats",
+   "items": [
+    [
+     "15000+",
+     "Small-Group Travelers"
     ],
-];
+    [
+     "100%",
+     "Customizable Itineraries"
+    ],
+    [
+     "4.9/5.0",
+     "Average Rating"
+    ],
+    [
+     "98%",
+     "Would Recommend"
+    ],
+    [
+     "15000+",
+     "Satisfied Travelers"
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "THE GO NEW ZEALAND DIFFERENCE",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Why Choose a Private Escorted Tour With Us",
+     "Our private escorted tours are built around one principle: total freedom. You’ll move through New Zealand with ease, luxury, and the exclusive company of your own chosen travel companions."
+    ],
+    [
+     "Exclusive to You",
+     "No sharing your vehicle with strangers. Enjoy real conversations, inside jokes, and ultimate privacy with your family or friends."
+    ],
+    [
+     "No Driving. No Stress.",
+     "Travel in a premium touring vehicle with a dedicated driver-guide. Just sit back, relax, and watch the breathtaking New Zealand landscapes roll past your window without worrying about driving on the left."
+    ],
+    [
+     "Luxury & Boutique Stays",
+     "From world-renowned luxury lodges to character-filled boutique estates, we secure the finest accommodations tailored to your group’s unique taste and comfort."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Your Personal Local Expert",
+   "image": null,
+   "paras": [
+    "Your private Kiwi guide shares insider knowledge, Maori culture, local lore, and hidden gems customized perfectly to your preferred pace and interests."
+   ],
+   "bullets": [],
+   "button": "Get Your Custom Quote"
+  },
+  {
+   "type": "nztext",
+   "title": "Exclusive Private Getaways & Private Escorted Tour",
+   "image": "src:2026/05/Exclusive-Private-Getaways-Private-Escorted-Tours.webp",
+   "paras": [
+    "Go New Zealand Tours is a proudly Kiwi-owned company creating premium guided journeys across New Zealand.",
+    "Our local experts design seamless itineraries that combine iconic destinations with hidden gems, giving you a richer way to experience Aotearoa.",
+    "From Milford Sound’s dramatic fiords to Marlborough’s world-class vineyards, every journey is crafted for comfort, discovery, and authentic local connection."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "100% Exclusive to Your Travel Party",
+     "Enjoy complete privacy, comfort, and flexibility with a tour designed entirely around you. Travel at your own pace with no shared groups or fixed schedules."
+    ],
+    [
+     "Award-Winning Private Driver-Guides",
+     "Explore with expert local guides who bring every stop to life. Expect insight, stories, and hidden gems along the way."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Hand-Crafted Bespoke Itineraries",
+   "image": null,
+   "paras": [
+    "Every journey is tailored to your interests, pace, and travel style. Experience a trip designed entirely around you."
+   ],
+   "bullets": [],
+   "button": "Get Instant Quote"
+  },
+  {
+   "type": "nztext",
+   "title": "Our Most-Loved Private Journeys",
+   "image": null,
+   "paras": [
+    "Every detail handled. Every stop tailored. Experience New Zealand the way locals do, at the exact pace you desire."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Private Escorted Tours",
+   "image": null,
+   "paras": [
+    "Custom Built Itinerary",
+    "Travel in premium comfort with your own dedicated driver-guide following our expertly optimized routes. Perfect for couples, families, or small groups seeking personalized attention without the stress of planning from scratch.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question"
+   ],
+   "bullets": [
+    "Expert Local Guides",
+    "Smooth & Hassle-Free Journey",
+    "Flexible Daily Schedule"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Small Group Escorted",
+   "image": null,
+   "paras": [
+    "Custom Built Itinerary",
+    "Travel with like-minded explorers on expertly guided journeys through the breathtaking landscapes of Aotearoa. Enjoy a more personal and engaging experience as you discover New Zealand’s highlights and hidden gems.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question"
+   ],
+   "bullets": [
+    "Expert Local Guides",
+    "Handpicked Boutique Stays",
+    "Authentic Local Experiences"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Custom Private Tours",
+   "image": null,
+   "paras": [
+    "Custom Built Itinerary",
+    "Your trip, your way. Tailor every detail of your journey with a dedicated specialist to create a one-of-a-kind, 100% bespoke New Zealand adventure just for your group.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question",
+    "SPRING & EARLY SUMMER SPECIALS",
+    "Spring Private Escorted Tours — Blooming Landscapes, Perfect Touring Weather",
+    "Experience snow-capped peaks and blooming valleys with warming weather and fewer crowds. It is the perfect season for a relaxed, private escorted journey across New Zealand."
+   ],
+   "bullets": [
+    "100% Customizable",
+    "Personal Travel Concierge",
+    "Seamless Logistics & Support"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "September - December",
+   "image": null,
+   "paras": [
+    "Spring & Early Summer"
+   ],
+   "bullets": [],
+   "button": "Start Planning My Tour"
+  },
+  {
+   "type": "nztext",
+   "title": "Our Most-Loved Private Journeys",
+   "image": null,
+   "paras": [
+    "Every detail handled. Every stop tailored. Experience New Zealand the way locals do, at the exact pace you desire."
+   ],
+   "bullets": [
+    "231 reviews"
+   ]
+  },
+  {
+   "type": "nzpackages",
+   "packages": [
+    "legends-of-the-long-white-cloud-a-14-day-self-drive-journey",
+    "12-day-north-south-island-highlights",
+    "south-island-signature-circuit",
+    "pure-south-island-discovery",
+    "southern-alps-signature-journey",
+    "majestic-south-10-day-highlights-of-the-south-island-self-drive"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Can't Find the Perfect Tour?",
+   "image": null,
+   "paras": [
+    "We create fully customized New Zealand experiences tailored to your travel style, interests, dates, and group size. Whether you want scenic road trips, luxury escapes, golf tours, family adventures, or hidden local gems — we'll build the perfect itinerary for you.",
+    "Build my custom tour",
+    "talk to a travel expert"
+   ],
+   "bullets": [
+    "Kiwi Owned",
+    "Local Experts",
+    "7 Days Support",
+    "Flexible Planning"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "QUEENSTOWN",
+   "image": null,
+   "paras": [
+    "Experience the ultimate alpine escape, blending breathtaking mountain scenery with exclusive wine tastings and handpicked luxury lodge retreats.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MILFORD SOUND",
+   "image": null,
+   "paras": [
+    "Marvel at majestic fiords and cascading waterfalls in complete comfort. We time your visit perfectly to avoid the rushed tourist crowds.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "ROTORUA",
+   "image": null,
+   "paras": [
+    "Immerse yourself in bubbling geothermal wonders and authentic Maori culture with the exclusive insights of your own dedicated local guide.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MARLBOROUGH",
+   "image": null,
+   "paras": [
+    "Wind through world-class vineyards at your own perfect pace, savoring acclaimed Sauvignon Blancs and gourmet culinary delights.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "AORAKI / MOUNT COOK",
+   "image": null,
+   "paras": [
+    "Gaze upon New Zealand's highest peaks and dazzling starry night skies from the serene comfort of an exclusive alpine haven.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "BAY OF ISLANDS",
+   "image": null,
+   "paras": [
+    "Sail through pristine sub-tropical waters and uncover rich maritime history on a completely relaxed, privately guided coastal journey.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "WAIHEKE ISLAND",
+   "image": null,
+   "paras": [
+    "Escape to a boutique island paradise just a short ferry ride from Auckland, renowned for its pristine beaches, olive groves, and premium wineries.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nzreviews",
+   "title": "What Our Travelers Say",
+   "items": []
+  },
+  {
+   "type": "nztext",
+   "title": "What Makes Private Travel With Us So Easy",
+   "image": null,
+   "paras": [
+    "Travel New Zealand without the worry. Go New Zealand Tours handles the details, locks in VIP access, and expertly arranges everything from premium transportation to luxury lodges—so you can focus on the moments that make the journey unforgettable."
+   ],
+   "bullets": [
+    "15,000+ Satisfied Travelers"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "With Go New Zealand Tours",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Bespoke Expert Planning:",
+     "Carefully crafted, 100% tailored itineraries designed by local Kiwi specialists."
+    ],
+    [
+     "VIP Insider Access:",
+     "Private guides, priority entry, and exclusive local partnerships to skip the crowds."
+    ],
+    [
+     "Transparent Pricing:",
+     "Fast, upfront quotes with no hidden surprises or extra fees."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Total Exclusivity:",
+   "image": null,
+   "paras": [
+    "A premium touring vehicle dedicated entirely to your chosen travel companions.",
+    "Start Your Journey Now"
+   ],
+   "bullets": [
+    "Common DIY Challenges"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Doing it Yourself",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Overwhelming Logistics:",
+     "Endless planning for routes, stays, and travel across both islands."
+    ],
+    [
+     "No Priority Access:",
+     "Long waits or missed bookings for top experiences."
+    ],
+    [
+     "Stressful Navigation:",
+     "Challenging drives on narrow, unfamiliar left-side roads."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Limited Connections:",
+   "image": null,
+   "paras": [
+    "Fewer local insights, hidden gems, and cultural experiences.",
+    "Let Us Handle It Instead"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Frequently Asked Questions (FAQ)",
+   "image": null,
+   "paras": [
+    "Do I have to do any driving?",
+    "Not at all! This is a completely stress-free experience. Your private escorted tour includes a dedicated, professional Kiwi driver-guide. You can sit back, relax, and take in the stunning landscapes without ever worrying about navigating or driving on the left side of the road.",
+    "How physically demanding are these tours?",
+    "Every journey is 100% tailored to your preferences. Whether you enjoy rigorous alpine day-hikes, leisurely strolls through botanical gardens, or simply taking in the views from a luxury vehicle, we build the itinerary around your desired pace and comfort level.",
+    "What type of vehicles do you use?",
+    "We operate a fleet of late-model, premium touring vehicles. They are spacious and impeccably maintained, featuring ample legroom, climate control, and large viewing windows so you never miss a photo opportunity.",
+    "How far in advance should we book?",
+    "Because we secure top-tier boutique accommodations and highly sought-after driver-guides, our calendar fills quickly. We recommend booking at least 6 to 9 months in advance, especially if you plan to travel during our Spring (September – December) or Autumn (March – May) shoulder seasons.",
+    "Are flights included in the package?",
+    "International flights to and from New Zealand are not included, allowing you the flexibility to book with your preferred airline or use travel points. However, once you land, we handle all domestic logistics, airport transfers, accommodations, and guided transport.",
+    "Exclusive Offer for Group Organizers",
+    "Enjoy 37% Off Your Spot When You Book for 6 or More Guests!",
+    "Coordinating a family reunion or a memorable getaway with friends? Book your Private Escorted Tour of New Zealand today and receive 50% off your individual fare when you organize a private group of 6 or more. Let our local Kiwi team handle all the complex logistics while you simply relax and enjoy the luxury journey.",
+    "Days",
+    "Hours",
+    "Min",
+    "Sec",
+    "Promo Expired",
+    "Claim Your Group Savings"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Experiences Our Escorted Tour Guests Love",
+   "image": null,
+   "paras": [
+    "An inside look at the landscapes, culture, and unforgettable experiences that await you on our expertly tailored private journeys."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Fiordland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Milford Sound Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "West Coast",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Franz Josef Glacier Flight",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Canterbury",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "TranzAlpine Scenic Train",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Marlborough",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Private Cellar Door Tastings",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Rotorua",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Te Puia Maori Culture",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Northland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Bay of Islands Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Payments Made Simple and Secure",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Planning a trip shouldn’t mean chasing payments or dealing with unnecessary hassle. Our simple online payment system makes it easy to manage payments securely and conveniently, so everything stays organized and stress-free.",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "No More Payment Headaches",
+   "image": null,
+   "paras": [
+    "Make payments simple and stress-free with secure online processing—no chasing, no confusion, just easy transactions."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Secure &",
+   "image": null,
+   "paras": [
+    "Convenient",
+    "Fast, safe, and fully online payments designed for a smooth booking experience"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Instant Booking Confirmation",
+   "image": null,
+   "paras": [
+    "Once your booking is complete, everything is confirmed right away so you can plan with confidence."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Flexible Payment Options",
+   "image": null,
+   "paras": [
+    "Choose the payment method that suits you best, making the process easier and more accessible for everyone."
+   ],
+   "bullets": [
+    "Call Now"
+   ],
+   "button": "Get Quote Now!"
+  },
+  {
+   "type": "nztext",
+   "title": "+1 978-951-2191",
+   "image": "src:2025/09/main-logo-68c26050f2003.webp",
+   "paras": [],
+   "bullets": [
+    "Email"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "marketing@gonewzealandtours.com",
+   "image": null,
+   "paras": [],
+   "bullets": [
+    "address"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Kilroys House,",
+   "image": null,
+   "paras": [
+    "Patrick Street, Mullingar, Co. Westmeath, N91 N6CW"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Our insider knowledge of New Zealand ensures you get the best and most authentic experience possible. The Travel Butler service is personalized and tailored to each traveler and their chosen tour.",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "© 2026 GO New Zealand Tours. All rights reserved",
+   "image": null,
+   "paras": [
+    "Facebook",
+    "Instagram"
+   ],
+   "bullets": []
+  }
+ ]
+}
+JSON, true);

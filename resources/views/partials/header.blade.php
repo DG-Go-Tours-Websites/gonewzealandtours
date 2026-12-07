@@ -1,44 +1,63 @@
 @php
     // Header copied from gonewzealandtours.com (2026-11-30): transparent top bar (email, phone, "Get $1,000 off", Start Your Adventure)
     // + logo and menu (Home, Self Drive, Chauffeur Driven, Coach Tours, About) with pale-blue mega menus of photo cards.
-    $m = fn (string $stem) => \App\Models\Media::byStem($stem)?->path;
+    $m = fn (string $ref) => \App\Models\Media::bySource($ref)?->path;
+    // Menu copied from gonewzealandtours.com (2026-12-07): Home, three tour-type mega menus (a featured card + the "exclusive tours" link list),
+    // FAQS, About Us (four photo cards) and Contact Us. Package slugs are the ones the live menu lists.
     $menus = [
         'self' => ['Self Drive', route('tours.show', 'self-drive'), [
-            ['Scotland Tours', route('tours.show', 'self-drive'), 'gst-mega-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-            ['England Tours', url('/england'), 'gst-mega-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
-            ['Wales Tours', url('/wales'), 'gst-mega-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
+            ['Discover More of New Zealand', route('tours.show', 'self-drive'), 'src:2025/10/self-drive-menu.png', 'Experience New Zealand’s stunning landscapes and culture with expertly crafted guided and self-drive tours.'],
         ]],
         'chauffeur' => ['Chauffeur Driven', route('tours.show', 'chauffeur-driven'), [
-            ['Scotland Tours', route('tours.show', 'chauffeur-driven'), 'gst-mega-ch-scotland', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-            ['England Tours', url('/england-chauffeur-driven'), 'gst-mega-ch-england', 'Discover England’s timeless charm with curated tours through historic cities, royal landmarks, and picturesque countryside — crafted for comfort, culture, and unforgettable experiences.'],
-            ['Wales Tours', url('/wales-chauffeur-driven'), 'gst-mega-ch-wales', 'Explore Wales with immersive tours through its rugged coastlines, ancient castles, and charming villages — blending breathtaking scenery with rich Celtic heritage.'],
-            ['Private Escorted Tours', url('/private-escorted'), 'gst-mega-terms', 'Travel with your own private guide and driver, with every day planned around your group.'],
+            ['Private Chauffeur Tours', route('tours.show', 'chauffeur-driven'), 'src:2025/12/home-chauffuer-image-travel.webp', 'Relax and explore New Zealand effortlessly with professional drivers, tailored itineraries, and premium comfort.'],
         ]],
         'coach' => ['Coach Tours', route('tours.show', 'coach-tours'), [
-            ['Scotland and Ireland Tours', url('/scotland-and-ireland-tours'), 'gst-mega-edinburgh', 'Combine the highlights of Scotland and Ireland on one guided coach journey.'],
-            ['Scotland Tours', url('/scotland-coach-tours'), 'gst-mega-inveraray', 'Coach tours in Scotland: guided small-group journeys through the Highlands, islands and cities.'],
-        ]],
-        'about' => ['About', route('about'), [
-            ['About Us', route('about'), 'gst-mega-edinburgh', 'Welcome to GoScottishTours, your gateway to exploring Scotland’s majestic landscapes and rich heritage.'],
-            ['Meet The Team', route('team'), 'gst-mega-team', 'Meet the Scottish travel experts who’ll plan your trip.'],
-            ['Testimonial', route('testimonials'), 'gst-mega-testimonial', 'Hear from travellers who’ve experienced the magic of our tours and discovered why exploring with us is the journey of a lifetime.'],
-            ['Terms and Conditions', route('terms'), 'gst-mega-terms', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
+            ['Coach Tours', route('tours.show', 'coach-tours'), 'src:2025/10/North-Island-Tours.webp', 'Discover New Zealand’s highlights on premium coach tours designed for comfort, connection, and effortless travel across iconic destinations.'],
         ]],
     ];
-    // Coach Tours menu: link list beside the cards, as on gonewzealandtours.com (labels as written there; slug => label).
-    $coachBox = ['Explore More of Scotland with Our Exclusive Tours!', [
-        'the-emerald-highland-experience' => 'The Emerald & Highland Experience',
-        'signature-scotland-at-leisure-self-drive' => 'Signature Scotland at Leisure (14 Days)',
-        'chauffeured-charm-oxford-cotswolds-and-bath' => 'Chauffeured Charm: Oxford, Cotswolds and Bath',
-        'wonders-of-wales-a-chauffeured-journey' => 'Wonders of Wales: A Chauffeured Journey',
-        'legends-of-scotland-ireland' => 'Legends of Scotland & Ireland Package',
-        'scottish-dreamscape' => 'Scottish Dreamscape Package',
+    $boxes = [
+        'self' => ['Discover even more of New Zealand on our Exclusive Tours!', route('tours.show', 'self-drive'), [
+            'southern-splendor-5-day-south-island-highlights-self-drive' => 'Southern Splendor: 5 Day South Island Highlights Self Drive',
+            'southern-alps-signature-journey' => 'Southern Alps Signature Journey',
+            'south-island-signature-circuit' => 'South Island Signature Circuit',
+            'pure-south-island-discovery' => 'Pure South Island Discovery',
+            'majestic-south-10-day-highlights-of-the-south-island-self-drive' => 'Majestic South: 10 Day Highlights of the South Island Self Drive',
+            '12-day-north-south-island-highlights' => '12-Day North & South Island Highlights',
+            'the-northbound-journey' => 'The Northbound Journey',
+        ]],
+        'chauffeur' => ['Discover even more of New Zealand on our Exclusive Tours!', route('tours.show', 'chauffeur-driven'), [
+            'northern-horizons-chauffeur-escape' => 'Northern Horizons Chauffeur Escape',
+            'coast-to-glaciers-9-day-private-chauffeur-journey' => 'Coast to Glaciers: 9-Day Private Chauffeur Journey',
+            'north-island-chauffeur-explorer' => 'North Island Chauffeur Explorer',
+            '7-day-north-island-classic-chauffeur-experience' => '7 Day North Island Classic Chauffeur Experience',
+            'aotearoa-elegance-8-day-chauffeur-escape' => 'Aotearoa Elegance: 8-Day Chauffeur Escape',
+            'south-island-wonders-trail-12-day-chauffeured-escape' => 'South Island Wonders Trail: 12 Day Chauffeured Escape',
+            'southern-lakes-glacier-coast-10-day-private-chauffeur-journey' => 'Southern Lakes & Glacier Coast: 10-Day Private Chauffeur Journey',
+            '14-day-northbound-chauffeur-discovery' => '14 Day Northbound Chauffeur Discovery',
+        ]],
+        'coach' => ['Discover even more of New Zealand on our Exclusive Tours!', route('tours.show', 'coach-tours'), [
+            '14-day-new-zealand-scenic-explorer' => '14 Day New Zealand Scenic Explorer',
+            '9-day-north-island-discovery-tour' => '9 Day North Island Discovery Tour',
+            '10-day-south-island-scenic-discovery' => '10 Day South Island Scenic Discovery',
+            '11-day-south-island-christmas-journey' => '11 Day South Island Christmas Journey',
+            '14-day-south-island-in-depth' => '14 Day South Island In Depth',
+            '16-day-new-zealand-highlights-journey' => '16 Day New Zealand Highlights Journey',
+            '17-day-new-zealand-festive-journey' => '17 Day New Zealand Festive Journey',
+            '19-day-new-zealand-by-rail-cruise-coach' => '19 Day New Zealand by Rail, Cruise & Coach',
+        ]],
+    ];
+    $about = ['About Us', route('about'), [
+        ['Why Us', url('/why-us'), 'src:2025/09/987716c7710bb01ee32003f4188690ae924ee897.jpg', 'Choosing the right travel company makes all the difference between an ordinary trip and a lifetime experience.'],
+        ['Meet Our Team', route('team'), 'src:2025/10/GNZT-TEAM.png', 'Behind every unforgettable journey is a passionate team. Get to know the travel experts who turn your trip into a once-in-a-lifetime experience.'],
+        ['Testimonials', route('testimonials'), 'src:2025/10/Emma.webp', 'Hear from travelers whose ordinary trips became extraordinary experiences — all thanks to choosing the right travel company.'],
+        ['Blogs', route('blog.index'), 'src:2025/09/e1668b11428b37a11d19114841a8d433dc0bc0cc.jpg', 'From insider tips to inspiring stories, our blog is your gateway to unforgettable travel. Discover how the right planning makes all the difference.'],
     ]];
+    $menus['about'] = $about;
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
     // Phones/tablets: the header is always dark (see-through over a dark hero, navy after scrolling or on light pages), so the white logo
     // (Saltire shield kept, wordmark white). An uploaded logo (Site settings) is shown as uploaded.
-    $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo-white.png').'?v='.@filemtime(public_path('images/site/logo-white.png'));
-    $logoDesktop = $logo ? null : asset('images/site/logo.png').'?v='.@filemtime(public_path('images/site/logo.png')); // desktop keeps the original colours
+    $logoSrc = $logo ? $logo->url(min(480, max($logo->widths))) : asset('images/site/logo.webp').'?v='.@filemtime(public_path('images/site/logo.webp'));
+    $logoDesktop = $logo ? null : asset('images/site/logo.webp').'?v='.@filemtime(public_path('images/site/logo.webp')); // desktop keeps the original colours
     $solid = \Illuminate\Support\Facades\View::hasSection('solid_header');
     $email = $site['email'] ?? '';
     $phone = $site['phone'] ?? '';
@@ -50,25 +69,6 @@
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
         @if(! $solid) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
         :class="scrolled || mobile ? 'bg-brand-navy-dark/95 backdrop-blur shadow-lg' : 'bg-transparent'">
-    {{-- Top bar --}}
-    <div class="hidden border-b border-white/15 text-[0.78rem] text-white lg:block" x-show="!scrolled" x-transition.opacity>
-        <div class="container-x grid grid-cols-3 items-center py-2">
-            <div class="flex items-center gap-5">
-                @if($email)<a href="mailto:{{ $email }}" class="inline-flex items-center gap-2 hover:text-brand-gold"><x-icon name="mail" class="size-4"/>{{ $email }}</a>@endif
-                @if($phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="inline-flex items-center gap-2 border-l border-white/30 pl-5 hover:text-brand-gold"><x-icon name="phone" class="size-4"/>{{ $phoneDisplay }} USA/Canada</a>@endif
-            </div>
-            <div class="text-center">
-                <button type="button" class="inline-flex items-center gap-2 border-b border-white/70 pb-0.5 font-extrabold uppercase tracking-wide hover:text-brand-gold"
-                        data-title="Get $1,000 off your Scotland trip" @click="$store.modal.show({form:'header_modal', ...$el.dataset})">
-                    <x-icon name="sparkle" class="size-4"/> Get $1,000 Off
-                </button>
-            </div>
-            <div class="text-right">
-                <button type="button" class="btn btn-white btn-sm" @click="$store.modal.show()">Start Your Adventure</button>
-            </div>
-        </div>
-    </div>
-
     {{-- Logo + menu --}}
     <div class="container-x flex items-center justify-between gap-4 text-white transition-[padding] duration-300" :class="scrolled || mobile ? 'py-2.5' : 'py-4'">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }}">
@@ -78,6 +78,7 @@
         <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap text-[0.9rem] xl:text-[1.02rem]" aria-label="Main">
             <a href="{{ route('home') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
             @foreach($menus as $key => [$label, $href, $cards])
+                @if($key === 'about')<a href="{{ route('faqs') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQS</a>@endif
                 <div @mouseenter="hover('{{ $key }}')" @mouseleave="menu === '{{ $key }}' && (menu = null)">
                     <span class="inline-flex items-center" :class="menu === '{{ $key }}' && 'text-brand-gold'">
                         <a href="{{ $href }}" class="py-2 pl-2 pr-1 hover:text-brand-gold xl:pl-4">{{ $label }}</a>
@@ -89,7 +90,7 @@
                     <div id="mega-{{ $key }}" x-show="menu === '{{ $key }}'" x-cloak x-transition.opacity.duration.200ms
                          class="absolute inset-x-0 top-full whitespace-normal before:absolute before:inset-x-0 before:-top-4 before:h-4">
                         <div class="container-x">
-                            <div class="grid gap-6 bg-[#d3e6f4] p-6 text-brand-navy shadow-2xl" style="grid-template-columns: repeat({{ count($cards) === 2 ? 3 : count($cards) }}, minmax(0, 1fr))">
+                            <div class="grid gap-6 bg-[#d3e6f4] p-6 text-brand-navy shadow-2xl" style="grid-template-columns: repeat({{ count($cards) + (isset($boxes[$key]) ? 1 : 0) }}, minmax(0, 1fr))">
                                 @foreach($cards as [$title, $url, $stem, $text])
                                     <a href="{{ $url }}" class="group block min-w-0" @click="menu = null">
                                         <span class="block aspect-[16/9] overflow-hidden bg-brand-sky">
@@ -99,14 +100,15 @@
                                         <span class="mt-1 block text-[0.8rem] leading-snug text-ink-soft">{{ $text }}</span>
                                     </a>
                                 @endforeach
-                                @if($key === 'coach')
+                                @if(isset($boxes[$key]))
                                     <div class="-my-6 -mr-6 min-w-0 bg-brand-sky p-6">
-                                        <p class="text-2xl font-bold leading-tight text-brand-blue">{{ $coachBox[0] }}</p>
+                                        <p class="text-2xl font-bold leading-tight text-brand-blue">{{ $boxes[$key][0] }}</p>
                                         <ul class="mt-4 space-y-3 text-[0.95rem]">
-                                            @foreach($coachBox[1] as $slug => $t)
-                                                <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 text-ink hover:text-brand-red" @click="menu = null"><x-icon name="castle" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
+                                            @foreach($boxes[$key][2] as $slug => $t)
+                                                <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 text-ink hover:text-brand-red" @click="menu = null"><x-icon name="arrow-right" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
                                             @endforeach
                                         </ul>
+<a href="{{ $boxes[$key][1] }}" class="mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-bold uppercase tracking-wider text-brand-blue hover:text-brand-red" @click="menu = null; mobile = false">View More Packages <x-icon name="arrow-right" class="size-3.5"/></a>
                                     </div>
                                 @endif
                             </div>
@@ -159,14 +161,15 @@
                                     </a>
                                 @endforeach
                             </div>
-                            @if($key === 'coach')
+                            @if(isset($boxes[$key]))
                                 <div class="mt-3 rounded-lg bg-brand-sky-light p-4">
-                                    <p class="text-[0.95rem] font-bold leading-snug text-brand-blue">{{ $coachBox[0] }}</p>
+                                    <p class="text-[0.95rem] font-bold leading-snug text-brand-blue">{{ $boxes[$key][0] }}</p>
                                     <ul class="mt-2 text-[0.9rem]">
-                                        @foreach($coachBox[1] as $slug => $t)
-                                            <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 py-1.5" @click="mobile = false"><x-icon name="castle" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
+                                        @foreach($boxes[$key][2] as $slug => $t)
+                                            <li><a href="{{ route('packages.show', $slug) }}" class="flex items-start gap-2.5 py-1.5" @click="mobile = false"><x-icon name="arrow-right" class="mt-0.5 size-4 shrink-0 text-brand-red"/>{{ $t }}</a></li>
                                         @endforeach
                                     </ul>
+<a href="{{ $boxes[$key][1] }}" class="mt-4 inline-flex items-center gap-1.5 text-[0.85rem] font-bold uppercase tracking-wider text-brand-blue hover:text-brand-red" @click="menu = null; mobile = false">View More Packages <x-icon name="arrow-right" class="size-3.5"/></a>
                                 </div>
                             @endif
                             <a href="{{ $href }}" class="mt-3 inline-flex items-center gap-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-brand-blue" @click="mobile = false">View all {{ $label }} <x-icon name="arrow-right" class="size-3.5"/></a>

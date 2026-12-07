@@ -1,14 +1,10 @@
 {{-- 10b. PARTNERS: sister travel brands, scrolling logo strip (logos in public/images/partners) --}}
 @php
-    $partners = [
-        ['go-italia-trips', 'Go Italia Trips', 975, 256],
-        ['go-asian-tours', 'Go Asian Tours', 209, 66],
-        ['go-rail-travel', 'Go Rail Travel', 632, 147],
-        ['go-iceland-tours', 'Go Iceland Tours', 193, 72],
-        ['go-irish-tours', 'Go Irish Tours', 243, 88],
-        ['go-euro-golf', 'Go Euro Golf', 215, 54],
-        ['stagit', 'Stagit.ie', 204, 75]
-    ];
+    // The partner logos shown on gonewzealandtours.com (source uploads; names as published there)
+    $partners = collect([
+        '2025/09/Go-Irish-Tours-Logo-min-1-1-1-2-2-1.png', '2025/09/gold-logo-1-2.png', '2025/09/Go-Irish-Tours-Logo-min-1-1-1-2-1.png', '2025/09/Layer_1-3.png',
+        '2025/09/Go-Irish-Tours-Logo-min-1-1-1-2-3-1.png', '2025/09/logo.png', '2025/09/Go-Irish-Tours-Logo-min-1-1-1-2-3.png', '2026/04/grt-white.png', '2026/05/white-logo.webp',
+    ])->map(fn ($r) => \App\Models\Media::bySource('src:'.$r))->filter()->values();
 @endphp
 @php $light = $light ?? false; @endphp
 <section class="relative {{ $light ? 'bg-white text-brand-navy' : ($bg ?? 'bg-brand-navy').' text-white' }} py-14 sm:py-16" aria-labelledby="partners-title">
@@ -23,9 +19,8 @@
         <div class="marquee [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]" aria-label="Our partner travel brands">
             <div class="marquee-track items-center gap-14 pr-14" style="animation-duration: 40s">
                 @foreach([false, true] as $dup)
-                    @foreach($partners as [$file, $name, $w, $h])
-                        <img src="{{ asset('images/partners/'.$file.'.png') }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $dup ? '' : $name }}" @if($dup) aria-hidden="true" @endif
-                             loading="lazy" decoding="async" class="h-12 sm:h-14 w-auto max-w-none shrink-0 {{ $light ? 'invert opacity-75' : 'opacity-80' }} hover:opacity-100 transition">
+                    @foreach($partners as $m)
+                        <x-picture :path="$m->path" alt="" sizes="12rem" class="h-12 sm:h-14 w-auto max-w-none shrink-0 opacity-90 hover:opacity-100 transition"/>
                     @endforeach
                 @endforeach
             </div>

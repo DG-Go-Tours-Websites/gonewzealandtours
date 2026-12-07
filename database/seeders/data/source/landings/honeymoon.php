@@ -1,84 +1,461 @@
 <?php
 
-// Copied from https://goscottishtours.com/honeymoon/ (2026-11-30). See selfdrive.php for the format.
-return [
-    'title' => 'Scotland Honeymoon Tours',
-    'seo_title' => 'Scotland Honeymoon Tours | Go Scottish Tours',
-    'meta_description' => 'Extraordinary experiences for couples who believe love deserves nothing less than perfect. Find the best value Scotland honeymoon tours.',
-    'sections' => [
-        ['type' => 'hero', 'image' => 'src:2026/05/scotland-tours.webp', 'eyebrow' => 'Scotland · Your Perfect Honeymoon Awaits',
-            'title' => 'Find the best value', 'accent' => 'Scotland Honeymoon Tours.',
-            'text' => 'Extraordinary experiences for couples who believe love deserves nothing less than perfect.',
-            'trust' => ['4.9 · 207+ reviews', 'Fully protected', 'Local Scottish experts']],
-        ['type' => 'intro', 'image' => 'src:2026/05/honeymoon.webp', 'image2' => 'src:2026/05/honeymoon-1.webp', 'eyebrow' => 'Born in Scotland. Designed for romance.',
-            'title' => 'Your Love Story, Set Against the', 'accent' => 'Scottish Highlands.',
-            'paras' => ['Imagine waking up in a luxury historic castle, exploring mist-draped glens hand-in-hand, and toasting to your future with rare single malt by a roaring fire. Scotland isn’t just a destination—it’s a cinematic backdrop made for your honeymoon.',
-                'As local Scottish experts, we know the romantic hidden gems the guidebooks miss. We handle every detail, reservation, and special touch so you can focus entirely on each other. No stress, just unforgettable moments flawlessly executed.'],
-            'button' => 'Get Instant Quote'],
-        ['type' => 'stats', 'image' => 'src:2026/05/honeymoon-9.webp', 'items' => [['Excellent', 'Based on 207+ reviews'], ['4.9 Star', 'Rated on Google'], ['Local', 'Scottish Guides'], ['7 Days', 'a Week Support']],
-            'pills' => ['214 Scottish Locations', '149 Honeymoon Tours', '16 Personal Advisors']],
-        ['type' => 'discount', 'eyebrow' => 'Honeymoon Discount', 'title' => 'Start planning &', 'accent' => 'claim your discount.',
-            'text' => 'Celebrate your love story in the most romantic country on earth. Whether you’re planning an intimate Highland escape or a grand Scottish adventure for two, every detail is thoughtfully arranged so you can simply enjoy every precious moment together.',
-            'button' => 'Claim Your Discount'],
-        ['type' => 'packages', 'eyebrow' => 'Where every road leads to romance.', 'title' => 'Hand-Picked Journeys for', 'accent' => 'the Two of You.',
-            'text' => 'Every package is a private, perfectly paced journey through Scotland’s most breathtaking corners — castle nights, Highland drives, and loch-side mornings included. You choose the experience. We handle everything else.',
-            'packages' => ['chauffeured-signature-scotland-private', 'chauffeured-scottish-highlands-and-skye-private', 'chauffeured-signature-scotland-at-leisure-private', 'chauffeured-best-of-scotland-at-leisure-private', 'chauffeured-best-of-scotland-private', 'chauffeured-essential-scotland-express-private']],
-        ['type' => 'custom', 'eyebrow' => 'Your perfect Scottish honeymoon', 'title' => 'Dreaming of a Fully Customized', 'accent' => 'Scottish Honeymoon?',
-            'text' => 'We create fully personalized honeymoon experiences built around the two of you — from romantic Highland castle stays and intimate whisky tastings to dramatic Isle of Skye drives and hidden local gems.',
-            'button' => 'Build My Custom Tour'],
-        ['type' => 'features', 'eyebrow' => 'Travel Scotland in Pure Romance', 'title' => 'Seamless. Intimate.', 'accent' => 'Unforgettable.',
-            'text' => 'Experience Scotland through a honeymoon journey designed entirely around the two of you. From breathtaking Highland landscapes and scenic castle drives to handpicked romantic stays, every detail is thoughtfully arranged so you can focus on what truly matters — creating unforgettable memories together.',
-            'items' => [['heart', 'Designed Around Your Love Story', 'Custom journeys built around your style and dream experiences.'],
-                ['shield', 'Private & Stress-Free Travel', 'Smooth, seamless travel with every detail carefully handled for you.'],
-                ['pin', 'Fully Planned by Scotland Experts', 'Routes, stays, and experiences carefully arranged before you arrive.'],
-                ['home', 'Romantic Stays You’ll Never Forget', 'Cozy luxury lodges and boutique stays chosen for romance and comfort.']],
-            'button' => 'Plan Your Romantic Scotland Journey'],
-        ['type' => 'why', 'image' => 'src:2026/06/hero-image-scaled.webp', 'eyebrow' => 'The Go Scottish Difference',
-            'title' => 'Why Newlyweds', 'accent' => 'Keep Choosing Us.', 'kicker' => 'Designed for Romance & Togetherness',
-            'lead' => 'Built for the most important trip you will ever take together.',
-            'paras' => ['Your honeymoon happens once. Every couple that travels with us knows their journey was designed with one single purpose — to exceed every expectation, remove every worry, and give you the space to simply fall deeper in love with each other and this breathtaking country.'],
-            'list' => ['Built entirely for two — private, personal, never shared with strangers.',
-                'Planning from across the Atlantic? Every detail handled before you land.',
-                'No generic itineraries — your pace, your romance, your Scotland.'],
-            'button' => 'Start Planning Our Honeymoon'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Honeymoon Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
-            'text' => 'Begin your forever with a journey made for two. We handle every detail—private transport, romantic stays, and unforgettable moments—so you can simply be present with each other and fall in love with Scotland together.',
-            'us' => [['Designed for Two', 'A bespoke romantic journey shaped entirely around you as a couple'], ['Effortlessly Handled', 'Every detail arranged in advance—just arrive and savor the moment'],
-                ['Unforgettable Settings', 'Private castle stays, candlelit dinners, and breathtaking Highland views'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
-            'diy' => [['Endless Research', 'Precious time lost piecing together routes, stays, and logistics'], ['Stress, Not Romance', 'Driving, directions, and bookings instead of being present together'],
-                ['Missed Moments', 'No insider access to the most romantic settings and hidden gems'], ['Hidden Costs', 'Surprise fees, dead ends, and no one to call for help']]],
-        ['type' => 'faq', 'items' => [
-            ['What’s included in your Scotland honeymoon tours?', 'Everything you need for a seamless, romantic escape: a private vehicle with your own dedicated driver-guide, handpicked romantic stays, daily breakfasts, all entrance fees to castles and attractions, and special touches like private whisky tastings and candlelit dinners. No surprise add-ons—just one clear price and a journey made entirely for the two of you.'],
-            ['Are there any hidden fees or extra costs?', 'None. We believe in transparent, upfront pricing. Your quote covers accommodation, private transport, your guide, and all listed experiences. The only extras are personal spending and a few optional romantic add-ons you can choose—clearly priced, never sprung on you later.'],
-            ['Can you make our honeymoon extra special?', 'That’s our favorite thing to do. From a bottle of champagne waiting in your suite to a private castle stay, a couples’ whisky tasting, or a surprise stop at a breathtaking viewpoint—just share what would make it magical and we’ll weave it into your journey. This is a once-in-a-lifetime trip, and we treat it that way'],
-            ['Will we have privacy, or are we with a group?', 'It’s just the two of you. Your honeymoon is completely private—your own guide, your own vehicle, and an itinerary built around your pace and your romance. No strangers, no fixed schedules, no early-morning wake-up calls unless you want them. Sleep in, linger over dinner, and travel entirely on your own terms.'],
-            ['Can you tailor the trip to our interests and pace?', 'Absolutely. Whether you dream of misty Highland hikes, cozy whisky bars, dramatic castles, or simply slow mornings and scenic drives, every detail is shaped around what the two of you love. Want a relaxed, indulgent pace? Done. This is your honeymoon—we design it entirely around you.'],
-        ]],
-        ['type' => 'journeys', 'eyebrow' => 'Choose Honeymoon Journey', 'title' => 'Three ways to experience Scotland', 'accent' => 'as newlyweds.',
-            'text' => 'From intimate Highland escapes to grand castle-to-coast adventures, each journey designed to make every moment together unforgettable.',
-            'items' => [
-                ['image' => 'src:2026/05/honeymoon-5.webp', 'title' => 'Private Castle & Estate Journeys', 'sub' => 'Your Own Scottish Castle. Your Own Love Story', 'best' => 'Newlyweds · Anniversary',
-                    'text' => 'Sleep where royalty once slept and wake up to breathtaking Highland views every morning. The most romantic and sought-after honeymoon experience in all of Scotland.', 'list' => ['Private Castle Accommodation', 'Dedicated Chauffeur-Guide', 'Candlelit Dining Experiences']],
-                ['image' => 'src:2026/05/honeymoon-6.webp', 'title' => 'Self-Drive Highland Adventure', 'sub' => 'The Open Road. Just the Two of You.', 'best' => 'Explorers · Nature lovers',
-                    'text' => 'Pick your pace, choose your stops, and discover Scotland on your own terms. No schedules, no crowds — just breathtaking roads to places most tourists never find.', 'list' => ['Curated Self-Drive Itinerary', 'Handpicked Romantic Stopovers', '24/7 Local Support Line']],
-                ['image' => 'src:2026/05/honeymoon-8.webp', 'title' => 'Bespoke Romantic Journeys', 'sub' => 'Every Moment Designed Around the Two of You.', 'best' => 'Couples who want it all',
-                    'text' => 'From whisky tastings at private distilleries to surprise sunset picnics in the Highlands — a fully customised honeymoon built around your love story, with nothing left to chance.', 'list' => ['Fully Tailored Itinerary', 'Surprise Romantic Experiences', '24/7 Personal Concierge']],
-            ]],
-        ['type' => 'reviews', 'eyebrow' => 'Honeymoon Reviews', 'title' => 'From couples who experienced', 'accent' => 'the perfect honeymoon.',
-            'text' => 'Real words from newlyweds who let us shape their unforgettable journey through the Highlands, the islands, and every quiet road in between.', 'items' => [
-            ['Sarah & James', 'Bespoke Highland Honeymoon · Couple · USA', 'Our honeymoon was absolutely flawless. From the private castle stay to the stunning scenic drives, GoScottishTours handled every single detail. We didn’t have to stress about a thing, allowing us to just soak in the magic of Scotland together.'],
-            ['Emily & David', 'Romantic Isle of Skye Escape · Couple · CAN', 'Planning a wedding is stressful enough, so handing our honeymoon over to local experts was the best decision we made. The intimate boutique hotels and private tours they arranged were breathtaking. Truly the romantic trip of a lifetime.'],
-            ['Jessica & Liam', 'Luxury Scottish Castle Tour · Couple · AUS', 'We wanted a honeymoon that felt exclusive and deeply romantic, and they delivered beyond our wildest expectations. Every single recommendation, from the hidden gem restaurants to the private loch cruise, made us feel like absolute VIPs.'],
-        ]],
-        ['type' => 'steps', 'eyebrow' => 'How It Works', 'title' => 'Three steps to', 'accent' => 'your dream honeymoon.',
-            'text' => 'Enjoy a completely stress-free Scottish escape with every romantic detail expertly arranged.',
-            'items' => [['Share Your Vision', 'Tell us about your ideal romantic getaway, and our local experts will craft a beautifully personalized itinerary just for you within 24 hours.'],
-                ['Perfect Your Itinerary', 'Review your bespoke travel plan. We will work closely with you to refine the details and add special luxury touches until it is absolutely perfect.'],
-                ['Arrive & Celebrate', 'We seamlessly handle all luxury stays, private transport, and exclusive experiences—so you can simply arrive and focus entirely on each other.']],
-            'button' => 'Start Planning Your Dream Honeymoon', 'note' => '25% deposit secures your dates · Free consultation · Cancel anytime'],
-        ['type' => 'earlybird', 'image' => 'src:2026/06/Secure-your-dream-Scotland-honeymoon-today-scaled.webp', 'eyebrow' => 'Early-bird pricing • Now booking',
-            'title' => 'Reserve your', 'accent' => 'dream honeymoon adventure',
-            'text' => 'Secure your dream Scotland honeymoon before our early-bird window closes, and experience romantic, bespoke travel for considerably less. The earlier you plan, the more personal your journey becomes.',
-            'button' => 'Start Planning Your Dream Honeymoon', 'note' => '25% deposit secures your dates • Fully protected • Lock in pricing'],
+// Landing page copied from gonewzealandtours.com/honeymoon/ (2026-12-07); generated by scripts/source-import/extract-landings-nz.mjs, then edit freely.
+return json_decode(<<<'JSON'
+{
+ "title": "Honeymoon",
+ "seo_title": "Honeymoon | Go New Zealand Tours",
+ "meta_description": "That’s Perfect for You",
+ "sections": [
+  {
+   "type": "nzhero",
+   "lines": [
+    "Find the New Zealand Honeymoon"
+   ],
+   "text": [
+    "That’s Perfect for You",
+    "Celebrate your love with a bespoke New Zealand honeymoon featuring romantic stays, breathtaking landscapes, and unforgettable experiences crafted exclusively for two."
+   ],
+   "image": "src:2026/06/Honeymoon-Banner-1.webp"
+  },
+  {
+   "type": "nztext",
+   "title": "Celebrate your love with a New Zealand honeymoon designed for two.",
+   "image": "src:2025/09/main-logo.png",
+   "paras": [],
+   "bullets": [
+    "Zero Obligation",
+    "100% Free",
+    "24hr Response"
+   ]
+  },
+  {
+   "type": "nzstats",
+   "items": [
+    [
+     "15000+",
+     "Small-Group Travelers"
     ],
-];
+    [
+     "100%",
+     "Customizable Itineraries"
+    ],
+    [
+     "4.9/5.0",
+     "Average Rating"
+    ],
+    [
+     "98%",
+     "Would Recommend"
+    ],
+    [
+     "15000+",
+     "Satisfied Travelers"
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Premium Honeymoon Journeys & Romantic Experiences",
+   "image": "src:2026/06/Honeymoon-2nd-section-1.webp",
+   "paras": [
+    "Proudly Kiwi-owned, Go New Zealand Tours designs exceptional honeymoon experiences that showcase the very best of Aotearoa.",
+    "Expertly curated by locals, each journey combines iconic landscapes with secluded escapes, creating unforgettable moments in New Zealand’s most romantic destinations.",
+    "From the dramatic beauty of Milford Sound to the world-class wineries of Marlborough, every detail is seamlessly arranged for a honeymoon defined by luxury, discovery, and connection."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Romantic Experiences for Two",
+     "Enjoy the ease of a seamlessly planned honeymoon, with every journey designed to feel personal, meaningful, and effortlessly romantic."
+    ],
+    [
+     "Expert Local Guidance",
+     "Discover New Zealand through the eyes of passionate local experts who share insider knowledge, authentic stories, and unforgettable experiences."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Thoughtfully Curated Honeymoon Itineraries",
+   "image": null,
+   "paras": [
+    "From iconic landmarks to hidden gems, every itinerary is crafted for comfort, connection, and moments you’ll cherish together."
+   ],
+   "bullets": [],
+   "button": "Get Instant Quote"
+  },
+  {
+   "type": "nztext",
+   "title": "The Go New Zealand Difference",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Why Couples Choose Our Honeymoon Journeys",
+     "Experience New Zealand your way with a honeymoon designed for romance, connection, and unforgettable moments. From handpicked accommodations to seamless planning, every detail is thoughtfully arranged so you can relax, explore at your own pace, and create memories that last a lifetime."
+    ],
+    [
+     "Honeymoon Experience",
+     "Celebrate your love with a tailor-made New Zealand honeymoon designed for two. Enjoy the perfect blend of romance, comfort, flexibility, and unforgettable moments together."
+    ],
+    [
+     "Relax. Explore. Connect.",
+     "Leave the planning to us and focus on each other. From seamless itineraries to private transfers and expert guidance, every detail is thoughtfully arranged for a stress-free escape."
+    ],
+    [
+     "Handpicked Romantic Stays",
+     "Stay in carefully selected boutique lodges, luxury retreats, and charming hideaways that showcase New Zealand’s natural beauty and warm hospitality."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Your Dedicated Local Expert",
+   "image": null,
+   "paras": [
+    "Discover New Zealand through the eyes of passionate local specialists who curate unique experiences, insider recommendations, and memorable moments beyond the usual tourist trail."
+   ],
+   "bullets": [],
+   "button": "Get Your Custom Quote"
+  },
+  {
+   "type": "nztext",
+   "title": "Our Most Popular Honeymoon Escapes",
+   "image": null,
+   "paras": [
+    "Expertly crafted for two, your New Zealand honeymoon unfolds at the perfect pace, with every detail thoughtfully arranged."
+   ],
+   "bullets": [
+    "231 reviews"
+   ]
+  },
+  {
+   "type": "nzpackages",
+   "packages": [
+    "legends-of-the-long-white-cloud-a-14-day-self-drive-journey",
+    "12-day-north-south-island-highlights",
+    "south-island-signature-circuit",
+    "pure-south-island-discovery",
+    "southern-alps-signature-journey",
+    "majestic-south-10-day-highlights-of-the-south-island-self-drive",
+    "7-day-north-island-classic-chauffeur-experience",
+    "north-island-chauffeur-explorer",
+    "north-island-coast-culture-10-day-private-chauffeur-circuit",
+    "northern-horizons-chauffeur-escape",
+    "queenstown-to-christchurch-5-day-chauffeur-discovery",
+    "lakes-alps-and-glaciers-10-day-south-island-chauffeur-explorer"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Looking for a Honeymoon Tailored to You?",
+   "image": null,
+   "paras": [
+    "Your love story is unique—your honeymoon should be too. From secluded retreats and exceptional dining to unforgettable experiences and hidden treasures, we’ll craft a personalized New Zealand honeymoon tailored to your every detail.",
+    "Build my custom tour",
+    "talk to a travel expert"
+   ],
+   "bullets": [
+    "Kiwi Owned",
+    "Local Experts",
+    "7 Days Support",
+    "100% Flexible Planning"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "QUEENSTOWN",
+   "image": null,
+   "paras": [
+    "Experience the ultimate alpine escape, blending breathtaking mountain scenery with premium wine tastings and handpicked boutique retreats.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MILFORD SOUND",
+   "image": null,
+   "paras": [
+    "Marvel at majestic fiords and cascading waterfalls in complete comfort. We time your small group visit perfectly to avoid the rushed tourist coach crowds.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "ROTORUA",
+   "image": null,
+   "paras": [
+    "Immerse yourself in bubbling geothermal wonders and authentic Maori culture with the exclusive insights of your dedicated local tour guide.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MARLBOROUGH",
+   "image": null,
+   "paras": [
+    "Wind through world-class vineyards at a relaxed pace, savoring acclaimed Sauvignon Blancs and gourmet culinary delights with your tour companions.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "AORAKI / MOUNT COOK",
+   "image": null,
+   "paras": [
+    "Gaze upon New Zealand's highest peaks and dazzling starry night skies from the serene comfort of an exceptional alpine haven.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "BAY OF ISLANDS",
+   "image": null,
+   "paras": [
+    "Sail through pristine sub-tropical waters and uncover rich maritime history on a completely relaxed, professionally guided coastal journey.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "WAIHEKE ISLAND",
+   "image": null,
+   "paras": [
+    "Escape to a boutique island paradise just a short ferry ride from Auckland, renowned for its pristine beaches, olive groves, and premium wineries.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nzreviews",
+   "title": "What Our Travelers Say",
+   "items": []
+  },
+  {
+   "type": "nztext",
+   "title": "What Makes Travel With Us So Easy",
+   "image": null,
+   "paras": [
+    "Travel New Zealand without the worry. Go New Zealand Tours handles the details, locks in premium access, and expertly arranges everything from comfortable transportation to handpicked boutique stays—so you can focus on the moments that make the journey unforgettable."
+   ],
+   "bullets": [
+    "15,000+ Satisfied Travelers"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "With Go New Zealand Tours",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Expertly Planned Routes",
+     "Kiwi-crafted itineraries with iconic highlights and hidden gems."
+    ],
+    [
+     "Seamless Group Logistics",
+     "Premium entries, scheduled activities, and hotel bookings are fully managed for you."
+    ],
+    [
+     "Transparent Pricing",
+     "Fast, upfront quotes with no hidden surprises or extra fees."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Personal Small Group Experience",
+   "image": null,
+   "paras": [
+    "Travel comfortably with like-minded explorers on a relaxed, immersive journey.",
+    "Start Your Journey Now"
+   ],
+   "bullets": [
+    "Common DIY Challenges"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Doing it Yourself",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Overwhelming Logistics",
+     "Hours spent planning routes, drives, and stays across two islands."
+    ],
+    [
+     "No Priority Access",
+     "Long lines or missing top scenic flights and fiord cruises."
+    ],
+    [
+     "Stressful Navigation",
+     "Driving narrow left-side roads with schedule stress."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Limited Connections",
+   "image": null,
+   "paras": [
+    "Missing authentic Maori culture and hidden local gems.",
+    "Let Us Handle It Instead"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Frequently Asked Questions (FAQ)",
+   "image": null,
+   "paras": [
+    "Do I have to do any driving?",
+    "Not a chance. Your tour includes a professional Kiwi driver-guide who handles everything behind the wheel, so you're free to sit back, relax, and take in the scenery — no navigation stress, no driving on the left.",
+    "How physically demanding are the tours?",
+    "These trips are designed to be comfortable and enjoyable for everyone. There are opportunities for leisurely walks through botanical gardens and scenic viewpoints, but all activities are optional — you set the pace that works for you.",
+    "What vehicles do you use?",
+    "We use late-model, premium touring vehicles chosen specifically for small groups. Think spacious seating, generous legroom, climate control, and large windows so the landscapes are always in full view.",
+    "How far in advance should we book?",
+    "We recommend booking 6 to 9 months ahead. Our boutique accommodations and small group departures fill quickly — especially for Spring (September – December) and Autumn (March – May) when demand is highest.",
+    "Are flights included?",
+    "International flights aren't included, giving you the freedom to book with your preferred airline or use travel points. Once you land, we take care of everything — airport transfers, domestic transport, accommodations, and all guided logistics.",
+    "Exclusive Offer for Group Organizers",
+    "Enjoy 50% Off Your Spot When You Book for 6 or More Guests!",
+    "Planning a family reunion or a trip with your closest friends? Bring a group of 6 or more on any Small Group Escorted Tour and everyone saves 50% off their individual fare. Our local Kiwi team handles every detail — all you have to do is show up and enjoy the journey together.",
+    "Days",
+    "Hours",
+    "Min",
+    "Sec",
+    "Promo Expired",
+    "Claim Your Group Savings"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Experiences Our Escorted Tour Guests Love",
+   "image": null,
+   "paras": [
+    "An inside look at the landscapes, culture, and unforgettable experiences that await you on our expertly tailored small group journeys."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Fiordland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Milford Sound Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "West Coast",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Franz Josef Glacier Flight",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Canterbury",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "TranzAlpine Scenic Train",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Marlborough",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Private Cellar Door Tastings",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Rotorua",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Te Puia Maori Culture",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Northland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Bay of Islands Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "© 2026 GO New Zealand Tours. All rights reserved",
+   "image": null,
+   "paras": [
+    "Facebook",
+    "Instagram"
+   ],
+   "bullets": []
+  }
+ ]
+}
+JSON, true);

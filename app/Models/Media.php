@@ -40,6 +40,15 @@ class Media extends Model
         return null;
     }
 
+    /** The photo imported from the source site as "src:YYYY/MM/file.ext" (Media.original_name keeps that reference; size suffixes are ignored). */
+    public static function bySource(string $ref): ?self
+    {
+        static $map = null;
+        $map ??= static::query()->whereNotNull('original_name')->where('original_name', 'like', 'src:%')->get()->keyBy('original_name')->all();
+
+        return $map[$ref] ?? null;
+    }
+
     public function url(?int $width = null): string
     {
         $width ??= max($this->widths);

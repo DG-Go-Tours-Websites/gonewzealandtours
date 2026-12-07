@@ -1,88 +1,579 @@
 <?php
 
-// Copied from https://goscottishtours.com/group-tours/ (2026-11-30). See selfdrive.php for the format.
-return [
-    'title' => 'Scotland Group Tours',
-    'seo_title' => 'Stress-Free Scotland Group Travel | Go Scottish Tours',
-    'meta_description' => 'Bring your group to Scotland. We handle the logistics, itineraries, and expert guides, so you can focus on making authentic, shared memories together.',
-    'sections' => [
-        ['type' => 'hero', 'image' => 'src:2026/05/hero-pic-scaled-1.webp', 'eyebrow' => 'Curated Group Tours • Expert-Led Experiences',
-            'title' => 'Stress-Free Scotland', 'accent' => 'Group Travel',
-            'text' => 'Bring your group to Scotland. We handle the logistics, itineraries, and expert guides, so you can focus on making authentic, shared memories together.',
-            'trust' => ['169+ Happy Group Travelers', 'Fully protected', 'Local Scottish experts']],
-        ['type' => 'stats', 'items' => [['Excellent', '207+ Reviews on Google'], ['Flexible', 'Group sizes & itineraries'], ['Expert Guides', 'Scottish-led every step'], ['7 Days', 'A week support']],
-            'pills' => ['214 Scottish Locations', '169+ Group Travelers', '16 Personal Advisors']],
-        ['type' => 'intro', 'image' => 'src:2026/05/DISCOVER-SCOTLAND-TOGETHER-scaled.webp', 'eyebrow' => 'Discover Scotland Together',
-            'title' => 'Your Group.', 'accent' => 'Unforgettable experiences.',
-            'paras' => ['GoScottish Tours plans seamless group journeys. Zero stress, maximum Scotland. Explore iconic castles and hidden gems with ease.',
-                'We take the hassle out of group travel. You’ll move through the Highlands and historic cities with ease, enjoying a locally guided journey that combines iconic castles, hidden gems, and scenic backroads without the rigid schedules of standard mass-market tours.'],
-            'checks' => [['Customized for Your Group’s Vibe', 'Active exploration or leisurely culture, we tailor every detail to your pace and interests. You are in control.'],
-                ['No Driving. No Stress.', 'We handle all planning and logistics. Your group arrives refreshed and ready to explore without fighting over directions.'],
-                ['Experienced Local Guides', 'Discover Scotland with award-winning guides who share insider stories and hidden gems to keep your group entertained.']],
-            'button' => 'Get Instant Quote'],
-        ['type' => 'journeys', 'eyebrow' => 'Choose Your Travel Style', 'title' => 'Find the Perfect Way to', 'accent' => 'Experience Scotland.',
-            'text' => 'Expertly planned tours designed to showcase the very best of Scotland.',
-            'items' => [
-                ['image' => 'src:2026/06/landing-page-img1-6a207cac16a32-scaled.webp', 'title' => 'Classic Scotland Group Tours', 'sub' => 'Custom Built Itinerary',
-                    'text' => 'Discover Scotland’s most iconic highlights through expertly guided journeys featuring historic castles, scenic coastlines, and authentic cultural experiences.', 'list' => ['Expert Local Guides', 'Smooth & Hassle-Free Journey', 'Flexible Schedule']],
-                ['image' => 'src:2026/06/landing-page-img2-6a207cab39481-scaled.webp', 'title' => 'Premium Escorted Tours',
-                    'text' => 'Enjoy enhanced accommodations, exclusive experiences, and additional inclusions while exploring Ireland in comfort and style.', 'list' => ['Expert Local Guides', 'Handpicked Boutique Stays', 'Authentic Local Experiences']],
-                ['image' => 'src:2026/06/landing-page-img3-6a207caad5717-scaled.webp', 'title' => 'Private Group Departures',
-                    'text' => 'Travel with family, friends, clubs, or organizations on a customized departure tailored specifically to your group’s interests and schedule.', 'list' => ['100% Customizable', 'Personal Travel Concierge', 'Seamless Logistics & Support']],
-            ]],
-        ['type' => 'packages', 'eyebrow' => 'Signature Journeys', 'title' => 'Our Most-Loved', 'accent' => 'Group Journeys',
-            'text' => 'Handpicked itineraries designed perfectly for groups. Every detail handled, and every stop chosen with intention—so you and your people can experience Scotland the way locals do, without the stress of planning it yourselves.',
-            'packages' => ['chauffeured-tour-through-the-heart-of-wales', 'wonders-of-wales-a-chauffeured-journey', 'chauffeured-charm-oxford-cotswolds-and-bath', 'majestic-north-chauffeured-landscapes-of-yorkshire-the-lakes', 'grand-chauffeured-journey-through-england-scotland-wales', 'chauffeured-the-outlander-scotland-private']],
-        ['type' => 'custom', 'eyebrow' => 'Your group, your Scotland', 'title' => 'Can’t Find the Perfect', 'accent' => 'Customized Group Tour?',
-            'text' => 'We create fully customized Scotland experiences built around your group’s interests, travel style, and dates — from Highland castle stays and whisky tastings to dramatic Isle of Skye drives and hidden local gems.',
-            'button' => 'Build My Custom Tour'],
-        ['type' => 'why', 'image' => 'src:2026/05/THE-GO-SCOTTISH-TOURS-DIFFERENCE.webp', 'eyebrow' => 'The Group Tour Advantage',
-            'title' => 'Why Organizers Love', 'accent' => 'Our Group Tours.', 'kicker' => 'Less hassle, more Scotland',
-            'lead' => 'Leave the planning to us. We arrange transportation, accommodations, and logistics so your group can focus on making memories.',
-            'paras' => ['Whether it’s 6 friends or a club of 30, we scale our transport and accommodations to fit your group perfectly, ensuring everyone travels comfortably together.'],
-            'list' => ['Best price-per-day — Shared costs unlock premium Scottish experiences at unbeatable prices.',
-                'Flexible Departure Options — Multiple dates all season, built around your group’s schedule.',
-                'Comfortable coaches — Air-conditioned coaches with reclining seats and panoramic Highland views.'],
-            'after' => [['Transparent pricing, no surprises', 'Clear, upfront pricing with no hidden fees.']],
-            'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'compare', 'image' => 'src:2026/05/small-group-hero-scaled-1.webp', 'eyebrow' => 'The Group Tour Advantage', 'title' => 'Why Travelers Choose', 'accent' => 'Go Scottish Tours',
-            'text' => 'Skip the planning and travel with ease. We handle every detail—transport, handpicked stays, and expert local guides—so you simply show up, relax, and experience the real Scotland alongside fellow travelers.',
-            'us' => [['Expert Planning', 'Every route crafted by born-and-raised Scottish specialists'], ['Insider Access', 'Private estates, local guides, and doors closed to independent travelers'],
-                ['Effortless Group Travel', 'Set itineraries and guaranteed dates—just pack and go'], ['Transparent Pricing', 'One clear price, no hidden fees, total peace of mind']],
-            'diy' => [['Endless Research', 'Hours lost piecing together routes, stays, and logistics'], ['No Priority Access', 'Sold-out castles, distilleries, and missed timeslots'],
-                ['Every Detail on You', 'Driving, directions, bookings—all your responsibility'], ['Hidden Costs', 'Surprise fees, dead ends, and no one to call for help']]],
-        ['type' => 'faq', 'items' => [
-            ['What’s included in your Scotland group tours?', 'Everything you need for a worry-free trip: comfortable transport with a local driver-guide, handpicked hotels, daily breakfasts, all entrance fees to castles and attractions, and standout experiences like whisky tastings. No surprise add-ons—just one clear price and a journey that’s ready the moment you arrive.'],
-            ['Are there any hidden fees or extra costs?', 'None. We believe in transparent, upfront pricing. Your quote covers accommodation, transport, guiding, and all listed experiences. The only extras are personal spending and a few optional activities you can choose to add—clearly priced, never sprung on you later.'],
-            ['Is it safe to travel on a group tour in Scotland?', 'Completely. Scotland is one of the safest destinations in the world, and you’ll be looked after every step of the way by an experienced local guide. We’re a fully bonded, regulated UK tour operator, so your money is protected and 24/7 support is always just a call away.'],
-            ['Who will be on the tour with us?', 'Only your own group—your tour is entirely private. There are no strangers and no fixed departure to join; it’s just you and the people you choose to bring, with your own driver-guide looking after you throughout. The whole journey is built around your party alone.'],
-            ['How do I get a quote and secure my spot?', 'It’s simple. Request a free quote and one of our Scottish travel specialists will reply within 24 hours with available dates, itineraries, and a clear price. A 25% deposit secures your dates—and the rest is handled for you, right up to the day you fly home.'],
-        ]],
-        ['type' => 'reviews', 'eyebrow' => 'Group Tour Reviews', 'title' => 'From Travelers Who got', 'accent' => 'Brilliant Value',
-            'text' => 'Real words from travelers who let us shape their journey through the Highlands, the islands, and every quiet road in between.', 'items' => [
-            ['Robert Chen', 'Group Tour • Solo • CA', 'First trip abroad and I was worried about the cost. Booking with Go Scottish Tours was incredible value—we saw Edinburgh, Loch Ness, and Glencoe in one seamless trip. Our individual online payment setup was simple, and absolutely everything was sorted for us.'],
-            ['Patricia Thompson', 'Classic Grand Tour • Couple • AUS', 'Travelled with the kids (10 and 13) and they loved every minute. The family discount made it genuinely affordable, and our guide had stories that even my teenagers stayed up for.'],
-            ['Mark & Olivia', 'Family Group Tour • UK', 'Traveled with the kids (10 and 13) and they loved every minute. The group organizer discount made it genuinely affordable for our extended family gathering, and our guide had local histories and legends that even my teenagers stayed up for.'],
-        ]],
-        ['type' => 'features', 'eyebrow' => 'Travel Worry-Free', 'title' => 'Group Travel,', 'accent' => 'Without the Group Hassle.',
-            'text' => 'Everything you’d handle yourself on a private trip—expertly managed so you can actually enjoy your own vacation.',
-            'items' => [['check', 'All-Inclusive Pricing', 'Hotels, transport, breakfasts, and every entry ticket included. One price, no surprises.'],
-                ['bus', 'Comfortable Coaches', 'Modern air-conditioned touring coaches with reclining seats and panoramic windows — built for the long views.'],
-                ['user', 'Real Scottish Guides', 'Born-and-raised Scottish guides who know every glen, every clan story, every distillery worth stopping at.'],
-                ['shield', 'Fully Protected', 'Your money is fully protected — bonded UK tour operator, regulated and guaranteed.']],
-            'button' => 'Get Your Exclusive Deal Now!'],
-        ['type' => 'steps', 'eyebrow' => 'How It Works', 'title' => 'Three Steps to Organize', 'accent' => 'Your Group Escape.',
-            'text' => 'From exploring available dates to toasting with your group in Edinburgh—every detail is expertly coordinated so you can relax and lead your people on an unforgettable Scottish adventure.',
-            'items' => [['Plan Your Journey', 'Browse our group tour options—whether your group wants a classic Highland route, a cultural city experience, or a fully custom Scottish adventure designed just for you.'],
-                ['Secure Your Dates', 'Reserve your preferred dates online, secure them with a simple deposit, share the payment link with your group members, and our dedicated travel coordinators handle all the logistics.'],
-                ['Arrive & Explore Together', 'Meet your award-winning local guide in Scotland. Step onto your comfortable group coach, relax, and let your authentic Scottish journey begin. Your only job now is to enjoy the experience with your people.']],
-            'button' => 'Start Your Scotland Dream Trip', 'note' => 'Easy individual payments • 24/7 on-trip support • Transparent upfront pricing'],
-        ['type' => 'discount', 'eyebrow' => 'Organizer Discount', 'title' => 'Start Planning &', 'accent' => 'Claim Your Discount.',
-            'text' => 'Discover Scotland on a fully escorted group journey where every detail is expertly arranged. Coordinate a group of 6 or more travelers today and get 50% off your individual spot! Let us handle the logistics while you enjoy maximum comfort and unbeatable value.',
-            'button' => 'Claim Your Discount'],
-        ['type' => 'earlybird', 'image' => 'src:2026/05/Lock-In-Your-2026-Adventure_-Save-1000-Before-Early-Bird-Pricing-Ends-1-scaled-1.webp', 'eyebrow' => 'Group Tour Discount',
-            'title' => 'Book Early,', 'accent' => 'Lock in Your Savings.',
-            'text' => 'Secure your group departure now and save significantly on every group package. Early-bird pricing rewards organizers who plan ahead—plus you’ll have peace of mind knowing your group’s dates are confirmed, your itinerary is set, and your adventure is locked in at today’s rates.',
-            'button' => 'Learn How to Save up to 25%', 'note' => '25% deposit secures your dates • Fully protected • Lock in pricing'],
+// Landing page copied from gonewzealandtours.com/group-tours/ (2026-12-07); generated by scripts/source-import/extract-landings-nz.mjs, then edit freely.
+return json_decode(<<<'JSON'
+{
+ "title": "Group Tours",
+ "seo_title": "Group Tours | Go New Zealand Tours",
+ "meta_description": "Explore New Zealand in Comfort with Your Group of Fellow Adventurers",
+ "sections": [
+  {
+   "type": "nzhero",
+   "lines": [
+    "Experience New Zealand Together – Crafted Group Tours"
+   ],
+   "text": [
+    "Explore New Zealand in Comfort with Your Group of Fellow Adventurers",
+    "Discover breathtaking scenery, iconic landmarks, and extraordinary experiences with your group. We handle the logistics, accommodations, and planning so you can simply enjoy the adventure."
+   ],
+   "image": "src:2026/06/hero-image-7-scaled.webp"
+  },
+  {
+   "type": "nzstats",
+   "items": [
+    [
+     "15000+",
+     "Small-Group Travelers"
     ],
-];
+    [
+     "100%",
+     "Customizable Itineraries"
+    ],
+    [
+     "4.9/5.0",
+     "Average Rating"
+    ],
+    [
+     "98%",
+     "Would Recommend"
+    ],
+    [
+     "15000+",
+     "Satisfied Travelers"
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "THE GO NEW ZEALAND DIFFERENCE",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Why Choose a Group Tour With Us",
+   "image": null,
+   "paras": [
+    "Leave the planning to us. We arrange transportation, accommodations, activities, and logistics so your group can focus on enjoying every moment together."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Your Group,",
+   "image": null,
+   "paras": [
+    "Your Adventure",
+    "Explore New Zealand on your terms, with an itinerary designed around your group's interests and travel style."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Balanced Days, Better Experiences",
+   "image": null,
+   "paras": [
+    "Enjoy the perfect mix of sightseeing, relaxation, and memorable moments without feeling rushed."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Every Detail",
+   "image": null,
+   "paras": [
+    "Handled",
+    "From transportation to accommodations, we manage logistics so your group can focus on the journey."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Freedom to Make It Your Own",
+   "image": null,
+   "paras": [
+    "Enjoy the flexibility to personalize your itinerary and make spontaneous stops along the way."
+   ],
+   "bullets": [],
+   "button": "Get Your Custom Quote"
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Unforgettable New Zealand Group Journeys",
+     "Go New Zealand Tours designs seamless group journeys across breathtaking landscapes. Zero stress, maximum New Zealand. Explore iconic destinations and hidden gems with ease."
+    ],
+    [
+     "Tailored to Your Group’s Travel Style",
+     "From adventure journeys to relaxed scenic escapes, we design around your group’s pace, interests, and how you explore New Zealand."
+    ],
+    [
+     "Zero Stress. No Driving. No Hassle.",
+     "We take care of everything — routes, transport, accommodation, activities. Your group arrives and enjoys a seamless, worry-free journey across New Zealand."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Local Guides Who Bring New Zealand to Life",
+   "image": null,
+   "paras": [
+    "Explore with experienced local guides who share authentic stories, hidden gems, and insider knowledge that make your group experience truly unforgettable."
+   ],
+   "bullets": [],
+   "button": "Get Instant Quote"
+  },
+  {
+   "type": "nztext",
+   "title": "Our Most-Loved Guided Journeys",
+   "image": null,
+   "paras": [
+    "Every detail handled. Expertly routed. Experience New Zealand alongside fellow travelers at a perfectly relaxed pace."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Family Tours",
+   "image": null,
+   "paras": [
+    "Fun for All Ages",
+    "Create unforgettable family memories in New Zealand with family-friendly experiences, spacious accommodations, and flexible itineraries designed for every generation.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question"
+   ],
+   "bullets": [
+    "Fully Customised Itineraries",
+    "Private Professional Guide",
+    "7 Days Customer Support"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Corporate Tours",
+   "image": null,
+   "paras": [
+    "Team Building & Retreats",
+    "Reward your team with a New Zealand corporate retreat featuring premium accommodations, inspiring team experiences, and seamless planning for a productive and memorable journey.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question"
+   ],
+   "bullets": [
+    "Fully Customised Itineraries",
+    "Private Professional Guide",
+    "7 Days Customer Support"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Custom Tours",
+   "image": null,
+   "paras": [
+    "Custom Built Itinerary",
+    "Your trip, your way. Tailor every detail with a dedicated specialist to create a one-of-a-kind New Zealand journey designed around your group’s unique interests and travel style.",
+    "More Info",
+    "Get A Quote",
+    "Ask Us A Question",
+    "SPRING & EARLY SUMMER SPECIALS",
+    "Spring Group Tours — Blooming Landscapes, Perfect Touring Weather",
+    "Experience snow-capped peaks, vibrant wildflowers, and stunning valleys as New Zealand comes to life in spring. With pleasant temperatures and fewer crowds, it’s the ideal season to explore the country on a relaxed and expertly guided group journey."
+   ],
+   "bullets": [
+    "Fully Customised Itineraries",
+    "Private Professional Guide",
+    "7 Days Customer Support"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "September - December",
+   "image": null,
+   "paras": [
+    "Spring & Early Summer"
+   ],
+   "bullets": [],
+   "button": "Start Planning My Tour"
+  },
+  {
+   "type": "nztext",
+   "title": "Highly Rated Group Journeys",
+   "image": null,
+   "paras": [
+    "Discover our most trusted group experiences across New Zealand, designed for comfort, connection, and unforgettable moments. Each journey is carefully crafted and consistently loved by travelers for its seamless planning, stunning destinations, and shared adventures that bring every group closer together."
+   ],
+   "bullets": [
+    "171 reviews"
+   ]
+  },
+  {
+   "type": "nzpackages",
+   "packages": [
+    "aotearoa-elegance-8-day-chauffeur-escape",
+    "two-islands-one-journey-14-day-private-chauffeur-adventure",
+    "across-aotearoa-12-day-private-chauffeur-discovery",
+    "14-day-northbound-chauffeur-discovery",
+    "coast-to-glaciers-9-day-private-chauffeur-journey",
+    "alpine-coastline-majesty-12-day-chauffeur-journey"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Can’t Find the Right Group Tour?",
+   "image": null,
+   "paras": [
+    "Tell us about your group and travel vision — we’ll create a fully customized New Zealand journey designed around your needs, pace, and experience goals.",
+    "Build my custom tour",
+    "talk to a travel expert"
+   ],
+   "bullets": [
+    "Kiwi Owned",
+    "Local Experts",
+    "7 Days Support",
+    "100% Flexible Planning"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "QUEENSTOWN",
+   "image": null,
+   "paras": [
+    "Experience the ultimate alpine escape, blending breathtaking mountain scenery with premium wine tastings and handpicked boutique retreats.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MILFORD SOUND",
+   "image": null,
+   "paras": [
+    "Marvel at majestic fiords and cascading waterfalls in complete comfort. We time your small group visit perfectly to avoid the rushed tourist coach crowds.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "ROTORUA",
+   "image": null,
+   "paras": [
+    "Immerse yourself in bubbling geothermal wonders and authentic Maori culture with the exclusive insights of your dedicated local tour guide.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "MARLBOROUGH",
+   "image": null,
+   "paras": [
+    "Wind through world-class vineyards at a relaxed pace, savoring acclaimed Sauvignon Blancs and gourmet culinary delights with your tour companions.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "AORAKI / MOUNT COOK",
+   "image": null,
+   "paras": [
+    "Gaze upon New Zealand's highest peaks and dazzling starry night skies from the serene comfort of an exceptional alpine haven.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "BAY OF ISLANDS",
+   "image": null,
+   "paras": [
+    "Sail through pristine sub-tropical waters and uncover rich maritime history on a completely relaxed, professionally guided coastal journey.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "WAIHEKE ISLAND",
+   "image": null,
+   "paras": [
+    "Escape to a boutique island paradise just a short ferry ride from Auckland, renowned for its pristine beaches, olive groves, and premium wineries.",
+    "Ask a Travel expert"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nzreviews",
+   "title": "What Our Travelers Say",
+   "items": []
+  },
+  {
+   "type": "nztext",
+   "title": "What Makes Travel With Us So Easy",
+   "image": null,
+   "paras": [
+    "Travel New Zealand without the worry. Go New Zealand Tours handles the details, locks in premium access, and expertly arranges everything from comfortable transportation to handpicked boutique stays—so you can focus on the moments that make the journey unforgettable."
+   ],
+   "bullets": [
+    "15,000+ Satisfied Travelers"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "With Go New Zealand Tours",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Expertly Planned Routes",
+     "Kiwi-crafted itineraries with iconic highlights and hidden gems."
+    ],
+    [
+     "Seamless Group Logistics",
+     "Premium entries, scheduled activities, and hotel bookings are fully managed for you."
+    ],
+    [
+     "Transparent Pricing",
+     "Fast, upfront quotes with no hidden surprises or extra fees."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Exclusively for Your Group",
+   "image": null,
+   "paras": [
+    "Thoughtfully planned experiences designed around the people traveling with you.",
+    "Start Your Journey Now"
+   ],
+   "bullets": [
+    "Common DIY Challenges"
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Doing it Yourself",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nzcards",
+   "items": [
+    [
+     "Overwhelming Logistics",
+     "Hours spent planning routes, drives, and stays across two islands."
+    ],
+    [
+     "No Priority Access",
+     "Long lines or missing top scenic flights and fiord cruises."
+    ],
+    [
+     "Stressful Navigation",
+     "Driving narrow left-side roads with schedule stress."
+    ]
+   ]
+  },
+  {
+   "type": "nztext",
+   "title": "Limited Connections",
+   "image": null,
+   "paras": [
+    "Missing authentic Maori culture and hidden local gems.",
+    "Let Us Handle It Instead"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Frequently Asked Questions (FAQ)",
+   "image": null,
+   "paras": [
+    "What makes Go New Zealand Tours different from other tour companies?",
+    "We specialize in customized group tours designed exclusively for your chosen group — not mixed-group joiners tours. Every itinerary is tailored to your interests, pace, and travel goals, with knowledgeable local experts who help you experience the very best of New Zealand beyond the typical tourist route.",
+    "Can we customize our group tour?",
+    "Yes. Every New Zealand journey is tailored to your group’s interests, schedule, budget, and travel style. We work with you to create an itinerary that fits exactly what your group wants to experience.",
+    "What’s included in the tour packages?",
+    "Our group tours typically include accommodations, transportation, guided experiences, and carefully selected activities. Specific inclusions vary by itinerary, and we’ll provide a detailed breakdown in your customized tour proposal.",
+    "How far in advance should we book our tour?",
+    "For the best selection of accommodations and travel dates, we recommend booking as early as possible. However, we can often accommodate groups on shorter notice, depending on availability. Get in touch and we'll help plan the best option for your preferred dates.",
+    "Are flights included in the package?",
+    "International flights to and from New Zealand are not included, allowing you the flexibility to book with your preferred airline or use travel points. However, once you land, we handle all domestic logistics, airport transfers, accommodations, and guided transport.",
+    "Exclusive Offer for Group Organizers",
+    "Enjoy 50% Off Your Spot When You Book for 6 or More Guests!",
+    "Planning a family reunion or a trip with your closest friends? Bring a group of 6 or more on any Small Group Escorted Tour and everyone saves 50% off their individual fare. Our local Kiwi team handles every detail — all you have to do is show up and enjoy the journey together.",
+    "Days",
+    "Hours",
+    "Min",
+    "Sec",
+    "Promo Expired",
+    "Claim Your Group Savings"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Our Group Travel Gallery",
+   "image": null,
+   "paras": [
+    "New Zealand delivers unforgettable moments at every turn—here’s a glimpse of what our group travelers have experienced, with more waiting for you."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Fiordland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Milford Sound Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "West Coast",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Franz Josef Glacier Flight",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Canterbury",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "TranzAlpine Scenic Train",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Marlborough",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Private Cellar Door Tastings",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Rotorua",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Te Puia Maori Culture",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Northland",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Bay of Islands Cruise",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Payments Made Simple and Secure",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Planning a trip shouldn’t mean chasing payments or dealing with unnecessary hassle. Our simple online payment system makes it easy to manage payments securely and conveniently, so everything stays organized and stress-free.",
+   "image": null,
+   "paras": [],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "No More Payment Headaches",
+   "image": null,
+   "paras": [
+    "Make payments simple and stress-free with secure online processing—no chasing, no confusion, just easy transactions."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Secure &",
+   "image": null,
+   "paras": [
+    "Convenient",
+    "Fast, safe, and fully online payments designed for a smooth booking experience"
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Instant Booking Confirmation",
+   "image": null,
+   "paras": [
+    "Once your booking is complete, everything is confirmed right away so you can plan with confidence."
+   ],
+   "bullets": []
+  },
+  {
+   "type": "nztext",
+   "title": "Flexible Payment Options",
+   "image": null,
+   "paras": [
+    "Choose the payment method that suits you best, making the process easier and more accessible for everyone."
+   ],
+   "bullets": [],
+   "button": "Get Quote Now!"
+  },
+  {
+   "type": "nztext",
+   "title": "© 2026 GO New Zealand Tours. All rights reserved",
+   "image": null,
+   "paras": [
+    "Facebook",
+    "Instagram"
+   ],
+   "bullets": []
+  }
+ ]
+}
+JSON, true);

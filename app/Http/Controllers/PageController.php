@@ -14,6 +14,9 @@ class PageController extends Controller
     private function render(string $key, string $view, string $routeName, array $extra = [])
     {
         $page = Page::byKey($key);
+        if ($page->template === 'landing') { // copied page with typed sections (About us)
+            return self::landing($page, [['name' => 'Home', 'url' => url('/')], ['name' => $page->title, 'url' => route($routeName)]]);
+        }
 
         return view($view, $extra + [
             'page' => $page, 'content' => self::content($page),
@@ -82,7 +85,13 @@ class PageController extends Controller
     /** /{slug}: a landing page or content page copied from gonewzealandtours.com (pages.slug). */
     public function show(string $slug)
     {
-        $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->firstOrFail();
+        $page = Page::where('slug', $slug)->whereIn('template', ['landing', 'content'])->first();
+        if (! $page) { // blog posts live at /{slug} too, as on gonewzealandtours.com
+            $post = \App\Models\Post::where('slug', $slug)->first();
+            abort_unless($post, 404);
+
+            return app(BlogController::class)->show($post);
+        }
         $crumbs = [['name' => 'Home', 'url' => url('/')], ['name' => $page->title, 'url' => url($slug)]];
 
         if ($page->template === 'landing') {

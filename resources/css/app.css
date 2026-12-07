@@ -35,27 +35,27 @@
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-    --color-brand-sky: #e7f6ff;
-    --color-brand-gold: #ffb000;
-    --color-brand-red: #cb4c46;
-    --color-brand-navy: #072f47;
-    --color-brand-orange: #e65c00;
+    --color-brand-sky: #c7ddec;
+    --color-brand-gold: #f4ce08;
+    --color-brand-red: #ea9216;
+    --color-brand-navy: #183448;
+    --color-brand-orange: #ea9216;
 
     /* Derived tones */
-    --color-brand-sky-light: #f1faff;
-    --color-brand-mist: #f4f8fb;    /* section background (cards keep sky-light) */
-    --color-brand-navy-dark: #061a29;
-    --color-brand-navy-soft: #08466d;
-    --color-brand-blue: #046cac;
-    --color-brand-red-dark: #a93b36;
-    --color-brand-gold-dark: #e09b00;
-    --color-ink: #0b2438;
-    --color-ink-soft: #3e5568;
+    --color-brand-sky-light: #f3faff;
+    --color-brand-mist: #f3faff;    /* section background (cards keep sky-light) */
+    --color-brand-navy-dark: #0f2230;
+    --color-brand-navy-soft: #24506f;
+    --color-brand-blue: #3d7196;
+    --color-brand-red-dark: #c97a0b;
+    --color-brand-gold-dark: #d4b206;
+    --color-ink: #1c2532;
+    --color-ink-soft: #313842;
 
     --breakpoint-xs: 30rem;
 
     --radius-card: .5rem;
-    --shadow-card: 0 12px 32px -20px rgb(7 47 71 / 0.35);
+    --shadow-card: 0 12px 32px -20px rgb(24 52 72 / 0.35);
 
     --animate-fade-up: fade-up 0.4s ease-out both;
     @keyframes fade-up {
@@ -142,8 +142,8 @@
     :is(.btn, .btn-pill, .btn-box):disabled { opacity: .6; cursor: not-allowed; }
     @media (prefers-reduced-motion: reduce) { :is(.btn, .btn-pill, .btn-box):hover { transform: none; } }
 
-    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-red); color: #fff; } /* CTA red, as on gonewzealandtours.com */
-    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-red-dark); color: #fff; }
+    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-red); color: var(--color-brand-navy-dark); } /* CTA orange (#EA9216) as on gonewzealandtours.com; dark text keeps WCAG AA contrast */
+    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: var(--color-brand-navy); color: #fff; }
     .btn-gold { background: var(--color-brand-gold); color: var(--color-brand-navy); }
     .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-brand-navy); }
     .btn-white { background: #fff; color: var(--color-brand-navy); }
@@ -165,7 +165,7 @@
     }
     .field-input:focus { border-color: var(--color-brand-blue); outline: none; box-shadow: 0 0 0 3px rgb(4 108 172 / .3); }
     .field-input[aria-invalid='true'] { border-color: var(--color-brand-red); }
-    .field-error { color: var(--color-brand-red-dark); font-size: .875rem; font-weight: 700; margin-top: .25rem; }
+    .field-error { color: #b42318; font-size: .875rem; font-weight: 700; margin-top: .25rem; }
 
     .card { background: #fff; border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(7 47 71 / .06), 0 12px 32px -20px rgb(7 47 71 / .35); overflow: hidden; }
     .card img { transition: transform 1s ease; }
@@ -237,7 +237,7 @@
     .gst-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--color-brand-blue); }
     .gst-eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: var(--color-brand-blue); }
     .gst-eyebrow > .dot, .gst-eyebrow::after { content: none; }
-    .gst-eyebrow .dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-brand-red); box-shadow: 0 0 0 3px rgb(203 76 70 / .18); }
+    .gst-eyebrow .dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-brand-red); box-shadow: 0 0 0 3px rgb(234 146 22 / .22); }
     .gst-eyebrow.on-dark { color: #fff; }
     .gst-eyebrow.on-dark::before { background: rgb(255 255 255 / .6); }
     .gst-h2 { font-size: 2.1rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); }

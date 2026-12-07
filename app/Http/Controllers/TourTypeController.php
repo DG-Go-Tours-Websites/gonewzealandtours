@@ -10,9 +10,9 @@ use App\Support\Seo;
 
 class TourTypeController extends Controller
 {
-    public function show(string $slug)
+    public function show(string $tour)
     {
-        $type = TourType::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $type = TourType::where('slug', $tour)->where('is_active', true)->firstOrFail();
 
         // Tour type pages copied from gonewzealandtours.com (/selfdrive, /chauffeur-driven, /coach-tours): Admin > Pages "tour-{slug}"
         if ($landing = Page::where('key', "tour-{$type->slug}")->where('template', 'landing')->first()) {
