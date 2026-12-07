@@ -75,7 +75,7 @@
             <picture>@if($logoDesktop)<source media="(min-width: 1024px)" srcset="{{ $logoDesktop }}">@endif<img src="{{ $logoSrc }}" alt="{{ $site['brand_name'] }}" width="260" height="68" class="h-11 w-auto lg:h-12"></picture>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap text-[0.9rem] xl:text-[1.02rem]" aria-label="Main">
+        <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap uppercase text-[0.9rem] xl:text-[1.02rem]" aria-label="Main">
             <a href="{{ route('home') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
             @foreach($menus as $key => [$label, $href, $cards])
                 @if($key === 'about')<a href="{{ route('faqs') }}" class="px-2 py-2 hover:text-brand-gold xl:px-4" @if(request()->routeIs('faqs')) aria-current="page" @endif>FAQS</a>@endif

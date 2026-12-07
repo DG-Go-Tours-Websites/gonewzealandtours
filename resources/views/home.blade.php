@@ -45,14 +45,14 @@
 {{-- 1. HERO: stat pills, headline, the survey, Google badge, package ticker --}}
 <section class="relative isolate flex overflow-hidden pb-10 pt-[5.25rem] text-center text-white sm:min-h-[100svh] sm:items-center sm:pb-14 sm:pt-36 lg:pt-40" aria-labelledby="hero-title">
     @if($hero)<x-picture :path="$hero->path" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
-    <div class="absolute inset-0 -z-10 bg-[#0f2230]/60" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-[#183448]/75" aria-hidden="true"></div>
     <div class="container-x max-w-6xl">
         <ul class="mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.72rem] font-bold uppercase tracking-wide max-sm:text-[0.6rem]">
             <li>120 New Zealand Locations</li><li class="border-l border-white/30 pl-6">89 Private Tours</li><li class="border-l border-white/30 pl-6">15 Professional Guides</li>
         </ul>
         <h1 id="hero-title" class="mt-5 text-[1.6rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             Find the best value vacation
-            <span class="mt-1 block font-normal italic"><span class="underline decoration-brand-red decoration-2 underline-offset-[0.2em]">Trip to New Zealand</span></span>
+            <span class="mt-3 inline-block bg-brand-red px-5 py-1 font-extrabold text-brand-navy-dark">Trip to New Zealand</span>
         </h1>
         <p class="mx-auto mt-3 max-w-xs text-[0.9rem] font-extrabold italic leading-snug sm:mt-6 sm:max-w-none sm:text-xl">Complete the Survey Below for<br class="max-sm:hidden"> Exclusive Access to Our Top Package Deals</p>
         <p class="mt-4 text-sm font-bold uppercase tracking-wide sm:text-base">Search 100s of deals now</p>
