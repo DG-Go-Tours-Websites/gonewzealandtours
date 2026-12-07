@@ -28,24 +28,25 @@
     return cards.length > 1 && cards.slice(0, 3).every(function (c) { return /\d+\s*Day\s*\/\s*\d+\s*Night/i.test(c.textContent) || !!c.querySelector('a[href*="/package/"]'); });
   };
 
-  function build(widget, forced) {
-    var container = forced || widget.querySelector('.elementor-loop-container');
+  // any = true: every swiper / row of cards is converted (value points, reviews, gallery, tour-type cards ...); false: only package lists
+  function build(widget, forced, any) {
+    var container = forced || widget.querySelector('.elementor-loop-container') || widget.querySelector('.swiper');
     if (!container || widget.__nzmp) return;
-    var cards = cardsOf(container).filter(function (c) { return /\d+\s*Day\s*\/\s*\d+\s*Night/i.test(c.textContent) || !!c.querySelector('a[href*="/package/"]'); });
-    if (!isPackages(cards)) return;
+    var cards = any ? cardsOf(container) : cardsOf(container).filter(function (c) { return /\d+\s*Day\s*\/\s*\d+\s*Night/i.test(c.textContent) || !!c.querySelector('a[href*="/package/"]'); });
+    if (any ? cards.length < 2 : !isPackages(cards)) return;
     widget.__nzmp = true;
     if (container.swiper && container.swiper.destroy) { try { container.swiper.destroy(true, true); } catch (e) { /* ignore */ } }
 
     var wrap = document.createElement('div'); wrap.className = 'nzmp';
-    var track = document.createElement('div'); track.className = 'nzmp-track'; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Packages'); track.tabIndex = 0;
+    var track = document.createElement('div'); track.className = 'nzmp-track'; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Carousel'); track.tabIndex = 0;
     cards.forEach(function (c, i) {
       var slot = document.createElement('div'); slot.className = 'nzmp-slot'; slot.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
       c.removeAttribute('style'); c.classList.remove('swiper-slide'); slot.appendChild(c); track.appendChild(slot);
     });
     var bar = document.createElement('div'); bar.className = 'nzmp-bar';
-    bar.innerHTML = '<button type="button" class="nzmp-btn" aria-label="Previous package"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    bar.innerHTML = '<button type="button" class="nzmp-btn" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
       + '<div class="nzmp-pos"><p><span class="nzmp-now">1</span> / ' + cards.length + '</p><div class="nzmp-prog" aria-hidden="true"><i></i></div></div>'
-      + '<button type="button" class="nzmp-btn" aria-label="Next package"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+      + '<button type="button" class="nzmp-btn" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     wrap.appendChild(track); wrap.appendChild(bar);
     container.parentNode.insertBefore(wrap, container); container.style.display = 'none';
     // archive pages are paginated: keep "Next" / page links visible, right under the carousel
@@ -74,10 +75,33 @@
     wrap.__nzmp = { move: move, index: index };
   }
 
+  // the three tour-type cards (Self Drive / Chauffeur Driven / Coach Tours): their common parent holds one card per type
+  function tourTypeRow() {
+    var names = ['Self Drive', 'Chauffeur Driven', 'Coach Tours'], found = null;
+    [].slice.call(document.querySelectorAll('h2,h3')).forEach(function (h) {
+      if (found || h.closest('header, .elementskit-megamenu-panel, nav, footer, .nzmp') || h.textContent.trim() !== names[0]) return;
+      var n = h;
+      while (n.parentElement && n.parentElement !== document.body) {
+        var p = n.parentElement;
+        var heads = [].slice.call(p.querySelectorAll('h2,h3')).map(function (x) { return x.textContent.trim(); });
+        if (names.every(function (nm) { return heads.indexOf(nm) > -1; })) {
+          var kids = [].slice.call(p.children).filter(function (k) { return !/^(STYLE|SCRIPT)$/.test(k.tagName); });
+          if (kids.length === 3 && kids.every(function (k) { return k.querySelector('h2,h3'); })) { found = p; }
+          break;
+        }
+        n = p;
+      }
+    });
+    return found;
+  }
+
   function run() {
-    document.querySelectorAll('.elementor-widget-loop-grid, .elementor-widget-loop-carousel').forEach(function (w) { build(w); });
+    document.querySelectorAll('.elementor-widget-n-carousel, .elementor-widget-nested-carousel, .elementor-widget-loop-carousel').forEach(function (w) { build(w, null, true); });
+    document.querySelectorAll('.elementor-widget-dce-acf-repeater-v2').forEach(function (w) { if (w.querySelector('.swiper')) build(w, null, true); }); // package page: Duration / Price / People going
+    document.querySelectorAll('.elementor-widget-loop-grid').forEach(function (w) { build(w); });
     // theme archives (a location's packages): main > .page-content > article.post
-    document.querySelectorAll('main .page-content').forEach(function (pc) { build(pc, pc); });
+    if (document.body.classList.contains('archive')) document.querySelectorAll('main .page-content').forEach(function (pc) { build(pc, pc); });
+    var row = tourTypeRow(); if (row && !row.__nzmp) { row.__nzmp = true; build({ querySelector: function () { return null; }, querySelectorAll: function () { return []; } }, row, true); }
   }
   var tries = 0;
   function start() { run(); if (++tries < 6) setTimeout(run, 500 * tries); }
