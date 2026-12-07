@@ -57,4 +57,4 @@ for (const [path, html] of pages) {
   mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, rewrite(html));
 }
 console.log('assets saved', [...assets.values()].filter(Boolean).length, 'failed', failed.length);
-writeFileSync('_source/mirror-failed.txt', failed.join('\n'));
+writeFileSync('storage/app/mirror-failed.txt', failed.join('\n'));
