@@ -13,3 +13,5 @@ Not copied: the live site's server-side features. Forms, search and reCAPTCHA st
 
 After running the mirror script, also run `node scripts/source-import/fix-asset-urls.mjs` (points absolute live-site asset URLs inside CSS/JS at local paths).
 Elementor loads some bundles only at runtime (public/wp-content/plugins/elementor/assets/js/chunks/*, elementor-pro/assets/js/*.bundle.min.js); these were fetched separately.
+
+Phones (<768px): `public/nz-mobile/mobile-packages.{js,css}` turn every list of package cards into a swipe carousel (next card peeks in, prev/next buttons, "n / total" counter, 5s autoplay that stops on touch), as on Go Iceland Tours. `MirrorController` injects both files at serve time; the mirrored pages in `resources/mirror` are unchanged, and wider screens render exactly like the live site.

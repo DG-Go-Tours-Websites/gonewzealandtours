@@ -1,0 +1,24 @@
+/* Phone package carousels (see mobile-packages.js). Only active below 768px; the script does nothing on wider screens. */
+@media (max-width: 767px) {
+  .nzmp { position: relative; width: 100%; min-width: 0; }
+  .nzmp-track {
+    display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 0 16px 12px;
+    scroll-snap-type: x mandatory; scroll-padding-left: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .nzmp-track::-webkit-scrollbar { display: none; }
+  .nzmp-track:focus-visible { outline: 3px solid #EA9216; outline-offset: -3px; }
+  .nzmp-slot { flex: 0 0 86%; max-width: 86%; scroll-snap-align: start; min-width: 0; }
+  .nzmp-slot > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+  .nzmp-bar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; padding: 0 16px; }
+  .nzmp-btn {
+    display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 9999px;
+    border: 1px solid #183448; background: transparent; color: #183448; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .nzmp-btn:active { background: #183448; color: #fff; }
+  .nzmp-btn:focus-visible { outline: 3px solid #EA9216; outline-offset: 2px; }
+  .nzmp-pos { width: 112px; text-align: center; }
+  .nzmp-pos p { margin: 0; font: 600 14px/1.4 Inter, system-ui, sans-serif; color: #183448; font-variant-numeric: tabular-nums; }
+  .nzmp-prog { height: 4px; margin-top: 6px; overflow: hidden; border-radius: 2px; background: rgba(234, 146, 22, .25); }
+  .nzmp-prog i { display: block; height: 100%; width: 0; background: #EA9216; transition: width .25s; }
+  @media (prefers-reduced-motion: reduce) { .nzmp-track { scroll-behavior: auto; } .nzmp-prog i { transition: none; } }
+}
