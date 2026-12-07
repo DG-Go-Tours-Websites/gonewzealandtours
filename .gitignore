@@ -23,3 +23,5 @@ yarn-error.log
 /.zed
 .deploy.env
 _source/
+public/wp-content/
+public/wp-includes/

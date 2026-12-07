@@ -39,6 +39,15 @@ Route::get('/thank-you', [EnquiryController::class, 'thankYou'])->name('thank-yo
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
+// Exact static copy of gonewzealandtours.com (scripts/source-import/mirror-live.mjs): pages in resources/mirror, assets in public/wp-content etc.
+Route::get('/mirror/{path?}', function (?string $path = null) {
+    $path = trim((string) $path, '/');
+    $file = resource_path('mirror/'.($path === '' ? 'index' : $path).'/index.html');
+    abort_unless(! str_contains($path, '..') && is_file($file), 404);
+
+    return response(file_get_contents($file))->header('Content-Type', 'text/html; charset=UTF-8');
+})->where('path', '.*');
+
 require __DIR__.'/admin.php';
 
 // Platform paths and older addresses -> the gonewzealandtours.com URLs (301), so old links and bookmarks keep working
