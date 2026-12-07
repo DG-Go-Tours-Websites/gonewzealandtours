@@ -10,6 +10,10 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TourTypeController;
 use Illuminate\Support\Facades\Route;
 
+// The exact static copy of gonewzealandtours.com (scripts/source-import/mirror-live.mjs) is the public site. It is registered first so it overrides
+// the Laravel pages below; /admin and POST /enquiry keep working. Delete this line to bring the Laravel build back.
+Route::get('/{path?}', App\Http\Controllers\MirrorController::class)->where('path', '^(?!admin).*')->name('mirror');
+
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
@@ -38,15 +42,6 @@ Route::get('/thank-you', [EnquiryController::class, 'thankYou'])->name('thank-yo
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
-
-// Exact static copy of gonewzealandtours.com (scripts/source-import/mirror-live.mjs): pages in resources/mirror, assets in public/wp-content etc.
-Route::get('/mirror/{path?}', function (?string $path = null) {
-    $path = trim((string) $path, '/');
-    $file = resource_path('mirror/'.($path === '' ? 'index' : $path).'/index.html');
-    abort_unless(! str_contains($path, '..') && is_file($file), 404);
-
-    return response(file_get_contents($file))->header('Content-Type', 'text/html; charset=UTF-8');
-})->where('path', '.*');
 
 require __DIR__.'/admin.php';
 
