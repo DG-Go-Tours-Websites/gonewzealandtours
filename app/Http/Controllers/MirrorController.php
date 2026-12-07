@@ -19,9 +19,12 @@ class MirrorController extends Controller
         $html = str_replace(['/mirror/', '\\/mirror\\/'], ['/', '\\/'], (string) file_get_contents($file));
 
         // Phone package carousels (public/nz-mobile): the one deliberate change to the copy; wider screens render exactly as the live site.
-        $v = @filemtime(public_path('nz-mobile/mobile-packages.js'));
-        $html = preg_replace('~</head>~i', '<link rel="stylesheet" href="/nz-mobile/mobile-packages.css?v='.$v.'"></head>', $html, 1);
-        $html = preg_replace('~</body>~i', '<script src="/nz-mobile/mobile-packages.js?v='.$v.'" defer></script></body>', $html, 1);
+        // ?nz=live serves the page without it (used to compare the copy with the live site).
+        if (request()->query('nz') !== 'live') {
+            $v = @filemtime(public_path('nz-mobile/mobile-packages.js'));
+            $html = preg_replace('~</head>~i', '<link rel="stylesheet" href="/nz-mobile/mobile-packages.css?v='.$v.'"></head>', $html, 1);
+            $html = preg_replace('~</body>~i', '<script src="/nz-mobile/mobile-packages.js?v='.$v.'" defer></script></body>', $html, 1);
+        }
 
         return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
     }

@@ -42,7 +42,8 @@ while (queue.length) {
   });
 }
 
-const rewrite = (html) => html.replace(ORIGIN_RE, (m, rest) => {
+const rewrite = (html) => html.replace(ORIGIN_RE, (m, rest, offset, str) => {
+  if (str[offset - 1] === '@') return m; // e-mail-like text such as privacy@https://host/ (a typo on the live site) stays as written
   const escaped = m.includes(BS + '/');
   const p = (rest || '/').split(BS + '/').join('/');
   const bare = p.split('?')[0].split('#')[0];
