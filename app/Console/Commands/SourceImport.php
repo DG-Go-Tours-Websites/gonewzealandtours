@@ -182,8 +182,7 @@ class SourceImport extends Command
     {
         $this->info('Packages');
         $types = TourType::pluck('id', 'slug');
-        $dests = Destination::all();
-        $styles = TravelStyle::pluck('id', 'slug');
+        $dests = Destination::all()->keyBy('slug');
         $created = 0;
 
         foreach ($this->json('packages.json') as $i => $p) {
@@ -191,62 +190,74 @@ class SourceImport extends Command
             if ($existing && ! $this->option('refresh')) {
                 continue;
             }
-            $typeSlug = collect(['chauffeur-driven', 'self-drive', 'coach-tours'])->first(fn ($t) => in_array($t, $p['tour_type'], true)) ?? 'coach-tours';
-            $text = $p['title'].' '.$p['slug'].' '.implode(' ', array_column($p['itinerary'], 'title'));
-            $region = match (true) {
-                in_array('scotland-and-ireland-tours', $p['tour_type'], true) || str_contains($p['slug'], 'ireland') => 'scotland-ireland',
-                (bool) preg_match('/britain|british|england-scotland-wales|england, scotland/i', $text) => 'britain',
-                (bool) preg_match('/wales|pembrokeshire/i', $p['title'].' '.$p['slug']) => 'wales',
-                (bool) preg_match('/england|cotswolds|yorkshire|oxford/i', $p['title'].' '.$p['slug']) => 'england',
-                default => 'scotland',
+            // the source's own tour_type taxonomy; the three "Classic North Island Explorer" drafts have none (self-drive by name)
+            $typeSlug = match (true) {
+                in_array('chauffeur-driven', $p['tour_type'], true) => 'chauffeur-driven',
+                in_array('coach-tour', $p['tour_type'], true) => 'coach-tours',
+                default => 'self-drive',
             };
 
-            // Scottish destinations the itinerary visits, in route order
-            $route = mb_strtolower(implode(' ', array_map(fn ($d) => $d['title'].' '.$d['body'], $p['itinerary'])));
-            $keys = ['edinburgh' => ['edinburgh'], 'isle-of-skye' => ['skye'], 'loch-ness' => ['loch ness', 'inverness'],
-                'glencoe' => ['glencoe', 'glen coe', 'fort william'], 'st-andrews' => ['st andrews', 'st. andrews', 'fife']];
-            $hits = [];
-            foreach ($dests as $d) {
-                $pos = collect($keys[$d->slug] ?? [mb_strtolower($d->name)])->map(fn ($k) => mb_strpos($route, $k))->filter(fn ($x) => $x !== false)->min();
-                if ($pos !== null && in_array($region, ['scotland', 'scotland-ireland', 'britain'], true)) {
-                    $hits[$d->id] = $pos;
+            // destinations: the source's location taxonomy when the package has one, else the places named in the itinerary
+            $slugs = array_values(array_filter($p['locations'], fn ($l) => isset($dests[$l])));
+            if (! $slugs) {
+                $route = mb_strtolower(implode(' ', array_map(fn ($d) => $d['title'].' '.$d['body'], $p['itinerary'])));
+                $keys = ['auckland' => ['auckland'], 'bay-of-islands' => ['bay of islands', 'paihia'], 'bay-of-plenty' => ['bay of plenty', 'tauranga', 'mount maunganui'],
+                    'rotorua' => ['rotorua'], 'waikato' => ['waikato', 'hamilton', 'waitomo'], 'hawkes-bay' => ['hawke', 'napier'], 'gisborne' => ['gisborne'],
+                    'wellington' => ['wellington'], 'picton' => ['picton'], 'kaikoura' => ['kaikoura', 'kaikōura'], 'christchurch' => ['christchurch'],
+                    'canterbury' => ['canterbury', 'tekapo'], 'aoraki' => ['aoraki', 'mount cook', 'mt cook'], 'abel-tasman' => ['abel tasman']];
+                $hits = [];
+                foreach ($keys as $slug => $words) {
+                    $pos = collect($words)->map(fn ($w) => mb_strpos($route, $w))->filter(fn ($x) => $x !== false)->min();
+                    $pos !== null && ($hits[$slug] = $pos);
                 }
+                asort($hits);
+                $slugs = array_keys($hits);
             }
-            asort($hits);
+            $ids = collect($slugs)->map(fn ($s) => $dests[$s]->id)->values();
 
+            $card = $p['card'] ?? null;
+            $nights = $card['nights'] ?? null;
+            if (! $nights && preg_match('/(\d+)\s*Day/i', (string) ($p['duration_text'] ?? ''), $m)) {
+                $nights = max(1, (int) $m[1] - 1);
+            }
+            $nights = $nights ?: max(1, count($p['itinerary']) - 1);
             $paras = array_values(array_filter(array_map('trim', preg_split('/\n{1,}/', (string) $p['description']))));
-            $itinerary = array_map(fn ($d) => ['title' => $d['title'], 'body' => $d['body'], 'images' => array_values(array_filter(array_map(fn ($s) => $this->image($this->ref($s), "{$p['title']}, day {$d['n']}"), array_slice($d['images'] ?? [], 0, 2))))], $p['itinerary']);
+
+            $itinerary = array_map(fn ($d) => [
+                'title' => 'Day '.$d['n'].': '.$d['title'], 'body' => trim($d['body'].($d['overnight'] ? "\nOvernight: ".$d['overnight'] : '')), 'images' => [],
+            ], $p['itinerary']);
+            // "Tour highlights": one block per day, its bullet points as the text
+            $highlights = array_map(fn ($h) => ['title' => $h['title'], 'text' => implode("\n", $h['points']), 'image' => null], $p['highlights']);
+            $inclusions = [];
+            foreach ($p['includes'] as $g) {
+                $g['group'] && $inclusions[] = $g['group'].':';
+                array_push($inclusions, ...$g['items']);
+            }
 
             $attrs = [
-                'tour_type_id' => $types[$typeSlug], 'destination_id' => array_key_first($hits), 'region' => $region,
-                'slug' => $p['slug'], 'title' => $p['title'], 'nights' => max(1, ($p['days_in_title'] ?: count($p['itinerary'])) - 1),
-                'price_from' => $p['price_from'], 'price_was' => $p['price_was'], 'currency' => 'USD',
+                'tour_type_id' => $types[$typeSlug], 'destination_id' => $ids->first(), 'region' => 'new-zealand',
+                'slug' => $p['slug'], 'title' => $p['title'], 'nights' => $nights,
+                'price_from' => $card['price_from'] ?? $p['price_from'], 'price_was' => $card['price_was'] ?? null, 'currency' => 'USD',
                 'summary' => Str::limit($paras[0] ?? '', 480), 'description' => implode('', array_map(fn ($x) => '<p>'.e($x).'</p>', $paras)),
-                'highlights' => $p['highlights'], 'itinerary' => $itinerary, 'overnights' => $p['overnights'],
-                'inclusions' => $p['includes'], 'exclusions' => [],
+                'highlights' => $highlights, 'itinerary' => $itinerary,
+                'overnights' => array_map(fn ($l) => ['place' => $l, 'nights' => null], $p['overnights']),
+                'inclusions' => $inclusions, 'exclusions' => [],
                 'is_published' => true, 'is_sample' => false, 'is_featured' => false, 'sort' => 100 + $i,
-                'seo_title' => preg_replace('/\s*\(\d+ Days?\)\s*$/i', '', $p['title']).' | Go New Zealand Tours',
+                'seo_title' => $p['title'].' | Go New Zealand Tours',
                 'meta_description' => Str::limit($paras[0] ?? $p['title'], 155), 'source_url' => $p['url'],
             ];
             $pkg = $existing ?? new Package();
             $pkg->fill($attrs)->save();
             $existing?->trashed() && $existing->restore();
 
-            $pkg->featuredDestinations()->sync(array_slice(array_keys($hits), 1));
-            $pkg->travelStyles()->sync(array_values(array_filter([
-                preg_match('/leisure|slow/i', $p['title']) ? ($styles['slow'] ?? null) : null,
-                $typeSlug === 'chauffeur-driven' ? ($styles['luxury'] ?? null) : null,
-                preg_match('/whisky|distiller/i', $route) ? ($styles['whisky-food'] ?? null) : null,
-                preg_match('/castle|histor|heritage|clan/i', $route) ? ($styles['cultural-heritage'] ?? null) : null,
-                preg_match('/hike|hiking|walk|kayak|adventure/i', $route) ? ($styles['adventure'] ?? null) : null,
-                $region === 'scotland' ? ($styles['scenic'] ?? null) : null,
-            ])));
+            $pkg->featuredDestinations()->sync($ids->slice(1)->all());
+            $pkg->travelStyles()->sync([]);
 
-            // cover first, then one photo per day for the gallery
+            // cover first, then the map image
             $pkg->images()->delete();
-            $photos = array_values(array_unique(array_filter([$this->ref($p['cover'] ?? null), ...array_map(fn ($d) => $this->ref($d['images'][0] ?? null), $p['itinerary'])])));
-            foreach (array_slice($photos, 0, 12) as $n => $ref) {
-                if ($path = $this->image($ref, $p['title'])) {
+            $photos = array_values(array_unique(array_filter([$p['cover'] ?? null, ...array_slice($p['images'], 0, 0)])));
+            foreach ($photos as $n => $ref) {
+                if ($path = $this->image($ref, $p['cover_alt'] ?: $p['title'])) {
                     $pkg->images()->create(['path' => $path, 'alt' => Media::where('path', $path)->value('alt') ?: $p['title'], 'sort' => $n]);
                 }
             }
@@ -254,7 +265,6 @@ class SourceImport extends Command
             $this->line("  {$p['slug']}");
         }
 
-        // the SAMPLE starter packages give way to the real catalogue
         $hidden = Package::where('is_sample', true)->where('is_published', true)->update(['is_published' => false]);
         $this->info("  $created packages imported, $hidden sample packages unpublished");
     }

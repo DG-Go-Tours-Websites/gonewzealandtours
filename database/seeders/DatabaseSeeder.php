@@ -12,12 +12,8 @@ class DatabaseSeeder extends Seeder
         $this->seedAdmin();
         $this->call([
             PagesSeeder::class,
-            ImageSeeder::class,     // photos first: the catalogue and posts link them by stem
             CatalogSeeder::class,
             QuizSeeder::class,
-            ContentSeeder::class,
-            TourTypeFaqSeeder::class,
-            PageFaqSeeder::class,
         ]);
     }
 
