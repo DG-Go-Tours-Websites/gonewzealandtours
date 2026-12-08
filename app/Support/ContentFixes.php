@@ -44,7 +44,7 @@ class ContentFixes
         $footAt = stripos($html, 'data-elementor-type="footer"');
         $headAt = stripos($html, 'data-elementor-type="header"');
         if ($mainAt !== false) {
-            $strip = fn (string $s) => preg_replace_callback('~<(h[1-6])\b([^>]*)>~i', fn ($m) => stripos($m[2], 'role=') === false ? '<'.$m[1].$m[2].' role="presentation">' : $m[0], $s);
+            $strip = fn (string $s) => preg_replace_callback('~<(h[1-6])\b([^>]*)>~i', fn ($m) => stripos($m[2], 'role=') === false ? '<'.$m[1].preg_replace('~\s+aria-level="\d"~', '', $m[2]).' role="presentation">' : $m[0], $s);
             $start = $headAt !== false && $headAt < $mainAt ? $headAt : 0;
             $before = substr($html, 0, $start); $header = substr($html, $start, $mainAt - $start); $rest = substr($html, $mainAt);
             if ($footAt !== false && $footAt > $mainAt) {
