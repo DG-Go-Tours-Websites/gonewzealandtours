@@ -11,3 +11,6 @@
 
 /* Gallery photos are 16:9 files shown in a box of another shape: crop instead of squeezing them. */
 .wp-caption img.attachment-full { object-fit: cover; }
+
+/* Every boxed section is 1390px wide (the live site mixes 1290px, 1390px, a mistyped 13990px and 2100px); narrower windows still fill the width. */
+.e-con-boxed>.e-con-inner{max-width:min(100%,1390px)!important}

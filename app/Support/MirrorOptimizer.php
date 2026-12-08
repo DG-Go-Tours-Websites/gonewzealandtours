@@ -141,7 +141,7 @@ class MirrorOptimizer
         }
 
         // 7. fixes (css + js) and the interaction loader
-        $v = @filemtime(public_path('nz-fixes/fixes.js'));
+        $v = max((int) @filemtime(public_path('nz-fixes/fixes.js')), (int) @filemtime(public_path('nz-fixes/fixes.css')));
         if (! self::off('fx')) { $head .= '<link rel="stylesheet" href="/nz-fixes/fixes.css?v='.$v.'">'; }
         $loader = '<script>'.file_get_contents(public_path('nz-fixes/loader.js')).'</script>'
             .(self::off('fx') ? '' : '<script src="/nz-fixes/fixes.js?v='.$v.'" defer></script>');
