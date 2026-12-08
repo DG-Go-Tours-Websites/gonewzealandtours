@@ -49,16 +49,22 @@
   function lum(c) { return 0.2126 * chan(c.r) + 0.7152 * chan(c.g) + 0.0722 * chan(c.b); }
   function ratio(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
   function bgOf(el) {
+    // Walk the whole chain: a photo (or an overlay on a photo) anywhere behind the text means the real background is unknown, so leave the text alone,
+    // even when a nearer container has a plain colour (Elementor puts a white colour behind many photo sections).
+    var found = null;
     for (var p = el; p && p.nodeType === 1; p = p.parentElement) {
-      var c = rgb(getComputedStyle(p).backgroundColor); if (c && c.a > 0.95) return c;
-      if (getComputedStyle(p).backgroundImage !== 'none') return null; // photo behind the text: leave it alone
+      var cs = getComputedStyle(p);
+      if (cs.backgroundImage !== 'none' || p.hasAttribute('data-dce-background-image-url') || p.hasAttribute('data-dce-background-overlay-color')) return null;
+      if (!found) { var c = rgb(cs.backgroundColor); if (c && c.a > 0.95) found = c; }
     }
-    return { r: 255, g: 255, b: 255, a: 1 };
+    return found || { r: 255, g: 255, b: 255, a: 1 };
   }
   function fixContrast(el) {
     if (!el.getClientRects().length || !text(el)) return;
     var cs = getComputedStyle(el); var fg = rgb(cs.color), bg = bgOf(el); if (!fg || !bg) return;
-    if (ratio(fg, bg) >= 4.5) return;
+    var r0 = ratio(fg, bg);
+    if (r0 >= 4.5) return;
+    if (r0 < 1.8) return; // text that is almost invisible against the detected colour: something we cannot see (an overlay) sits behind it; do not touch
     var toDark = lum(bg) > 0.4; // light background: darken the text; dark background: lighten it
     var target = toDark ? { r: 15, g: 34, b: 48 } : { r: 255, g: 255, b: 255 };
     var best = null;
