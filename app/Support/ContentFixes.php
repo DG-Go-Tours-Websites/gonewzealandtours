@@ -52,6 +52,30 @@ class ContentFixes
             }
             $html = $before.$strip($header).$rest;
         }
+        // Buttons that put white text on the brand orange (2.4:1): use a deeper orange (5:1). Done in the page's own CSS rules, so no script has to run.
+        $html = preg_replace_callback('~\.elementor-button\{[^}]*\}~', function ($m) {
+            $rule = $m[0];
+            if (! preg_match('~(?<![-\w])color:\s*(?:var\(\s*--e-global-color-dd0a96b\s*\)|#fff(?:fff)?)\s*[;}]~i', $rule)) {
+                return $rule;
+            }
+
+            return preg_replace('~background-color:\s*(?:var\(\s*--e-global-color-(?:secondary|accent)\s*\)|#ea9216)~i', 'background-color:#b45309', $rule);
+        }, $html);
+        // The "% off" pills (white on orange) and the small Google-blue link text (3.6:1)
+        $html = preg_replace('~(\{background-color:)var\(\s*--e-global-color-secondary\s*\)(;padding:7px 10px 7px 10px;border-radius:50px)~', '${1}#b45309${2}', $html);
+        $html = preg_replace('~(font-size:12px;font-weight:400;color:)#4285F4;~i', '${1}#1558b0;', $html);
+        // Selected tabs (white on orange)
+        $html = preg_replace_callback('~[^{}]*e-n-tab-title\[aria-selected="true"\][^{}]*\{[^}]*\}~', fn ($m) => preg_replace('~background:\s*var\(\s*--e-global-color-(?:accent|secondary)\s*\)~', 'background:#b45309', $m[0]), $html);
+        // The theme's "Skip to content" link needs somewhere to go; package pages have no <main id="content">
+        if (str_contains($html, 'href="#content"') && ! str_contains($html, 'id="content"')) {
+            // the page body (single-post on package pages, wp-page elsewhere), not the menu templates
+            $html = preg_replace('~<div (?=data-elementor-type="(?:single-post|wp-page)")~', '<div id="content" tabindex="-1" ', $html, 1);
+        }
+        // Images: the logo gets a name; images with no alt attribute (the survey icons) are decorative
+        $html = preg_replace('~(<img\b[^>]*main-logo[^>]*?\balt=\\\\?")(\\\\?")~i', '${1}Go New Zealand Tours${2}', $html);
+        // plain markup: <img ...>; inside the page's JSON the quotes are escaped: <img ...\">
+        $html = preg_replace('~<img\b(?![^>]*\balt=)([^>\\\\]*?)\s*/?>~i', '<img$1 alt="">', $html);
+        $html = preg_replace('~<img\b(?![^>]*\balt=)([^>]*?\\\\")\s*/?>~i', '<img$1 alt=\\"\\">', $html);
         // Package cards repeat "Package Inclusions:" as a level-2 heading; it is a sub-heading of each card
         $html = preg_replace('~<h2\b([^>]*)>(\s*(?:<[^>]+>\s*)*Package Inclusions:)~i', '<h2$1 aria-level="4">$2', $html);
 

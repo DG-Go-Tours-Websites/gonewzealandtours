@@ -76,7 +76,16 @@
     if (!best) best = target;
     el.style.setProperty('color', 'rgb(' + Math.round(best.r) + ',' + Math.round(best.g) + ',' + Math.round(best.b) + ')', 'important');
   }
+  function skipLink() {
+    var main = document.querySelector('main') || document.querySelector('[data-elementor-type="wp-page"], [data-elementor-type="single-page"]');
+    if (!main || document.querySelector('.nz-skip, .skip-link')) return;
+    if (!main.id) main.id = 'nz-main';
+    main.setAttribute('tabindex', '-1');
+    var a = document.createElement('a'); a.className = 'nz-skip'; a.href = '#' + main.id; a.textContent = 'Skip to content';
+    document.body.insertBefore(a, document.body.firstChild);
+  }
   function contrast() {
+    skipLink();
     var nodes = [].slice.call(document.querySelectorAll('a, button, .elementor-button-text, .e-n-tab-title-text, h1, h2, h3, h4, h5, h6'));
     var i = 0;
     (function chunk() {
