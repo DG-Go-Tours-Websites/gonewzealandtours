@@ -45,6 +45,8 @@ class MirrorController extends Controller
             $html = preg_replace('~("adminAjax":")https?:(?:\\\\?/){2}[^"]*?wp-admin(?:\\\\?/)admin-ajax\.php~', '${1}/wp-admin/admin-ajax.php', $html);
             // Admin edits.
             $html = ContentOverrides::apply($html, $path);
+            // Share previews and structured data, built from the page's final title and description.
+            $html = \App\Support\SeoTags::add($html, $path, request()->getSchemeAndHttpHost());
         }
 
         // Phone package carousels (public/nz-mobile): the one deliberate change to the copy; wider screens render exactly as the live site.

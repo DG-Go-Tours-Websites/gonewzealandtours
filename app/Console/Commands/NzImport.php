@@ -108,6 +108,14 @@ class NzImport extends Command
         foreach ($forms as &$f) { unset($f['raw']); }
         file_put_contents(resource_path('mirror-snippets/nf-forms.json'), json_encode($forms, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
 
+        // Home page: a descriptive title and description in place of the live site's bare "GoNewZealandTours" (only while still untouched)
+        if ($home = Page::where('path', '')->first()) {
+            $o = $home->original ?? [];
+            if ($home->seo_title === ($o['seo_title'] ?? null)) { $home->seo_title = 'Go New Zealand Tours | Self-Drive, Chauffeur & Coach Tours'; }
+            if ($home->meta_description === ($o['meta_description'] ?? null) || blank($home->meta_description)) { $home->meta_description = 'Plan your New Zealand holiday with Go New Zealand Tours: self-drive, chauffeur-driven and coach tour packages with expert local guides and 24/7 support.'; }
+            $home->save();
+        }
+
         $this->settings($root);
         $this->admin();
         ContentOverrides::forget();
