@@ -12,6 +12,19 @@ Use the production-like router (gzip + long cache headers, which `php artisan se
 `php artisan serve --port=8010` also works, but its PageSpeed numbers are much worse (no compression, no caching).
 On Apache, `public/.htaccess` does the same (mod_deflate, mod_expires, mod_headers).
 
+## Admin (`/admin`)
+Log in at http://127.0.0.1:8010/admin (email and password: `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` in `.env`). Set up once:
+
+    php artisan migrate          # database gonewzealandtours_admin (MySQL, root, no password: see .env)
+    php artisan nz:import        # reads resources/mirror: 65 pages, 41 packages, FAQ questions, quiz wording, contact details, form field list; creates the admin user
+    php artisan storage:link
+
+- **Enquiries**: the saved site's forms (survey, quote popup, contact, newsletter) post to `/wp-admin/admin-ajax.php` on this site (`FormController`) instead of the original owner's, and land in the inbox: search/filter, status, notes, CSV export, delete, GoHighLevel sync + retry, e-mail to the staff addresses in Site settings.
+- **Pages / Packages / FAQs / Quiz / Site settings**: edits show on the website at once. `App\Support\ContentOverrides` swaps the admin value for the live site's original (kept in each row's `original`) when a page is served; `resources/mirror` is never edited. Per page or package: SEO title, meta description, noindex, switch off (404, and removed from card lists), main heading, "find and replace" for any text. Package titles/durations, FAQ questions, quiz wording and the phone, email and social links change wherever that exact text stands on its own (cards, menus, headings). A package added in the admin shows the saved page of an existing package ("layout of") with its own title; it is not added to the card lists.
+- **Admin users**, **Integrations** (reCAPTCHA / GoHighLevel keys, stored encrypted), **Speed up the site** (`artisan optimize` from the browser).
+- Limits: answer text of FAQs, testimonials (an embedded widget) and images are not editable fields; use "find and replace" for wording. Photos cannot be swapped.
+- `?nz=live` bypasses the optimizer and the admin edits (page exactly as saved).
+
 ## What is where
 - `resources/mirror/<path>/index.html`: the 106 pages exactly as the live site served them (never edited)
 - `public/wp-content`, `public/wp-includes`: the live site's assets at the same paths (git-ignored, 357 MB; recreate with the scripts below)
