@@ -20,8 +20,3 @@
 .nz-skip { position: absolute; left: 8px; top: -60px; z-index: 100000; background: #0f2230; color: #fff !important; padding: 12px 18px; border-radius: 6px; font: 600 16px/1.2 sans-serif; text-decoration: none; transition: top .15s; }
 .nz-skip:focus { top: 8px; }
 
-/* Default buttons: white text on the brand orange is only 2.4:1; a deeper orange gives 5:1 (buttons with their own colour keep it). */
-.elementor-widget-button .elementor-button { background-color: #b45309; }
-.cn-button { background-color: #b45309 !important; }
-.elementor-element-bdea975 { background-color: #b45309 !important; }
-.elementor-widget-button a.elementor-button, .elementor-widget-loop-grid a.elementor-button { background-color: #b45309; }

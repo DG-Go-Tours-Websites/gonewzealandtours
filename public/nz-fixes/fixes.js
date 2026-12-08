@@ -66,8 +66,9 @@
     var r0 = ratio(fg, bg);
     if (r0 >= 4.5) return;
     if (r0 < 1.8) return; // text that is almost invisible against the detected colour: something we cannot see (an overlay) sits behind it; do not touch
-    var toDark = lum(bg) > 0.4; // light background: darken the text; dark background: lighten it
-    var target = toDark ? { r: 15, g: 34, b: 48 } : { r: 255, g: 255, b: 255 };
+    // aim at whichever of navy / white reads better on this background (the brand orange takes navy: 5.2:1 against 2.4:1 for white)
+    var NAVY = { r: 24, g: 52, b: 72 }, WHITE = { r: 255, g: 255, b: 255 };
+    var target = ratio(NAVY, bg) >= ratio(WHITE, bg) ? NAVY : WHITE;
     var best = null;
     for (var t = 0.1; t <= 1.001; t += 0.1) { // smallest step towards the target that passes (keeps the colour family)
       var c = { r: fg.r + (target.r - fg.r) * t, g: fg.g + (target.g - fg.g) * t, b: fg.b + (target.b - fg.b) * t };
