@@ -36,6 +36,7 @@
     // heading order: never jump more than one level down (the visual size is untouched)
     var prev = 0;
     document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]').forEach(function (h) {
+      if (h.getAttribute('role') === 'presentation') return;
       if (!h.getClientRects().length && !h.closest('.nzmp')) return;
       var lvl = +(h.getAttribute('aria-level') || (h.tagName.match(/^H(\d)$/) || [0, 2])[1]);
       if (prev && lvl > prev + 1) { lvl = prev + 1; h.setAttribute('aria-level', String(lvl)); }
