@@ -24,9 +24,19 @@ class MirrorController extends Controller
             $file = resource_path('mirror/package/'.$tpl.'/index.html');
         }
         abort_unless(is_file($file), 404);
+        // WordPress sends /blog to /blog/ (a permanent redirect); the saved pages live at the slash address.
+        if ($path !== '' && ! str_ends_with(request()->getPathInfo(), '/')) {
+            // (a plain redirect() would strip the trailing slash again)
+            return response('', 301)->header('Location', request()->getPathInfo().'/'.(request()->getQueryString() ? '?'.request()->getQueryString() : ''));
+        }
         abort_if(! $live && ContentOverrides::isUnpublished($path), 404);
 
-        $html = str_replace(['/mirror/', '\\/mirror\\/'], ['/', '\\/'], (string) file_get_contents($file));
+        $html = (string) file_get_contents($file);
+        // The live site's own markup has broken links ("https://https://gonewzealandtours.com//blog/", "//blog/"). Once the domain is turned into
+        // /mirror/ they read "https:///mirror//blog/" and a browser sends the visitor to a host called "blog". Make them plain /blog/.
+        $html = preg_replace('~https?:/{2,3}(?:\\\\?/)mirror(?:\\\\?/)+~', '/mirror/', $html);
+        $html = preg_replace('~(?<![:/])/mirror(?:\\\\?/){2,}~', '/mirror/', $html);
+        $html = str_replace(['/mirror/', '\\/mirror\\/'], ['/', '\\/'], $html);
 
         if (! $live) {
             // Serve-time clean-up for PageSpeed (trackers out, local images, canonical, fixes).
