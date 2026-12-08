@@ -1,0 +1,13 @@
+/* Accessibility / layout fixes applied to the copy of gonewzealandtours.com (see app/Support/MirrorOptimizer.php). */
+.nz-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* The survey card builds itself in JavaScript; reserve its final height so the page does not jump (274px wide screens, 437px phones). */
+.main-quiz { min-height: 274px; }
+@media (max-width: 767px) { .main-quiz { min-height: 437px; } }
+
+/* The scrolling package-name ticker: fixed height so the web font arriving does not shift the page. */
+.marquee { height: 60px; overflow: hidden; }
+@media (max-width: 767px) { .marquee { height: 34px; } }
+
+/* Gallery photos are 16:9 files shown in a box of another shape: crop instead of squeezing them. */
+.wp-caption img.attachment-full { object-fit: cover; }

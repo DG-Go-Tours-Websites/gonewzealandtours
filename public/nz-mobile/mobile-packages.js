@@ -7,8 +7,17 @@
  */
 (function () {
   var MQ = window.matchMedia('(max-width: 767px)');
-  if (!MQ.matches) { MQ.addEventListener && MQ.addEventListener('change', function () { location.reload(); }); return; }
-  MQ.addEventListener && MQ.addEventListener('change', function () { location.reload(); });
+  var START = MQ.matches;
+  // Crossing the phone/desktop width needs the other layout: reload, but only if the new width is still there half a second later and only once
+  // (a tool that briefly resizes the window, such as a full-page screenshot, must not cause a reload loop).
+  if (MQ.addEventListener) MQ.addEventListener('change', function () {
+    setTimeout(function () {
+      if (MQ.matches === START) return;
+      try { if (sessionStorage.getItem('nz-reloaded')) return; sessionStorage.setItem('nz-reloaded', '1'); } catch (e) { /* ignore */ }
+      location.reload();
+    }, 500);
+  });
+  if (!START) return;
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function cardsOf(container) {
@@ -40,7 +49,7 @@
     var wrap = document.createElement('div'); wrap.className = 'nzmp';
     var track = document.createElement('div'); track.className = 'nzmp-track'; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Carousel'); track.tabIndex = 0;
     cards.forEach(function (c, i) {
-      var slot = document.createElement('div'); slot.className = 'nzmp-slot'; slot.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
+      var slot = document.createElement('div'); slot.className = 'nzmp-slot'; slot.setAttribute('role', 'group'); slot.setAttribute('aria-roledescription', 'slide'); slot.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
       c.removeAttribute('style'); c.classList.remove('swiper-slide'); if (/\d+\s*Day\s*\/\s*\d+\s*Night/i.test(c.textContent)) slot.classList.add('nzmp-pkg'); slot.appendChild(c); track.appendChild(slot);
     });
     var bar = document.createElement('div'); bar.className = 'nzmp-bar';
@@ -95,13 +104,21 @@
     return found;
   }
 
+  // Build a carousel only when it is about to be seen (a phone page has ~10; doing them all at load costs main-thread time)
+  function lazy(host, fn) {
+    if (host.__nzq) return; host.__nzq = true;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: '900px 0px' });
+    io.observe(host);
+  }
+
   function run() {
-    document.querySelectorAll('.elementor-widget-n-carousel, .elementor-widget-nested-carousel, .elementor-widget-loop-carousel').forEach(function (w) { build(w, null, true); });
-    document.querySelectorAll('.elementor-widget-dce-acf-repeater-v2').forEach(function (w) { if (w.querySelector('.swiper')) build(w, null, true); }); // package page: Duration / Price / People going
-    document.querySelectorAll('.elementor-widget-loop-grid').forEach(function (w) { build(w); });
+    document.querySelectorAll('.elementor-widget-n-carousel, .elementor-widget-nested-carousel, .elementor-widget-loop-carousel').forEach(function (w) { lazy(w, function () { build(w, null, true); }); });
+    document.querySelectorAll('.elementor-widget-dce-acf-repeater-v2').forEach(function (w) { if (w.querySelector('.swiper')) lazy(w, function () { build(w, null, true); }); }); // package page: Duration / Price / People going
+    document.querySelectorAll('.elementor-widget-loop-grid').forEach(function (w) { lazy(w, function () { build(w); }); });
     // theme archives (a location's packages): main > .page-content > article.post
-    if (document.body.classList.contains('archive')) document.querySelectorAll('main .page-content').forEach(function (pc) { build(pc, pc); });
-    var row = tourTypeRow(); if (row && !row.__nzmp) { row.__nzmp = true; build({ querySelector: function () { return null; }, querySelectorAll: function () { return []; } }, row, true); }
+    if (document.body.classList.contains('archive')) document.querySelectorAll('main .page-content').forEach(function (pc) { lazy(pc, function () { build(pc, pc); }); });
+    var row = tourTypeRow(); if (row && !row.__nzmp) { row.__nzmp = true; lazy(row, function () { build({ querySelector: function () { return null; }, querySelectorAll: function () { return []; } }, row, true); }); }
   }
   var tries = 0;
   function start() { run(); if (++tries < 6) setTimeout(run, 500 * tries); }
