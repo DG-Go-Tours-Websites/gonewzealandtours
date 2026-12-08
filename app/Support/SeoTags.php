@@ -20,8 +20,9 @@ class SeoTags
         $title = html_entity_decode(trim(preg_replace('~\s+~', ' ', self::first('~<title>(.*?)</title>~is', $html))), ENT_QUOTES | ENT_HTML5);
         $desc = html_entity_decode(self::first('~<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)~i', $html), ENT_QUOTES | ENT_HTML5);
         $canonical = self::first('~<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']*)~i', $html) ?: $origin.'/'.($path === '' ? '' : $path.'/');
-        $image = self::image($html, $origin);
         $isPackage = str_starts_with($path, 'package/');
+        // Package pages have no photo of their own in the saved markup (the first background image is the menu's), so they share the logo.
+        $image = $isPackage ? $origin.self::LOGO : self::image($html, $origin);
         $h1 = html_entity_decode(trim(strip_tags(self::first('~<h1\b[^>]*>(.*?)</h1>~is', $html))), ENT_QUOTES | ENT_HTML5);
 
         $meta = [
@@ -78,7 +79,7 @@ class SeoTags
     private static function image(string $html, string $origin): string
     {
         $body = preg_split('~<main\b~i', $html, 2)[1] ?? $html;
-        if (preg_match('~data-dce-background-image-url=["\']([^"\']+\.(?:jpe?g|png|webp))["\']~i', $body, $m)) {
+        if (preg_match('~data-dce-background-image-url=["\']([^"\']+\.(?:jpe?g|webp))["\']~i', $body, $m)) {
             return $origin.preg_replace('~^https?://[^/]+~', '', $m[1]);
         }
 
