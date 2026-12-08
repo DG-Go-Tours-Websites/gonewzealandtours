@@ -52,17 +52,6 @@ class ContentFixes
             }
             $html = $before.$strip($header).$rest;
         }
-        // Buttons that put white text on the brand orange (2.4:1) keep the orange and get navy text (5.2:1). Done in the page's own CSS rules.
-        $html = preg_replace_callback('~\.elementor-button\{[^}]*\}~', function ($m) {
-            $rule = $m[0];
-            $orange = preg_match('~background-color:\s*(?:var\(\s*--e-global-color-(?:secondary|accent)\s*\)|#ea9216)~i', $rule);
-            $white = preg_match('~(?<![-\w])color:\s*(?:var\(\s*--e-global-color-dd0a96b\s*\)|#fff(?:fff)?)\s*[;}]~i', $rule);
-            if (! $orange || ! $white) {
-                return $rule;
-            }
-
-            return preg_replace('~((?<![-\w])(?:color|fill):\s*)(?:var\(\s*--e-global-color-dd0a96b\s*\)|#fff(?:fff)?)~i', '${1}#183448', $rule);
-        }, $html);
         // The small Google-blue link text (3.6:1)
         $html = preg_replace('~(font-size:12px;font-weight:400;color:)#4285F4;~i', '${1}#1558b0;', $html);
         // The theme's "Skip to content" link needs somewhere to go; package pages have no <main id="content">
