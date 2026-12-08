@@ -16,7 +16,7 @@ On Apache, `public/.htaccess` does the same (mod_deflate, mod_expires, mod_heade
 - `resources/mirror/<path>/index.html`: the 106 pages exactly as the live site served them (never edited)
 - `public/wp-content`, `public/wp-includes`: the live site's assets at the same paths (git-ignored, 357 MB; recreate with the scripts below)
 - `app/Http/Controllers/MirrorController.php` + `routes/web.php`: serve every URL from `resources/mirror`
-- `app/Support/MirrorOptimizer.php`: the serve-time optimizer (below)
+- `app/Support/MirrorOptimizer.php`: the serve-time optimizer (below); `app/Support/ContentOverrides.php`: applies admin edits when a page is served; `app/Http/Controllers/Admin/`, `routes/admin.php`, `resources/views/admin/`, `public/admin-assets/`: the admin; `FormController`: receives the forms
 - `public/nz-fixes/` (`fixes.css`, `fixes.js`, `early.js`, `loader.js`): accessibility fixes, the script loader, a phone-only switch
 - `public/nz-mobile/mobile-packages.{js,css}`: phone carousels for every card list (swipe row, prev/next, "n / total", autoplay that stops on touch), as on Go Iceland Tours
 - `public/nz-assets/`: files the live pages load from other places (quiz icons from dreamtripsireland.com, a 1x1 gif for an image that 404s on live)

@@ -1,0 +1,57 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\PackageController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\QuizController;
+use App\Http\Controllers\Admin\SettingsController;
+use Illuminate\Support\Facades\Route;
+
+/* /admin: everything except login requires the `admin` guard. */
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.store');
+
+    Route::middleware('auth:admin')->group(function () {
+        Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('enquiries/export', [EnquiryController::class, 'export'])->name('enquiries.export');
+        Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
+        Route::get('enquiries/{enquiry}', [EnquiryController::class, 'show'])->name('enquiries.show');
+        Route::put('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');
+        Route::post('enquiries/{enquiry}/ghl-retry', [EnquiryController::class, 'retryGhl'])->name('enquiries.ghl-retry');
+        Route::delete('enquiries/{enquiry}', [EnquiryController::class, 'destroy'])->name('enquiries.destroy');
+
+        Route::get('packages', [PackageController::class, 'index'])->name('packages.index');
+        Route::get('packages/create', [PackageController::class, 'create'])->name('packages.create');
+        Route::post('packages', [PackageController::class, 'store'])->name('packages.store');
+        Route::get('packages/{package}/edit', [PackageController::class, 'edit'])->name('packages.edit');
+        Route::put('packages/{package}', [PackageController::class, 'update'])->name('packages.update');
+        Route::delete('packages/{package}', [PackageController::class, 'destroy'])->name('packages.destroy');
+        Route::post('packages/{package}/toggle', [PackageController::class, 'toggle'])->name('packages.toggle');
+
+        Route::get('pages', [PageController::class, 'index'])->name('pages.index');
+        Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
+        Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
+        Route::post('pages/{page}/toggle', [PageController::class, 'toggle'])->name('pages.toggle');
+
+        Route::get('faqs', [FaqController::class, 'index'])->name('faqs.index');
+        Route::put('faqs', [FaqController::class, 'update'])->name('faqs.update');
+
+        Route::get('quiz', [QuizController::class, 'index'])->name('quiz.index');
+        Route::put('quiz', [QuizController::class, 'update'])->name('quiz.update');
+
+        Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::post('settings/caches', [SettingsController::class, 'caches'])->name('settings.caches');
+        Route::get('settings/integrations', [SettingsController::class, 'integrations'])->name('settings.integrations');
+        Route::put('settings/integrations', [SettingsController::class, 'updateIntegrations'])->name('settings.integrations.update');
+
+        Route::resource('users', AdminUserController::class)->except('show')->parameters(['users' => 'user']);
+    });
+});

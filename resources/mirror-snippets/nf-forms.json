@@ -1,0 +1,701 @@
+{
+    "3": {
+        "title": "Main Quiz | Active",
+        "fields": {
+            "15": {
+                "type": "listradio",
+                "label": "What time of year do you want to travel?",
+                "key": "what_time_of_year_do_you_want_to_travel_1754394677735"
+            },
+            "16": {
+                "type": "listradio",
+                "label": "What is your favourite way to see a new country?",
+                "key": "what_is_your_favourite_way_to_see_a_new_country_1699430147969"
+            },
+            "17": {
+                "type": "listselect",
+                "label": "How many people are in your group?",
+                "key": "how_many_people_are_in_your_group_1699430189465"
+            },
+            "18": {
+                "type": "date",
+                "label": "Preferred Travel dates",
+                "key": "preferred_travel_dates_1754376109710"
+            },
+            "19": {
+                "type": "listselect",
+                "label": "How many nights do you want to stay for?",
+                "key": "how_many_nights_do_you_want_to_stay_for_1699430295701"
+            },
+            "20": {
+                "type": "listradio",
+                "label": "Have you booked your flights?",
+                "key": "have_you_booked_your_flights_1755575939237"
+            },
+            "21": {
+                "type": "listradio",
+                "label": "Do you have a budget in mind for your trip?",
+                "key": "do_you_have_a_budget_in_mind_for_your_trip_1755576632197"
+            },
+            "22": {
+                "type": "listradio",
+                "label": "How likely are you to visit New Zealand?",
+                "key": "how_likely_are_you_to_visit_new_zealand_1761744144506"
+            },
+            "280": {
+                "type": "hidden",
+                "label": "Form Source",
+                "key": "form_source_1779445340028"
+            },
+            "142": {
+                "type": "hidden",
+                "label": "UTM Medium",
+                "key": "utm_medium_1771505098946"
+            },
+            "284": {
+                "type": "hidden",
+                "label": "URL Source",
+                "key": "url_source_1779445403704"
+            },
+            "140": {
+                "type": "hidden",
+                "label": "UTM Source",
+                "key": "utm_source_1771504511883"
+            },
+            "143": {
+                "type": "hidden",
+                "label": "UTM Term",
+                "key": "utm_term_1771505152945"
+            },
+            "285": {
+                "type": "hidden",
+                "label": "UTM Content",
+                "key": "utm_content_1779445410577"
+            },
+            "141": {
+                "type": "hidden",
+                "label": "UTM Campaign",
+                "key": "utm_campaign_1771505131245"
+            },
+            "144": {
+                "type": "hidden",
+                "label": "UTM GCLID",
+                "key": "utm_gclid_1771505077849"
+            },
+            "286": {
+                "type": "hidden",
+                "label": "Date and Time Submitted",
+                "key": "date_and_time_submitted_1779445416656"
+            },
+            "23": {
+                "type": "firstname",
+                "label": "First Name",
+                "key": "first_name_1702865858007"
+            },
+            "24": {
+                "type": "lastname",
+                "label": "Last Name",
+                "key": "lastname_1702865850489"
+            },
+            "25": {
+                "type": "email",
+                "label": "Email",
+                "key": "email_1699430493332"
+            },
+            "274": {
+                "type": "listselect",
+                "label": "Country Code",
+                "key": "country_code_1779072372767"
+            },
+            "26": {
+                "type": "phone",
+                "label": "US Phone",
+                "key": "us_phone_1779072566885"
+            },
+            "275": {
+                "type": "phone",
+                "label": "Outside US Phone",
+                "key": "outside_us_phone_1779072590079"
+            },
+            "27": {
+                "type": "html",
+                "label": "HTML",
+                "key": "html_1752762472504"
+            },
+            "28": {
+                "type": "textarea",
+                "label": "Special Request",
+                "key": "special_request_1699430511414"
+            },
+            "29": {
+                "type": "checkbox",
+                "label": "I agree to the <a href=\"/mirror/terms-and-conditions/\" target=\"_blank\" rel=\"noopener\">Terms &amp; Conditions</a> and acknowledge the <a href=\"/mirror/privacy-policy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>. I also agree to receive SMS messages from Go New Zealand Tours regarding my enquiry, booking updates, itinerary updates, reminders, and customer support. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe. Reply HELP for assistance. Consent is not a condition of purchase.",
+                "key": "i_agree_to_the_less_than_a_href_https_gonewzealandtours_com_terms-and-conditions_target_blank_rel_noopener_greater_than_terms_and_amp_conditions_less_than_a_greater_than_and_acknowledge_the_less_than_a_href_https_gonewzealandtours_com_privacy-policy_target_blank_rel_noopener_greater_than_privacy_policy_less_than_a_greater_than_i_also_agree_to_receive_sms_messages_from_go_new_zealand_tours_regarding_my_enquiry_booking_updates_itinerary_updates_reminders_and_customer_support_message_frequency_may_vary_message_and_data_rates_may_apply_reply_stop_to_unsubscribe_reply_help_for_assistance_consent_is_not_a_condition_of_purchase_1788955987979"
+            },
+            "30": {
+                "type": "recaptcha",
+                "label": "",
+                "key": "recaptcha_1745407328481"
+            },
+            "31": {
+                "type": "submit",
+                "label": "Submit",
+                "key": "submit_1699430528907"
+            }
+        },
+        "options": {
+            "15": {
+                "Spring": "Spring",
+                "Summer": "Summer",
+                "Autumn": "Autumn",
+                "Winter": "Winter"
+            },
+            "16": {
+                "Coach": "By coach with other travellers",
+                "Self-drive": "Driving yourself",
+                "Private-chauffeur": "With a tour guide driving",
+                "Other": "Don't know"
+            },
+            "17": {
+                "please-select": "Please select...",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "11": "11",
+                "12": "12",
+                "13": "13",
+                "14": "14",
+                "15": "15",
+                "16": "16",
+                "17": "17",
+                "18": "18",
+                "19": "19",
+                "20": "20",
+                "21": "21+"
+            },
+            "19": {
+                "please-select": "Please select...",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "11": "11",
+                "12": "12",
+                "13": "13",
+                "14": "14",
+                "15": "15",
+                "16": "16",
+                "17": "17",
+                "18": "18",
+                "19": "19",
+                "20": "20",
+                "21": "21+"
+            },
+            "20": {
+                "Yes": "Yes",
+                "No": "No"
+            },
+            "21": {
+                "1k pp": "1k pp",
+                "2k pp": "2k pp",
+                "3k pp": "3k pp"
+            },
+            "22": {
+                "Im 80 sure Im going": "I'm 80% sure I'm going",
+                "Im 50-50": "I'm 50/50",
+                "Unsure just researching": "Unsure just researching"
+            },
+            "274": {
+                "": "- Country Code -",
+                "61_AU": "Australia +61",
+                "1_CA": "Canada +1",
+                "1_VI": "U.S. Virgin Islands +1-340",
+                "1_US": "United States +1"
+            }
+        }
+    },
+    "4": {
+        "title": "Newsletter",
+        "fields": {
+            "34": {
+                "type": "email",
+                "label": "",
+                "key": "email_1758779735266"
+            },
+            "35": {
+                "type": "submit",
+                "label": "Subscribe",
+                "key": "subscribe_1758779803273"
+            }
+        },
+        "options": []
+    },
+    "21": {
+        "title": "Get Quote Popup | Active",
+        "fields": {
+            "287": {
+                "type": "hidden",
+                "label": "Form Source",
+                "key": "form_source_1779446482973"
+            },
+            "288": {
+                "type": "hidden",
+                "label": "UTM Medium",
+                "key": "utm_medium_1779446490307"
+            },
+            "289": {
+                "type": "hidden",
+                "label": "URL Source",
+                "key": "url_source_1779446496238"
+            },
+            "290": {
+                "type": "hidden",
+                "label": "UTM Source",
+                "key": "utm_source_1779446502821"
+            },
+            "291": {
+                "type": "hidden",
+                "label": "UTM Source",
+                "key": "utm_source_1779446510028"
+            },
+            "292": {
+                "type": "hidden",
+                "label": "UTM Source",
+                "key": "utm_source_1779446515812"
+            },
+            "293": {
+                "type": "hidden",
+                "label": "UTM Campaign",
+                "key": "utm_campaign_1779446522583"
+            },
+            "294": {
+                "type": "hidden",
+                "label": "UTM GCLID",
+                "key": "utm_gclid_1779446527509"
+            },
+            "295": {
+                "type": "hidden",
+                "label": "Date and Time Submitted",
+                "key": "date_and_time_submitted_1779446545332"
+            },
+            "258": {
+                "type": "firstname",
+                "label": "First Name",
+                "key": "firstname_1773041376083"
+            },
+            "259": {
+                "type": "lastname",
+                "label": "Last Name",
+                "key": "lastname_1773041381315"
+            },
+            "260": {
+                "type": "email",
+                "label": "Email",
+                "key": "email_1773041387035"
+            },
+            "278": {
+                "type": "listselect",
+                "label": "Country Code",
+                "key": "country_code_1779112284467"
+            },
+            "261": {
+                "type": "phone",
+                "label": "US Phone",
+                "key": "us_phone_1779112334463"
+            },
+            "279": {
+                "type": "phone",
+                "label": "Outside US Phone",
+                "key": "outside_us_phone_1779112355164"
+            },
+            "262": {
+                "type": "listselect",
+                "label": "Number of Travelers",
+                "key": "number_of_travelers_1773041542785"
+            },
+            "263": {
+                "type": "date",
+                "label": "Date/Time",
+                "key": "date_1773041409758"
+            },
+            "264": {
+                "type": "listselect",
+                "label": "Your favourite way to see a new country",
+                "key": "your_favourite_way_to_see_a_new_country_1773041690350"
+            },
+            "265": {
+                "type": "listselect",
+                "label": "How likely are you to visit New Zealand?",
+                "key": "how_likely_are_you_to_visit_new_zealand_1773041760207"
+            },
+            "266": {
+                "type": "listselect",
+                "label": "Select Number of Nights",
+                "key": "select_number_of_nights_1773041861027"
+            },
+            "267": {
+                "type": "listselect",
+                "label": "Estimated Budget (per person)",
+                "key": "estimated_budget_per_person_1773041945528"
+            },
+            "268": {
+                "type": "textarea",
+                "label": "Special Request",
+                "key": "special_request_1773041997731"
+            },
+            "269": {
+                "type": "checkbox",
+                "label": "I agree to the <a href=\"/mirror/terms-and-conditions/\" target=\"_blank\" rel=\"noopener\">Terms &amp; Conditions</a> and acknowledge the <a href=\"/mirror/privacy-policy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>. I also agree to receive SMS messages from Go New Zealand Tours regarding my enquiry, booking updates, itinerary updates, reminders, and customer support. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe. Reply HELP for assistance. Consent is not a condition of purchase.",
+                "key": "i_agree_to_the_less_than_a_href_https_gonewzealandtours_com_terms-and-conditions_target_blank_rel_noopener_greater_than_terms_and_amp_conditions_less_than_a_greater_than_and_acknowledge_the_less_than_a_href_https_gonewzealandtours_com_privacy-policy_target_blank_rel_noopener_greater_than_privacy_policy_less_than_a_greater_than_i_also_agree_to_receive_sms_messages_from_go_new_zealand_tours_regarding_my_enquiry_booking_updates_itinerary_updates_reminders_and_customer_support_message_frequency_may_vary_message_and_data_rates_may_apply_reply_stop_to_unsubscribe_reply_help_for_assistance_consent_is_not_a_condition_of_purchase_1788955965185"
+            },
+            "270": {
+                "type": "recaptcha",
+                "label": "",
+                "key": "recaptcha_1773041450789"
+            },
+            "271": {
+                "type": "submit",
+                "label": "Submit",
+                "key": "submit_1773041612338"
+            }
+        },
+        "options": {
+            "278": {
+                "": "- Country Code -",
+                "61_AU": "Australia +61",
+                "1_CA": "Canada +1",
+                "1_VI": "U.S. Virgin Islands +1-340",
+                "1_US": "United States +1"
+            },
+            "262": {
+                "how-many-travelers": "Number of Travelers?",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "10plus": "10+"
+            },
+            "264": {
+                "0": "What is your favourite way to see a new country",
+                "Coach-tours": "By coach with other travellers",
+                "Self-drive": "Driving yourself",
+                "Private-chauffeur": "With a tour guide driving",
+                "Other": "Don't Know"
+            },
+            "265": {
+                "0": "How likely are you to visit New Zealand?",
+                "80-percent": "I'm 80% sure I'm going",
+                "50-50": "I'm 50/50",
+                "unsure": "Unsure just researching"
+            },
+            "266": {
+                "Select": "Select Number of Nights",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "11": "11",
+                "12": "12",
+                "13": "13",
+                "14": "14",
+                "15": "15",
+                "15plus": "15+"
+            },
+            "267": {
+                "estimated-budget-e-g-usd3-000-usd5-000": "Estimated Budget: E.G $3,000 - $5,000",
+                "100 - 1000": "Less than $1,000",
+                "1000 - 5000": "$1,000 - $5,000",
+                "5000 - 10000": "$5,000 - $10,000",
+                "10000 plus": "More than $10,000"
+            }
+        }
+    },
+    "1": {
+        "title": "Contact Me",
+        "fields": {
+            "336": {
+                "type": "textbox",
+                "label": "First Name",
+                "key": "first_name_1788232423418"
+            },
+            "337": {
+                "type": "textbox",
+                "label": "Last Name",
+                "key": "last_name_1788232433595"
+            },
+            "2": {
+                "type": "email",
+                "label": "Email Address",
+                "key": "email_address_1759314301878"
+            },
+            "36": {
+                "type": "phone",
+                "label": "Phone Number (Optional)",
+                "key": "phone_number_optional_1759314567737"
+            },
+            "3": {
+                "type": "textarea",
+                "label": "Message",
+                "key": "message"
+            },
+            "39": {
+                "type": "checkbox",
+                "label": "Would you like to receive the latest news?",
+                "key": "would_you_like_to_receive_the_latest_news_1759314918142"
+            },
+            "40": {
+                "type": "checkbox",
+                "label": "By checking this box, you agree with the Go New Zealand Tours  <a href=\"/privacy-policy/\" style=\"text-decoration: underline;color: #EA9216\">privacy policy</a>",
+                "key": "by_checking_this_box_you_agree_with_the_go_new_zealand_tours_less_than_a_href_privacy-policy_style_text-decoration_underline_color_ea9216_greater_than_privacy_policy_less_than_a_greater_than_1759315030002"
+            },
+            "4": {
+                "type": "submit",
+                "label": "Submit",
+                "key": "submit"
+            }
+        },
+        "options": []
+    },
+    "6": {
+        "title": "",
+        "fields": [],
+        "options": []
+    },
+    "12": {
+        "title": "Enquire Now | Active",
+        "fields": {
+            "296": {
+                "type": "hidden",
+                "label": "Form Source",
+                "key": "form_source_1779446830190"
+            },
+            "297": {
+                "type": "hidden",
+                "label": "UTM Medium",
+                "key": "utm_medium_1779446836547"
+            },
+            "298": {
+                "type": "hidden",
+                "label": "URL Source",
+                "key": "url_source_1779446842501"
+            },
+            "299": {
+                "type": "hidden",
+                "label": "UTM Source",
+                "key": "utm_source_1779446847860"
+            },
+            "300": {
+                "type": "hidden",
+                "label": "UTM Term",
+                "key": "utm_term_1779446853295"
+            },
+            "301": {
+                "type": "hidden",
+                "label": "UTM Content",
+                "key": "utm_content_1779446862187"
+            },
+            "302": {
+                "type": "hidden",
+                "label": "UTM Campaign",
+                "key": "utm_campaign_1779446868084"
+            },
+            "303": {
+                "type": "hidden",
+                "label": "UTM GCLID",
+                "key": "utm_gclid_1779446874508"
+            },
+            "304": {
+                "type": "hidden",
+                "label": "Date and Time Submitted",
+                "key": "date_and_time_submitted_1779446883710"
+            },
+            "135": {
+                "type": "hidden",
+                "label": "Package Name",
+                "key": "hidden_post_title_1764548249480"
+            },
+            "121": {
+                "type": "firstname",
+                "label": "First Name",
+                "key": "firstname_1752567698864"
+            },
+            "122": {
+                "type": "lastname",
+                "label": "Last Name",
+                "key": "lastname_1752567701888"
+            },
+            "123": {
+                "type": "email",
+                "label": "Email",
+                "key": "email_1752567708150"
+            },
+            "277": {
+                "type": "listselect",
+                "label": "Country Code",
+                "key": "country_code_1779111866602"
+            },
+            "124": {
+                "type": "phone",
+                "label": "US Phone",
+                "key": "us_phone_1779111971857"
+            },
+            "276": {
+                "type": "phone",
+                "label": "Outside US Phone",
+                "key": "outside_us_phone_1779111982990"
+            },
+            "125": {
+                "type": "listselect",
+                "label": "Number of Travelers",
+                "key": "number_of_travelers_1753796169375"
+            },
+            "126": {
+                "type": "date",
+                "label": "Preferred Travel Dates",
+                "key": "preferred_travel_dates_1752568218992"
+            },
+            "127": {
+                "type": "listselect",
+                "label": "What is your favourite way to see a new country?",
+                "key": "what_is_your_favourite_way_to_see_a_new_country_1753796361922"
+            },
+            "134": {
+                "type": "listselect",
+                "label": "How likely are you to visit New Zealand?",
+                "key": "how_likely_are_you_to_visit_new_zealand_1761879948060"
+            },
+            "128": {
+                "type": "listselect",
+                "label": "Number of Nights",
+                "key": "number_of_nights_1753796952619"
+            },
+            "129": {
+                "type": "listselect",
+                "label": "Estimated Budget (per person)",
+                "key": "estimated_budget_per_person_1753796757854"
+            },
+            "130": {
+                "type": "textarea",
+                "label": "Special Request (Optional)",
+                "key": "special_request_optional_1752568427849"
+            },
+            "131": {
+                "type": "checkbox",
+                "label": "I agree to the <a href=\"/mirror/terms-and-conditions/\" target=\"_blank\" rel=\"noopener\">Terms &amp; Conditions</a> and acknowledge the <a href=\"/mirror/privacy-policy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>. I also agree to receive SMS messages from Go New Zealand Tours regarding my enquiry, booking updates, itinerary updates, reminders, and customer support. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe. Reply HELP for assistance. Consent is not a condition of purchase.",
+                "key": "i_agree_to_the_less_than_a_href_https_gonewzealandtours_com_terms-and-conditions_target_blank_rel_noopener_greater_than_terms_and_amp_conditions_less_than_a_greater_than_and_acknowledge_the_less_than_a_href_https_gonewzealandtours_com_privacy-policy_target_blank_rel_noopener_greater_than_privacy_policy_less_than_a_greater_than_i_also_agree_to_receive_sms_messages_from_go_new_zealand_tours_regarding_my_enquiry_booking_updates_itinerary_updates_reminders_and_customer_support_message_frequency_may_vary_message_and_data_rates_may_apply_reply_stop_to_unsubscribe_reply_help_for_assistance_consent_is_not_a_condition_of_purchase_1788955960667"
+            },
+            "132": {
+                "type": "recaptcha",
+                "label": "",
+                "key": "recaptcha_1754482263963"
+            },
+            "133": {
+                "type": "submit",
+                "label": "Submit Enquiry",
+                "key": "submit_enquiry_1764335247975"
+            }
+        },
+        "options": {
+            "277": {
+                "": "- Country Code -",
+                "61_AU": "Australia +61",
+                "1_CA": "Canada +1",
+                "1_VI": "U.S. Virgin Islands +1-340",
+                "1_US": "United States +1"
+            },
+            "125": {
+                "how-many-travelers": "How many travelers?",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "11": "11",
+                "12": "12",
+                "13": "13",
+                "14": "14",
+                "15": "15",
+                "16": "16",
+                "17": "17",
+                "18": "18",
+                "19": "19",
+                "20": "20",
+                "21": "21+"
+            },
+            "127": {
+                "0": "Select",
+                "Coach-tours": "By coach with other travellers",
+                "Self-drive": "Driving yourself",
+                "Private-chauffeur": "With a tour guide driving",
+                "Other": "Don't know"
+            },
+            "134": {
+                "0": "Select",
+                "80-percent": "I'm 80% sure I'm going",
+                "50-50": "I'm 50/50",
+                "unsure": "Unsure just researching"
+            },
+            "128": {
+                "Select": "Select",
+                "1": "1",
+                "2": "2",
+                "3": "3",
+                "4": "4",
+                "5": "5",
+                "6": "6",
+                "7": "7",
+                "8": "8",
+                "9": "9",
+                "10": "10",
+                "11": "11",
+                "12": "12",
+                "13": "13",
+                "14": "14",
+                "15": "15",
+                "16": "16",
+                "17": "17",
+                "18": "18",
+                "19": "19",
+                "20": "20",
+                "21": "21+"
+            },
+            "129": {
+                "select-range-e-g-usd3-000-usd5-000": "Select Range: E.G $3,000 - $5,000",
+                "100 - 1000": "Less than $1,000",
+                "1000 - 5000": "$1,000 - $5,000",
+                "5000 - 10000": "$5,000 - $10,000",
+                "10000 plus": "More than $10,000"
+            }
+        }
+    }
+}

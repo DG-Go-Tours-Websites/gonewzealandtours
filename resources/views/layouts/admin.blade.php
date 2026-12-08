@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', 'Admin') | {{ $site['brand'] }}</title>
+    <link rel="stylesheet" href="/admin-assets/admin.css?v={{ @filemtime(public_path('admin-assets/admin.css')) }}">
+    <script src="/admin-assets/admin.js?v={{ @filemtime(public_path('admin-assets/admin.js')) }}" defer></script>
+</head>
+<body class="bg-gray-50 text-brand-ink" x-data="{ nav: false }">
+@php
+    $links = [
+        ['Dashboard', route('admin.dashboard'), 'admin.dashboard'],
+        ['Enquiries', route('admin.enquiries.index'), 'admin.enquiries.*'],
+        ['Packages', route('admin.packages.index'), 'admin.packages.*'],
+        ['Pages', route('admin.pages.index'), 'admin.pages.*'],
+        ['Quiz', route('admin.quiz.index'), 'admin.quiz.*'],
+        ['FAQs', route('admin.faqs.index'), 'admin.faqs.*'],
+        ['Site settings', route('admin.settings.edit'), 'admin.settings.*'],
+        ['Admin users', route('admin.users.index'), 'admin.users.*'],
+    ];
+@endphp
+<div class="min-h-screen lg:flex">
+    <aside class="bg-brand-navy text-white lg:w-60 lg:shrink-0">
+        <div class="flex items-center justify-between px-4 py-3">
+            <a href="{{ route('admin.dashboard') }}" class="font-semibold">{{ $site['brand'] }} admin</a>
+            <button type="button" class="p-2 lg:hidden" @click="nav = !nav" :aria-expanded="nav" aria-label="Toggle menu">&#9776;</button>
+        </div>
+        <nav :class="nav ? '' : 'hidden lg:block'" class="px-2 pb-4" aria-label="Admin">
+            @foreach ($links as [$label, $url, $pattern])
+                <a href="{{ $url }}" class="block rounded px-3 py-2 text-sm hover:bg-white/10 {{ request()->routeIs($pattern) ? 'bg-white/15 font-medium' : '' }}">{{ $label }}</a>
+            @endforeach
+            <a href="/" target="_blank" rel="noopener" class="mt-2 block rounded px-3 py-2 text-sm text-white/80 hover:bg-white/10">View website &nearr;</a>
+            <form method="POST" action="{{ route('admin.logout') }}" class="mt-2">@csrf
+                <button class="w-full rounded px-3 py-2 text-left text-sm text-white/80 hover:bg-white/10">Log out</button>
+            </form>
+        </nav>
+    </aside>
+    <main class="min-w-0 flex-1 p-4 lg:p-8">
+        @if (session('status'))<div class="mb-4 rounded border border-green-300 bg-green-50 p-3 text-sm text-green-900" role="status">{{ session('status') }}</div>@endif
+        @if ($errors->any())
+            <div class="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900" role="alert">
+                <p class="font-medium">Please fix the following:</p>
+                <ul class="list-disc pl-5">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+            </div>
+        @endif
+        @yield('content')
+    </main>
+</div>
+</body>
+</html>
