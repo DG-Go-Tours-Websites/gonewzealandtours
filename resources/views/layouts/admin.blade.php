@@ -14,8 +14,11 @@
         ['Dashboard', route('admin.dashboard'), 'admin.dashboard'],
         ['Enquiries', route('admin.enquiries.index'), 'admin.enquiries.*'],
         ['Packages', route('admin.packages.index'), 'admin.packages.*'],
-        ['Pages', route('admin.pages.index'), 'admin.pages.*'],
+        ['Tour types', route('admin.pages.index', ['kind' => 'tour_type']), null, 'tour_type'],
+        ['Destinations', route('admin.pages.index', ['kind' => 'location']), null, 'location'],
         ['Quiz', route('admin.quiz.index'), 'admin.quiz.*'],
+        ['Pages', route('admin.pages.index'), 'admin.pages.*'],
+        ['Testimonials', route('admin.testimonials.index'), 'admin.testimonials.*'],
         ['FAQs', route('admin.faqs.index'), 'admin.faqs.*'],
         ['Site settings', route('admin.settings.edit'), 'admin.settings.*'],
         ['Admin users', route('admin.users.index'), 'admin.users.*'],
@@ -28,8 +31,10 @@
             <button type="button" class="p-2 lg:hidden" @click="nav = !nav" :aria-expanded="nav" aria-label="Toggle menu">&#9776;</button>
         </div>
         <nav :class="nav ? '' : 'hidden lg:block'" class="px-2 pb-4" aria-label="Admin">
-            @foreach ($links as [$label, $url, $pattern])
-                <a href="{{ $url }}" class="block rounded px-3 py-2 text-sm hover:bg-white/10 {{ request()->routeIs($pattern) ? 'bg-white/15 font-medium' : '' }}">{{ $label }}</a>
+            @foreach ($links as $link)
+                @php [$label, $url, $pattern, $kind] = array_pad($link, 4, null); @endphp
+                @php $kindNow = request()->query('kind') ?: (request()->routeIs('admin.pages.edit', 'admin.pages.update') ? optional(request()->route('page'))->kind : null); $on = $kind ? (request()->routeIs('admin.pages.*') && $kindNow === $kind) : ($pattern === 'admin.pages.*' ? (request()->routeIs('admin.pages.*') && ! in_array($kindNow, ['tour_type', 'location'], true)) : request()->routeIs($pattern)); @endphp
+                <a href="{{ $url }}" class="block rounded px-3 py-2 text-sm hover:bg-white/10 {{ $on ? 'bg-white/15 font-medium' : '' }}">{{ $label }}</a>
             @endforeach
             <a href="/" target="_blank" rel="noopener" class="mt-2 block rounded px-3 py-2 text-sm text-white/80 hover:bg-white/10">View website &nearr;</a>
             <form method="POST" action="{{ route('admin.logout') }}" class="mt-2">@csrf

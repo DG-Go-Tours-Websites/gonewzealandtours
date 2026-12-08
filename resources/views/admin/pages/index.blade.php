@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Pages')
 @section('content')
-<h1 class="mb-4 text-2xl font-semibold">Pages</h1>
+<h1 class="mb-4 text-2xl font-semibold">{{ $kind && isset($kinds[$kind]) ? $kinds[$kind] : 'Pages' }}</h1>
 <nav class="mb-4 flex flex-wrap gap-1" aria-label="Page types">
     <a class="a-btn-ghost {{ $kind ? '' : '!bg-brand-tint' }}" href="{{ route('admin.pages.index') }}">All</a>
     @foreach ($kinds as $k => $label)<a class="a-btn-ghost {{ $kind === $k ? '!bg-brand-tint' : '' }}" href="{{ route('admin.pages.index', ['kind' => $k]) }}">{{ $label }}</a>@endforeach

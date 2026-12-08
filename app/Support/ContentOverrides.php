@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\QuizOption;
 use App\Models\QuizStep;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -66,6 +67,7 @@ class ContentOverrides
             if ($p->template_slug) { $templates[$p->slug] = $p->template_slug; }
         }
         foreach (Faq::all() as $f) { $add($f->original_question, $f->question); }
+        foreach (Testimonial::all() as $t) { $add($t->original_name, $t->name); $add($t->original_when, $t->when_text); $add($t->original_quote, $t->quote); }
         foreach (QuizStep::all() as $s) { $add($s->original_question, $s->question); }
         foreach (QuizOption::all() as $o) { $add($o->original_label, $o->label); }
 

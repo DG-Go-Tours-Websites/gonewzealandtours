@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
 /* /admin: everything except login requires the `admin` guard. */
@@ -42,6 +43,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('faqs', [FaqController::class, 'index'])->name('faqs.index');
         Route::put('faqs', [FaqController::class, 'update'])->name('faqs.update');
+
+        Route::get('testimonials', [TestimonialController::class, 'index'])->name('testimonials.index');
+        Route::put('testimonials', [TestimonialController::class, 'update'])->name('testimonials.update');
 
         Route::get('quiz', [QuizController::class, 'index'])->name('quiz.index');
         Route::put('quiz', [QuizController::class, 'update'])->name('quiz.update');

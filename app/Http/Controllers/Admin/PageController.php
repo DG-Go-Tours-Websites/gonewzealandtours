@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
-    public const KINDS = ['home' => 'Home', 'page' => 'Pages', 'tour_type' => 'Tour types', 'location' => 'Locations', 'team' => 'Team', 'category' => 'Blog categories', 'blog' => 'Blog posts'];
+    public const KINDS = ['home' => 'Home', 'page' => 'Pages', 'tour_type' => 'Tour types', 'location' => 'Destinations', 'team' => 'Team', 'category' => 'Blog categories', 'blog' => 'Blog posts'];
 
     public function index(Request $request)
     {

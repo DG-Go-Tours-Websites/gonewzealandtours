@@ -9,6 +9,7 @@ use App\Models\Page;
 use App\Models\QuizOption;
 use App\Models\QuizStep;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
 use App\Support\ContentOverrides;
 use Illuminate\Console\Command;
 
@@ -27,11 +28,11 @@ class NzImport extends Command
     public function handle(): int
     {
         if ($this->option('fresh')) {
-            foreach ([Faq::class, QuizOption::class, QuizStep::class, Package::class, Page::class] as $m) { $m::query()->delete(); }
+            foreach ([Testimonial::class, Faq::class, QuizOption::class, QuizStep::class, Package::class, Page::class] as $m) { $m::query()->delete(); }
         }
         $root = resource_path('mirror');
         $forms = [];
-        $pages = $packages = $faqs = 0;
+        $pages = $packages = $faqs = $testimonials = 0;
         $seenFaq = [];
 
         $dirs = [];
@@ -63,11 +64,19 @@ class NzImport extends Command
                     'original' => ['title' => $title, 'duration' => $duration, 'image_url' => $img, 'seo_title' => $seoTitle, 'meta_description' => $desc ?: null]]);
                 $packages++;
             } elseif (! Page::where('path', $path)->exists()) {
-                $kind = $path === '' ? 'home' : (str_contains($path, '/') ? explode('/', $path)[0] : (in_array($path, self::PAGES, true) ? 'page' : 'blog'));
+                $kind = $path === '' ? 'home' : (str_contains($path, '/') ? explode('/', $path)[0] : (in_array($path, ['self-drive', 'chauffeur-driven', 'coach-tours'], true) ? 'tour_type' : (in_array($path, self::PAGES, true) ? 'page' : 'blog')));
                 $title = $h1 ?: $short ?: ($path ?: 'Home');
                 Page::create(['path' => $path, 'kind' => $kind, 'title' => $path === '' ? 'Home' : $title, 'h1' => $h1 ?: null, 'seo_title' => $seoTitle, 'meta_description' => $desc ?: null,
                     'original' => ['h1' => $h1 ?: null, 'seo_title' => $seoTitle, 'meta_description' => $desc ?: null]]);
                 $pages++;
+            }
+
+            // Testimonials (review slides in the carousels)
+            foreach (preg_split('~<div class="swiper-slide"~', $html) as $slide) {
+                if (! preg_match_all('~<h5 class="elementor-heading-title[^>]*>(.*?)</h5>~s', $slide, $h) || count($h[1]) < 2 || ! preg_match('~<div class="elementor-widget-container">\s*<p>(.*?)</p>~s', $slide, $q) && ! preg_match('~<p>(.{40,}?)</p>~s', $slide, $q)) { continue; }
+                $name = trim(html_entity_decode(strip_tags($h[1][0]), ENT_QUOTES | ENT_HTML5)); $when = trim(html_entity_decode(strip_tags($h[1][1]), ENT_QUOTES | ENT_HTML5)); $quote = trim(html_entity_decode(strip_tags($q[1]), ENT_QUOTES | ENT_HTML5));
+                if ($name === '' || $quote === '' || Testimonial::where('original_quote', $quote)->exists()) { continue; }
+                Testimonial::create(['sort_order' => Testimonial::count(), 'name' => $name, 'when_text' => $when, 'quote' => $quote, 'original_name' => $name, 'original_when' => $when, 'original_quote' => $quote]); $testimonials++;
             }
 
             // FAQ accordions
@@ -102,7 +111,7 @@ class NzImport extends Command
         $this->settings($root);
         $this->admin();
         ContentOverrides::forget();
-        $this->info("Imported: $pages pages, $packages packages, $faqs FAQ questions, $steps quiz questions, ".count($forms).' forms.');
+        $this->info("Imported: $pages pages, $packages packages, $faqs FAQ questions, $testimonials testimonials, $steps quiz questions, ".count($forms).' forms.');
 
         return self::SUCCESS;
     }
