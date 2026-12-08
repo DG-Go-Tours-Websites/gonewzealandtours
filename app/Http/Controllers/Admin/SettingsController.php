@@ -20,6 +20,10 @@ class SettingsController extends Controller
         'email' => ['Public email shown on the website', 'Replaces the email address in the footer and contact page.', 'nullable|email|max:150'],
         'social_facebook' => ['Facebook URL', 'Replaces the Facebook link everywhere.', 'nullable|url|max:300'],
         'social_instagram' => ['Instagram URL', 'Replaces the Instagram link everywhere.', 'nullable|url|max:300'],
+        'stat_locations' => ['Banner: number of locations', 'The "120 New Zealand Locations" line at the top of the home page. Empty = counted from this site (published location pages).', 'nullable|integer|min:1|max:100000'],
+        'stat_tours' => ['Banner: number of tours', 'The "89 Private Tours" line. Empty = counted from this site (live packages).', 'nullable|integer|min:1|max:100000'],
+        'stat_guides' => ['Banner: number of guides', 'The "15 Professional Guides" line. Empty = counted from this site (team pages).', 'nullable|integer|min:1|max:100000'],
+        'google_review_count' => ['Google review count', 'Shown as "Excellent • 182+ reviews". Enter your real Google total; empty leaves the live site\'s figure.', 'nullable|integer|min:1|max:1000000'],
         'notification_emails' => ['Staff notification emails', 'Comma separated. New enquiries are emailed here.', 'nullable|string|max:500'],
     ];
 

@@ -28,6 +28,7 @@ class ContentOverrides
     public static function forget(): void
     {
         Cache::forget(self::KEY);
+        Cache::forget('nz.counts');
         self::$memo = null;
     }
 

@@ -45,6 +45,8 @@ class MirrorController extends Controller
             $html = preg_replace('~("adminAjax":")https?:(?:\\\\?/){2}[^"]*?wp-admin(?:\\\\?/)admin-ajax\.php~', '${1}/wp-admin/admin-ajax.php', $html);
             // Admin edits.
             $html = ContentOverrides::apply($html, $path);
+            // Contact details, banner figures and heading outline (App\Support\ContentFixes).
+            $html = \App\Support\ContentFixes::apply($html);
             // Share previews and structured data, built from the page's final title and description.
             $html = \App\Support\SeoTags::add($html, $path, request()->getSchemeAndHttpHost());
         }
