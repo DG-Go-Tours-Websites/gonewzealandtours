@@ -19,10 +19,3 @@
 :focus-visible { outline: 3px solid #0f2230 !important; outline-offset: 2px; box-shadow: 0 0 0 5px #fff; }
 .nz-skip { position: absolute; left: 8px; top: -60px; z-index: 100000; background: #0f2230; color: #fff !important; padding: 12px 18px; border-radius: 6px; font: 600 16px/1.2 sans-serif; text-decoration: none; transition: top .15s; }
 .nz-skip:focus { top: 8px; }
-
-
-/* Buttons on the brand orange: white text on #ea9216 is only 2.4:1, so they get a deeper orange (#b45309, 5.0:1) with white text. Hover and focus turn navy, as most of the page's buttons already do. */
-.nz-ob { background-color: #b45309 !important; }
-.nz-ob:hover, .nz-ob:focus { background-color: #183448 !important; }
-.nz-ob, .nz-ob .elementor-button-text, .nz-ob .elementor-button-content-wrapper, .nz-ob .elementor-button-icon { color: #fff !important; }
-.nz-ob svg, .nz-ob svg path { fill: #fff !important; }

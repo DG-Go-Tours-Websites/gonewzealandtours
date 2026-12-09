@@ -62,14 +62,8 @@
   }
   function fixContrast(el) {
     if (!el.getClientRects().length || !text(el)) return;
-    // Buttons: mark the ones on brand orange; fixes.css gives them a deeper orange with white text (hover keeps the page colours)
-    var btn = el.closest('.elementor-button, .cn-button');
-    if (btn) {
-      if (btn.__nz) return; btn.__nz = 1;
-      var bb = rgb(getComputedStyle(btn).backgroundColor), ff = rgb(getComputedStyle(btn).color);
-      if (bb && bb.a > 0.95 && ff && ratio(ff, bb) < 4.5 && ratio({ r: 24, g: 52, b: 72 }, bb) >= 4.5) btn.classList.add('nz-ob');
-      return;
-    }
+    // Buttons keep the page's own colours (brand orange with white text); only text outside buttons is adjusted here
+    if (el.closest('.elementor-button, .cn-button')) return;
     var cs = getComputedStyle(el); var fg = rgb(cs.color), bg = bgOf(el); if (!fg || !bg) return;
     var r0 = ratio(fg, bg);
     if (r0 >= 4.5) return;
