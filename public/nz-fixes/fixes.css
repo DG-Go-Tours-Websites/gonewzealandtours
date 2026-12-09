@@ -32,3 +32,35 @@
   .elementor-heading-title a::after, .elementor-post-info__terms-list-item::after, .elementor-icon-list-item a::after, .elementor-nav-menu a.elementor-item::after { content: ""; position: absolute; inset: -4px -4px; }
   a[href^="mailto:"], a[href^="tel:"], .nav-next a, .post > a, a.elementor-item, a.elementor-button-link, .elementor-post-info__terms-list-item, .elementor-icon-list-item a, .elementor-heading-title a { padding-top: 4px !important; padding-bottom: 4px !important; margin-top: -4px; margin-bottom: -4px; }
 }
+
+/* Home quiz, last step (contact details): tidier fields, and two columns on wider screens. */
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) { display: block; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.hidden-container) { display: none; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row { margin-bottom: 14px; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) input.ninja-forms-field:not([type=checkbox]):not([type=submit]):not([type=button]),
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) select.ninja-forms-field,
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) textarea.ninja-forms-field { box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; font-size: 16px; color: #0f2230; background: #fff; border: 1px solid #c3ccd4; border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) textarea.ninja-forms-field { height: 110px; padding: 14px; resize: vertical; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) :is(input, select, textarea).ninja-forms-field:focus { border-color: #ea9216; box-shadow: 0 0 0 3px rgba(234, 146, 22, .25); outline: 0; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-row:has(.html-container) { margin-top: -6px; font-size: 13px; line-height: 1.4; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) input[type=submit] { width: 100%; height: 54px; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; }
+@media (min-width: 700px) {
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-items: start; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row { grid-column: 1 / -1; min-width: 0; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.firstname-container),
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.email-container) { grid-column: 1; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.lastname-container),
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.phone-container) { grid-column: 2; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.phone-container) .nf-cell:first-child { width: 40% !important; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.phone-container) .nf-cell:last-child { width: 60% !important; }
+}
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-field-container { margin-bottom: 0; }
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-row:has(.phone-container) select.ninja-forms-field { padding: 0 6px; font-size: 14px; }
+@media (min-width: 700px) {
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.phone-container) .nf-cell:first-child { width: 46% !important; }
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) > .nf-row:has(.phone-container) .nf-cell:last-child { width: 54% !important; }
+}
+#nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-row:has(.phone-container) select.ninja-forms-field { padding: 0 2px; font-size: 13px; }
+@media (max-width: 699px) {
+  #nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-row:has(.phone-container) .nf-cell + .nf-cell { margin-top: 14px; }
+}
