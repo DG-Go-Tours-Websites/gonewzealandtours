@@ -38,6 +38,9 @@ class MirrorOptimizer
 
         // 1b. an image the live site references but does not have (a 404 there too): a transparent pixel, so the page shows the same and logs no error
         $html = str_replace(['/wp-content/uploads/2025/09/star-icon-689d6aa6da8d4.webp', '\/wp-content\/uploads\/2025\/09\/star-icon-689d6aa6da8d4.webp'], ['/nz-assets/blank.gif', '\/nz-assets\/blank.gif'], $html);
+        $html = self::lighterImages($html);
+        // the cookie banner and UTM scripts only need the page parsed: deferred, they stop blocking the first paint (jQuery, which they use, stays ahead of them)
+        $html = preg_replace('~<script\b(?![^>]*\b(?:defer|async)\b)([^>]*\ssrc="[^"]*(?:handl-utm-grabber|cookie-notice/js/front\.min\.js)[^"]*")~i', '<script defer$1', $html) ?? $html;
         // the skip link (#content) needs a focusable target
         $html = preg_replace('~(<(?:main|div)\b(?![^>]*tabindex)[^>]*\sid="content")~i', '$1 tabindex="-1"', $html, 1) ?? $html;
 
@@ -86,6 +89,8 @@ class MirrorOptimizer
         // 4b. one stylesheet instead of ~40 (same order, so the same cascade); head scripts deferred
         if (! self::off('css')) { $html = self::bundleCss($html); }
         // (head scripts are NOT deferred: scripts further down the page need jQuery while the page is parsed)
+
+        $html = self::lighterImages($html); // again: the quiz step inserted above brings its own images
 
         // 5. canonical + meta description
         $head = '';
@@ -166,6 +171,34 @@ class MirrorOptimizer
         if (! self::off('early')) { $head = '<script>'.file_get_contents(public_path('nz-fixes/early.js')).'</script>'.$head; }
         $html = preg_replace('~</head>~i', $head.'</head>', $html, 1) ?? $html;
         $html = preg_replace('~</body>~i', $loader.'</body>', $html, 1) ?? $html;
+
+        return $html;
+    }
+
+    /**
+     * Large PNGs are served as the WebP copy made by `php artisan nz:images` (same picture, a fraction of the size), and small
+     * inline-sized images get width/height so the page does not shift while they load.
+     */
+    private static function lighterImages(string $html): string
+    {
+        static $has = [];
+        $html = preg_replace_callback('~(/(?:wp-content/uploads|nz-assets)/[A-Za-z0-9_./%-]+?)\.png\b~', function ($m) use (&$has) {
+            $k = $m[1];
+            $has[$k] ??= is_file(public_path(ltrim(rawurldecode($k), '/')).'.webp');
+
+            return $has[$k] ? $k.'.webp' : $m[0];
+        }, $html) ?? $html;
+        $html = preg_replace_callback('~<img\b(?![^>]*\swidth=)([^>]*?)\ssrc="(/[^"]+\.(?:png|webp|jpe?g|gif))"([^>]*)>~i', function ($m) {
+            $file = public_path(ltrim(rawurldecode($m[2]), '/'));
+            if (! is_file($file) || ! ($d = @getimagesize($file)) || $d[0] < 1) { return $m[0]; }
+            $w = $d[0]; $h = $d[1];
+            if (preg_match('~width:\s*(\d+)px~', $m[1].$m[3], $s)) { $h = (int) round($h * $s[1] / $w); $w = (int) $s[1]; }
+            elseif ($w > 64) { return $m[0]; } // big images: leave to the theme's own sizing
+
+            $tail = preg_match('~\s*/\s*$~', $m[3]) ? ' /' : '';
+
+            return '<img'.$m[1].' src="'.$m[2].'"'.preg_replace('~\s*/\s*$~', '', $m[3]).(str_contains($m[1].$m[3], ' height=') ? '' : ' height="'.$h.'"').' width="'.$w.'"'.$tail.'>';
+        }, $html) ?? $html;
 
         return $html;
     }

@@ -50,3 +50,7 @@ Admin edits (titles, FAQs, packages…) live in the staging database, not in Git
 ## After updating to the content editor (admin → Edit content)
 Once, on the server (with the PHP 8.4 path): `php artisan migrate --force` (adds the tables for edited content) and `php artisan storage:link`
 (lets uploaded images be served from `public/storage`). Uploaded images live in `storage/app/public` and are not in Git.
+
+## Lighter images
+
+After the assets are uploaded (and after any new big PNG is added), run `/opt/alt/php84/usr/bin/php artisan nz:images`. It makes WebP copies of large PNGs and phone-sized copies of hero pictures; the pages use them automatically and fall back to the original if a copy is missing.
