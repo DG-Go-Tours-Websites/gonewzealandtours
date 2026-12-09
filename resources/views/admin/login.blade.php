@@ -5,90 +5,97 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Admin login | Go New Zealand Tours</title>
     <style>
-        :root { --navy: #183448; --ink: #0f2230; --orange: #ea9216; --line: #c3ccd4; --tint: #f3efe8; }
+        :root { --navy: #183448; --ink: #0f2230; --orange: #ea9216; --soft: #eef2f5; }
         * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--tint); }
-        .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; }
-        .hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 40px 56px; color: #fff; background: var(--navy) url('/wp-content/uploads/2025/09/Mount-Cook-National-Park-1536x864.webp') center / cover no-repeat; }
-        .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 52, 72, .78), rgba(24, 52, 72, .45) 45%, rgba(24, 52, 72, .85)); }
-        .hero > * { position: relative; }
-        .hero img { display: block; height: 52px; width: auto; }
-        .eyebrow { margin: 0 0 18px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
-        .hero h1 { margin: 0 0 16px; max-width: 14ch; font: 600 clamp(32px, 4vw, 52px)/1.12 Georgia, "Times New Roman", serif; }
-        .hero p { margin: 0; max-width: 34ch; font-size: 18px; opacity: .92; }
-        .hero small { font-size: 14px; opacity: .8; }
-        .panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 40px 24px; }
-        .card { width: 100%; max-width: 440px; padding: 40px; background: #fff; border-radius: 16px; box-shadow: 0 24px 60px rgba(24, 52, 72, .14); }
-        .card h2 { margin: 0 0 6px; font: 600 30px/1.2 Georgia, "Times New Roman", serif; color: var(--navy); }
-        .card .sub { margin: 0 0 24px; color: #4a5a66; }
-        .alert { margin: 0 0 18px; padding: 10px 14px; border-radius: 8px; font-size: 15px; color: #8a1f1f; background: #fdecec; border: 1px solid #f3b7b7; }
-        label.lbl { display: block; margin: 0 0 6px; font-weight: 600; font-size: 15px; color: var(--navy); }
-        .field { position: relative; margin-bottom: 18px; }
-        .field svg.ico { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: #5b7384; pointer-events: none; }
-        .field input[type=email], .field input[type=password], .field input[type=text] { width: 100%; height: 52px; padding: 0 76px 0 44px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
-        .field input:focus { outline: 0; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(234, 146, 22, .3); }
-        .field.err input { border-color: #c0392b; }
-        .toggle { position: absolute; right: 6px; top: 6px; height: 40px; padding: 0 12px; font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #2f5169; background: none; border: 0; border-radius: 8px; cursor: pointer; }
-        .toggle:hover { background: #eef3f6; }
-        .toggle:focus-visible, .btn:focus-visible, .back:focus-visible, .remember input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
-        .remember { display: flex; align-items: center; gap: 10px; margin: 4px 0 22px; font-size: 15px; cursor: pointer; }
+        body { margin: 0; min-height: 100vh; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--navy) url('/wp-content/uploads/2025/09/Mount-Cook-National-Park-1536x864.webp') center / cover no-repeat fixed; }
+        body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(100deg, rgba(15, 34, 48, .88) 0%, rgba(24, 52, 72, .55) 55%, rgba(24, 52, 72, .25) 100%); }
+        .wrap { position: relative; display: flex; flex-direction: column; min-height: 100vh; padding: 28px clamp(20px, 5vw, 64px); }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        header img { display: block; height: 46px; width: auto; }
+        .site-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 14px; color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; transition: background .15s; }
+        .site-link:hover { background: rgba(255, 255, 255, .15); }
+        .stage { flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 420px); align-items: center; gap: 48px; padding: 32px 0; }
+        .intro { color: #fff; max-width: 460px; }
+        .intro h1 { margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+        .intro p { margin: 0 0 22px; font-size: 18px; opacity: .9; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+        .chips li { padding: 6px 14px; font-size: 14px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; backdrop-filter: blur(4px); }
+        .card { padding: 36px 34px 32px; background: #fff; border-radius: 20px; border-top: 6px solid var(--orange); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+        .card h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--navy); }
+        .card .sub { margin: 0 0 22px; color: #566673; font-size: 15px; }
+        .alert { display: flex; gap: 8px; margin: 0 0 18px; padding: 10px 12px; font-size: 14px; color: #8a1f1f; background: #fdecec; border-left: 4px solid #c0392b; border-radius: 6px; }
+        .lbl { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--navy); }
+        .field { margin-bottom: 18px; } .box { position: relative; }
+        .field .ico { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #6b8294; pointer-events: none; }
+        .field input[type=email], .field input[type=password], .field input[type=text] { width: 100%; height: 50px; padding: 0 48px 0 42px; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 12px; transition: border-color .15s, background .15s; }
+        .field input:focus { outline: 0; background: #fff; border-color: var(--navy); }
+        .field.err input { border-color: #c0392b; background: #fff; }
+        .eye { position: absolute; right: 4px; top: 4px; width: 42px; height: 42px; display: grid; place-items: center; color: #4d6578; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+        .eye:hover { background: #dfe7ed; }
+        .eye svg { width: 20px; height: 20px; }
+        .eye .off { display: none; }
+        .eye[aria-pressed=true] .on { display: none; }
+        .eye[aria-pressed=true] .off { display: block; }
+        .eye:focus-visible, .btn:focus-visible, .site-link:focus-visible, .remember input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+        .remember { display: flex; align-items: center; gap: 10px; margin: 2px 0 22px; font-size: 14px; color: #3d4f5c; cursor: pointer; }
         .remember input { width: 18px; height: 18px; accent-color: var(--navy); }
-        .btn { width: 100%; height: 54px; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: .04em; color: var(--ink); background: var(--orange); border: 0; border-radius: 10px; cursor: pointer; transition: filter .15s, transform .05s; }
-        .btn:hover { filter: brightness(.95); }
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 12px; cursor: pointer; transition: background .15s, transform .05s; }
+        .btn:hover { background: #10293a; }
         .btn:active { transform: translateY(1px); }
-        .btn[disabled] { opacity: .7; cursor: progress; }
-        .back { font-size: 15px; color: var(--navy); }
+        .btn[disabled] { opacity: .75; cursor: progress; }
+        .btn svg { width: 18px; height: 18px; color: var(--orange); }
         @media (max-width: 899px) {
-            .split { grid-template-columns: 1fr; }
-            .hero { padding: 24px; gap: 16px; }
-            .hero .copy, .hero small { display: none; }
-            .hero img { height: 40px; }
-            .panel { padding: 24px 16px 40px; }
-            .card { padding: 28px 22px; margin-top: -8px; }
+            .stage { grid-template-columns: 1fr; gap: 24px; align-content: center; }
+            .intro { display: none; }
+            .card { padding: 28px 22px 26px; }
+            body::before { background: rgba(15, 34, 48, .72); }
         }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 </head>
 <body>
-<div class="split">
-    <section class="hero" aria-label="Go New Zealand Tours">
-        <a href="/" aria-label="Go New Zealand Tours, back to the website"><img src="/wp-content/uploads/2025/09/main-logo-68c26050f2003.webp" width="314" height="68" alt="Go New Zealand Tours"></a>
-        <div class="copy">
-            <p class="eyebrow">Website admin</p>
-            <h1>Plan less. Welcome more travelers.</h1>
-            <p>Packages, enquiries and everything on the site, in one place.</p>
-        </div>
-        <small>&copy; {{ date('Y') }} Go New Zealand Tours</small>
-    </section>
+<div class="wrap">
+    <header>
+        <a href="/" aria-label="Go New Zealand Tours, home"><img src="/wp-content/uploads/2025/09/main-logo-68c26050f2003.webp" width="314" height="68" alt="Go New Zealand Tours"></a>
+        <a class="site-link" href="/">&larr; View website</a>
+    </header>
 
-    <main class="panel">
+    <main class="stage">
+        <section class="intro" aria-label="About the admin">
+            <h1>Your tours, enquiries and website content.</h1>
+            <p>Sign in to update packages, answer enquiries and keep the site fresh.</p>
+            <ul class="chips"><li>Packages</li><li>Enquiries</li><li>FAQs</li><li>Quiz</li><li>Site settings</li></ul>
+        </section>
+
         <form method="POST" action="{{ route('admin.login.store') }}" class="card" id="login-form">
             @csrf
-            <h2>Welcome back</h2>
-            <p class="sub">Sign in to manage Go New Zealand Tours.</p>
+            <h2>Admin sign in</h2>
+            <p class="sub">Enter your details to continue.</p>
             @error('email')<p class="alert" role="alert">{{ $message }}</p>@enderror
 
             <div class="field @error('email') err @enderror">
-                <label class="lbl" for="email">Email</label>
-                <div style="position:relative">
-                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username" @error('email') aria-invalid="true" @enderror>
+                <label class="lbl" for="email">Email address</label>
+                <div class="box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username" @error('email') aria-invalid="true" @enderror>
                 </div>
             </div>
 
             <div class="field">
                 <label class="lbl" for="password">Password</label>
-                <div style="position:relative">
-                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                    <input id="password" name="password" type="password" required autocomplete="current-password">
-                    <button type="button" class="toggle" id="toggle" aria-controls="password" aria-pressed="false">SHOW</button>
+                <div class="box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                <input id="password" name="password" type="password" required autocomplete="current-password">
+                <button type="button" class="eye" id="toggle" aria-controls="password" aria-pressed="false" aria-label="Show password">
+                    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.2-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
                 </div>
             </div>
 
-            <label class="remember"><input type="checkbox" name="remember" value="1"> Keep me signed in</label>
-            <button class="btn" id="submit">Sign in</button>
+            <label class="remember"><input type="checkbox" name="remember" value="1"> Keep me signed in on this device</label>
+            <button class="btn" id="submit"><span id="submit-text">Sign in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <a class="back" href="/">&larr; Back to the website</a>
     </main>
 </div>
 <script>
@@ -97,11 +104,12 @@
         t.addEventListener('click', function () {
             var show = pw.type === 'password';
             pw.type = show ? 'text' : 'password';
-            t.textContent = show ? 'HIDE' : 'SHOW';
             t.setAttribute('aria-pressed', show ? 'true' : 'false');
+            t.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
         });
         document.getElementById('login-form').addEventListener('submit', function () {
-            var b = document.getElementById('submit'); b.textContent = 'Signing in…'; setTimeout(function () { b.disabled = true; }, 0);
+            document.getElementById('submit-text').textContent = 'Signing in…';
+            setTimeout(function () { document.getElementById('submit').disabled = true; }, 0);
         });
     })();
 </script>
