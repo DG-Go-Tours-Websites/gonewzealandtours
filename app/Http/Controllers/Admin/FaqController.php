@@ -45,7 +45,7 @@ class FaqController extends Controller
 
         $faqs = [];
         foreach ($analysis['blocks'] as $b) {
-            if (! str_contains($b['outer'], 'e-n-accordion-item')) { continue; }
+            if (! preg_match('~^<details\b[^>]*e-n-accordion-item~', $b['outer']) || substr_count($b['outer'], '<details') !== 1) { continue; }
             $row = $shape(ContentItems::analyze($b['outer'])['items']);
             if (! $row) { continue; }
             $row += ['hash' => $b['hash'], 'removed' => $stored->contains(fn ($x) => $x->op === 'remove' && $x->hash === $b['hash']), 'adds' => []];
