@@ -49,7 +49,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pages/{page}/toggle', [PageController::class, 'toggle'])->name('pages.toggle');
 
         Route::get('faqs', [FaqController::class, 'index'])->name('faqs.index');
-        Route::put('faqs', [FaqController::class, 'update'])->name('faqs.update');
 
         Route::get('testimonials', [TestimonialController::class, 'index'])->name('testimonials.index');
         Route::put('testimonials', [TestimonialController::class, 'update'])->name('testimonials.update');

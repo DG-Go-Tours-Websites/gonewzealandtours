@@ -92,6 +92,8 @@ class ContentController extends Controller
         }
         ContentOverrides::forget();
 
+        if ($back = $this->back($request)) { return redirect($back)->with('status', $n ? "Saved {$n} change".($n === 1 ? '' : 's').'. It is live on the website now.' : 'Nothing was changed.'); }
+
         return redirect()->route('admin.content.edit', array_filter(['p' => $path, 'section' => $request->input('section')], fn ($v) => $v !== null))->with('status', $n ? "Saved {$n} change".($n === 1 ? '' : 's').'. It is live on the website now.' : 'Nothing was changed.');
     }
 
@@ -118,10 +120,15 @@ class ContentController extends Controller
     /** The page's items, read once per saved file (cached) from the page exactly as served. */
     private function analysis(string $path, Request $request): array
     {
-        $file = MirrorPage::file($path);
-        $key = 'nz.analysis.'.md5($path.'|'.$file.'|'.@filemtime($file).'|'.@filemtime(app_path('Support/ContentItems.php')).'|'.@filemtime(app_path('Support/MirrorOptimizer.php')));
+        return \App\Support\PageAnalysis::get($path, $request->getSchemeAndHttpHost());
+    }
 
-        return Cache::remember($key, 86400, fn () => ContentItems::analyze((string) MirrorPage::base($path, $request->getSchemeAndHttpHost())));
+    /** Another admin screen that sent the request (FAQs) can ask to come back to itself. */
+    private function back(Request $request): ?string
+    {
+        $b = (string) $request->input('back', '');
+
+        return str_starts_with($b, '/admin/') && ! str_contains($b, '//') ? $b : null;
     }
 
     /** First words of a block's markup, to tell blocks apart in lists. */
@@ -162,8 +169,8 @@ class ContentController extends Controller
         if ($action === 'remove' && $block) {
             ContentBlock::firstOrCreate(['page' => $path, 'op' => 'remove', 'hash' => $block['hash']], ['anchor' => $block['outer']]);
             $msg = 'Block removed from the page.';
-        } elseif ($action === 'restore' && $block) {
-            ContentBlock::where(['page' => $path, 'op' => 'remove', 'hash' => $block['hash']])->delete();
+        } elseif ($action === 'restore') {
+            ContentBlock::where(['page' => $path, 'op' => 'remove', 'hash' => (string) $request->input('hash')])->delete();
             $msg = 'Block is back on the page.';
         } elseif ($action === 'delete') {
             ContentBlock::where('page', $path)->where('op', 'add')->where('id', (int) $request->input('id'))->delete();
@@ -204,6 +211,8 @@ class ContentController extends Controller
             abort(422);
         }
         ContentOverrides::forget();
+
+        if ($back = $this->back($request)) { return redirect($back)->with('status', $msg); }
 
         return redirect()->route('admin.content.edit', ['p' => $path, 'section' => 'blocks'])->with('status', $msg);
     }
