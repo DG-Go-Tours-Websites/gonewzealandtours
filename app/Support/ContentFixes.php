@@ -29,6 +29,9 @@ class ContentFixes
         $html = str_replace(['mailto:info@goirishtours.com', 'info@newzealandtours.com'], ['mailto:'.$email, htmlspecialchars($email)], $html);
         $html = preg_replace('~(<a\b[^>]*href=")tel:18006865645("[^>]*>.*?<span class="elementor-icon-list-text">)[^<]*(</span>)~s', '${1}tel:'.str_replace(' ', '%20', $phoneHref).'${2}'.htmlspecialchars($phone).'${3}', $html);
 
+        // The privacy policy's contact line was auto-linked into a broken address ("http://marketing@https://...")
+        $html = preg_replace('~<a\b[^>]*href="https?://marketing@https?://[^"]*"[^>]*>marketing@https?://[^<]*</a>~i', '<a href="mailto:'.htmlspecialchars($email).'">'.htmlspecialchars($email).'</a>', $html);
+
         // 2. Banner claims and review count
         $c = self::counts();
         foreach (['stat_locations' => ['~>\s*\d+(\s+New Zealand Locations\s*<)~i', 'locations'], 'stat_tours' => ['~>\s*\d+(\s+Private Tours\s*<)~i', 'tours'], 'stat_guides' => ['~>\s*\d+(\s+Professional Guides\s*<)~i', 'guides']] as $key => [$re, $auto]) {
