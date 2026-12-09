@@ -193,7 +193,9 @@ class MirrorOptimizer
             if (! is_file($file) || ! ($d = @getimagesize($file)) || $d[0] < 1) { return $m[0]; }
             $w = $d[0]; $h = $d[1];
             if (preg_match('~width:\s*(\d+)px~', $m[1].$m[3], $s)) { $h = (int) round($h * $s[1] / $w); $w = (int) $s[1]; }
-            elseif ($w > 64) { return $m[0]; } // big images: leave to the theme's own sizing
+            // Every other local picture gets its natural size too (the theme sets height:auto), so the page does not jump as it loads.
+            // ?nzoff=dim keeps the old behaviour (only small icons) for comparison.
+            elseif ($w > 64 && self::off('dim')) { return $m[0]; }
 
             $tail = preg_match('~\s*/\s*$~', $m[3]) ? ' /' : '';
 
