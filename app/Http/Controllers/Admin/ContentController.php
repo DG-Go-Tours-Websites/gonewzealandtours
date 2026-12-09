@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ContentBlock;
 use App\Models\ContentItem;
 use App\Models\Package;
 use App\Models\Page;
@@ -22,7 +23,8 @@ class ContentController extends Controller
     public function edit(Request $request)
     {
         $path = $this->path($request);
-        $items = $this->items($path, $request);
+        $analysis = $this->analysis($path, $request);
+        $items = $analysis['items'];
         $saved = ContentItem::whereIn('page', [$path, '*'])->get()->groupBy(fn ($c) => $c->hash);
 
         $rows = [];
@@ -46,7 +48,15 @@ class ContentController extends Controller
             $rows[] = $row;
         }
 
-        return view('admin.content.edit', ['path' => $path, 'rows' => $rows, 'title' => $this->title($path), 'url' => '/'.($path === '' ? '' : $path.'/'), 'section' => $request->query('section', 'main')]);
+        $stored = ContentBlock::where('page', $path)->get();
+        $blocks = [];
+        foreach ($analysis['blocks'] as $b) {
+            $blocks[] = ['hash' => $b['hash'], 'preview' => $b['preview'], 'label' => $b['label'], 'group' => $b['group'], 'n' => $b['n'], 'at' => $b['at'], 'count' => $b['count'],
+                'removed' => $stored->contains(fn ($x) => $x->op === 'remove' && $x->hash === $b['hash']),
+                'adds' => $stored->filter(fn ($x) => $x->op === 'add' && $x->hash === $b['hash'])->map(fn ($x) => ['id' => $x->id, 'preview' => $this->preview((string) $x->html)])->values()->all()];
+        }
+
+        return view('admin.content.edit', ['blocks' => $blocks, 'path' => $path, 'rows' => $rows, 'title' => $this->title($path), 'url' => '/'.($path === '' ? '' : $path.'/'), 'section' => $request->query('section', 'main')]);
     }
 
     public function update(Request $request)
@@ -55,7 +65,7 @@ class ContentController extends Controller
         $changes = json_decode((string) $request->input('changes'), true);
         abort_unless(is_array($changes), 422);
         $known = [];
-        foreach ($this->items($path, $request) as $it) { $known[ContentItem::hash($it['kind'], $it['original'])] = $it; }
+        foreach ($this->analysis($path, $request)['items'] as $it) { $known[ContentItem::hash($it['kind'], $it['original'])] = $it; }
 
         $n = 0;
         foreach (array_slice($changes, 0, 3000) as $c) {
@@ -106,12 +116,96 @@ class ContentController extends Controller
     }
 
     /** The page's items, read once per saved file (cached) from the page exactly as served. */
-    private function items(string $path, Request $request): array
+    private function analysis(string $path, Request $request): array
     {
         $file = MirrorPage::file($path);
-        $key = 'nz.items.'.md5($path.'|'.$file.'|'.@filemtime($file).'|'.@filemtime(app_path('Support/ContentItems.php')).'|'.@filemtime(app_path('Support/MirrorOptimizer.php')));
+        $key = 'nz.analysis.'.md5($path.'|'.$file.'|'.@filemtime($file).'|'.@filemtime(app_path('Support/ContentItems.php')).'|'.@filemtime(app_path('Support/MirrorOptimizer.php')));
 
-        return Cache::remember($key, 86400, fn () => ContentItems::extract((string) MirrorPage::base($path, $request->getSchemeAndHttpHost())));
+        return Cache::remember($key, 86400, fn () => ContentItems::analyze((string) MirrorPage::base($path, $request->getSchemeAndHttpHost())));
+    }
+
+    /** First words of a block's markup, to tell blocks apart in lists. */
+    private function preview(string $html): string
+    {
+        return preg_match('~>\s*([^<>]*[\p{L}\p{N}][^<>]{1,200})\s*<~u', $html, $m) ? mb_substr(trim(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5)), 0, 90) : '(block)';
+    }
+
+    /** The editable items inside one block (an original block, or a copy added earlier), for the "add a copy" form. */
+    public function blockItems(Request $request)
+    {
+        $path = $this->path($request);
+        if ($id = $request->query('id')) {
+            $html = (string) ContentBlock::where('page', $path)->where('op', 'add')->findOrFail($id)->html;
+        } else {
+            $html = (string) collect($this->analysis($path, $request)['blocks'])->firstWhere('hash', (string) $request->query('h'))['outer'] ?? '';
+            abort_if($html === '', 404);
+        }
+        $out = [];
+        foreach (ContentItems::analyze($html)['items'] as $it) {
+            if ($it['kind'] === 'src' && preg_match('~/blank\.gif$~', $it['original'])) { continue; }
+            $out[] = ['kind' => $it['kind'], 'original' => $it['original'], 'rich' => $it['rich'], 'tag' => $it['tag'],
+                'value' => $this->show($it['kind'], $it['original'], $it['rich']), 'alt' => $it['kind'] === 'src' ? html_entity_decode($it['alt'] ?? '', ENT_QUOTES | ENT_HTML5) : null];
+        }
+
+        return response()->json(['items' => array_slice($out, 0, 80)]);
+    }
+
+    /** Remove / restore a block, add a copy of it, edit or delete a copy. */
+    public function blocks(Request $request)
+    {
+        $path = $this->path($request);
+        $action = (string) $request->input('action');
+        $blocks = collect($this->analysis($path, $request)['blocks']);
+        $block = $blocks->firstWhere('hash', (string) $request->input('hash'));
+        $msg = 'Done.';
+
+        if ($action === 'remove' && $block) {
+            ContentBlock::firstOrCreate(['page' => $path, 'op' => 'remove', 'hash' => $block['hash']], ['anchor' => $block['outer']]);
+            $msg = 'Block removed from the page.';
+        } elseif ($action === 'restore' && $block) {
+            ContentBlock::where(['page' => $path, 'op' => 'remove', 'hash' => $block['hash']])->delete();
+            $msg = 'Block is back on the page.';
+        } elseif ($action === 'delete') {
+            ContentBlock::where('page', $path)->where('op', 'add')->where('id', (int) $request->input('id'))->delete();
+            $msg = 'Copy deleted.';
+        } elseif ($action === 'add' || $action === 'update') {
+            $edits = json_decode((string) $request->input('items'), true);
+            abort_unless(is_array($edits), 422);
+            if ($action === 'add') {
+                abort_unless($block, 404);
+                $base = $block['outer'];
+            } else {
+                $row = ContentBlock::where('page', $path)->where('op', 'add')->findOrFail((int) $request->input('id'));
+                $base = (string) $row->html;
+            }
+            $known = [];
+            foreach (ContentItems::analyze($base)['items'] as $it) { $known[$it['kind'].'|'.$it['original']] = $it; }
+            $apply = [];
+            foreach (array_slice($edits, 0, 120) as $e) {
+                $kind = (string) ($e['kind'] ?? ''); $orig = (string) ($e['original'] ?? '');
+                if (! isset($known[$kind.'|'.$orig]) && ! ($kind === 'alt' && isset($known['src|'.$orig]))) { continue; }
+                $it = $known[$kind.'|'.$orig] ?? $known['src|'.$orig];
+                $value = ContentItems::clean($kind, (string) ($e['value'] ?? ''), $kind === 'text' && $it['rich']);
+                if ($kind === 'href' && ! preg_match('~^(/|https?://|mailto:|tel:|#)~i', $value)) { continue; }
+                if ($kind === 'src' && ! preg_match('~^(/|https?://)~i', $value)) { continue; }
+                $was = $kind === 'alt' ? (string) ($it['alt'] ?? '') : $orig;
+                if (html_entity_decode($value, ENT_QUOTES | ENT_HTML5) === html_entity_decode($was, ENT_QUOTES | ENT_HTML5)) { continue; }
+                $apply[] = ['kind' => $kind, 'original' => $orig, 'value' => $value];
+            }
+            $html = ContentItems::apply($base, $apply);
+            if ($action === 'add') {
+                ContentBlock::create(['page' => $path, 'op' => 'add', 'hash' => $block['hash'], 'anchor' => $block['outer'], 'html' => $html]);
+                $msg = 'Copy added after the block. It is live on the website now.';
+            } else {
+                $row->update(['html' => $html]);
+                $msg = 'Copy saved.';
+            }
+        } else {
+            abort(422);
+        }
+        ContentOverrides::forget();
+
+        return redirect()->route('admin.content.edit', ['p' => $path, 'section' => 'blocks'])->with('status', $msg);
     }
 
     /** What the admin sees in the box: plain text for plain items, the formatting tags for rich ones. */

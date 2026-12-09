@@ -46,3 +46,7 @@ Without SSH: the site works without these commands (admin → Settings → "Spee
 ## Updating later
 Code, text or admin-code changes: `git push`. New images/assets: upload them to `public/wp-content/...`.
 Admin edits (titles, FAQs, packages…) live in the staging database, not in Git.
+
+## After updating to the content editor (admin → Edit content)
+Once, on the server (with the PHP 8.4 path): `php artisan migrate --force` (adds the tables for edited content) and `php artisan storage:link`
+(lets uploaded images be served from `public/storage`). Uploaded images live in `storage/app/public` and are not in Git.

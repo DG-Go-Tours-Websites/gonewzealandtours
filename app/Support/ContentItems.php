@@ -24,13 +24,13 @@ class ContentItems
     /**
      * @return array<int,array{kind:string,original:string,tag:string,section:string,count:int,rich:bool,alt?:string}>
      */
-    public static function extract(string $html): array
+    public static function analyze(string $html): array
     {
         $re = '~<!--.*?-->'
             .'|<(script|style|svg|noscript|template|textarea|select|iframe|canvas|head|math|object)\b(?>[^>"\']+|"[^"]*"|\'[^\']*\')*+>.*?</\1\s*>'
             .'|<(/?)([a-z][a-z0-9:-]*)((?>[^>"\']+|"[^"]*"|\'[^\']*\')*+)>~is';
         if (! preg_match_all($re, $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
-            return [];
+            return ['items' => [], 'blocks' => []];
         }
 
         // Tree of elements; text sits between tags.
@@ -132,7 +132,63 @@ class ContentItems
             self::add($items, 'src', $src, 'img', $section($off), false, ['alt' => $alt]);
         }
 
-        return array_values($items);
+        // Repeated blocks: sibling elements that share a layout (FAQ entries, testimonial slides, package cards, gallery items...)
+        $blocks = [];
+        $seen = [];
+        $state = '~^(?:swiper-slide-(?:active|next|prev|visible|duplicate.*)|e-active|is-active|active|elementor-active|elementor-motion-effects.*)$~';
+        $find = function (array $node) use (&$find, &$blocks, &$seen, $html, $section, $state) {
+            $groups = [];
+            foreach ($node['c'] as $ch) {
+                if (isset($ch['x']) || ! empty($ch['o']) || ! isset($ch['os'])) { continue; }
+                $cls = preg_match('~\bclass="([^"]*)"~', $ch['a'], $cm) ? preg_split('~\s+~', trim($cm[1])) : [];
+                $cls = array_filter($cls, fn ($c) => $c !== '' && ! preg_match($state, $c) && ! preg_match('~\d~', $c));
+                sort($cls);
+                $groups[$ch['t'].'|'.implode(' ', $cls).'|'.self::skeleton($ch)][] = $ch;
+            }
+            foreach ($groups as $sig => $list) {
+                if (count($list) < 2) { continue; }
+                foreach ($list as $i => $ch) {
+                    $end = strpos($html, '>', $ch['ie']);
+                    if ($end === false) { continue; }
+                    $outer = substr($html, $ch['os'], $end + 1 - $ch['os']);
+                    $len = strlen($outer);
+                    if ($len < 350 || $len > 30000) { continue; }
+                    if ($section($ch['os']) !== 'main') { continue; }
+                    $text = '';
+                    if (preg_match('~>\s*([^<>]*[\p{L}\p{N}][^<>]{1,200})\s*<~u', $outer, $tm)) { $text = trim(html_entity_decode($tm[1], ENT_QUOTES | ENT_HTML5)); }
+                    if ($text === '') { continue; }
+                    $h = md5($outer);
+                    if (isset($seen[$h])) { $blocks[$seen[$h]]['count']++; continue; }
+                    $seen[$h] = count($blocks);
+                    $label = preg_match('~\bclass="([^"]*)"~', $ch['a'], $cm2) ? preg_replace('~[-_]+~', ' ', preg_split('~\s+~', trim($cm2[1]))[0]) : $ch['t'];
+                    $blocks[] = ['hash' => $h, 'outer' => $outer, 'preview' => mb_substr($text, 0, 90), 'group' => substr(md5($sig), 0, 8), 'label' => $label, 'n' => count($list), 'at' => $i + 1, 'section' => $section($ch['os']), 'count' => 1, 'tag' => $ch['t']];
+                }
+            }
+            foreach ($node['c'] as $ch) {
+                if (! isset($ch['x']) && empty($ch['o'])) { $find($ch); }
+            }
+        };
+        $find($root);
+
+        return ['items' => array_values($items), 'blocks' => array_slice($blocks, 0, 400)];
+    }
+
+    /** @return array<int,array> */
+    public static function extract(string $html): array
+    {
+        return self::analyze($html)['items'];
+    }
+
+    /** The tags inside an element, in order: what makes two blocks the same kind of block whatever their words. */
+    private static function skeleton(array $n): string
+    {
+        $out = '';
+        foreach ($n['c'] as $c) {
+            if (isset($c['x'])) { continue; }
+            $out .= '('.$c['t'].self::skeleton($c).')';
+        }
+
+        return $out;
     }
 
     /** An element whose children are only text or attribute-free simple formatting. */

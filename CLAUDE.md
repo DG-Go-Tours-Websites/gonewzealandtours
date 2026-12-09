@@ -67,3 +67,8 @@ Mobile results vary by a few points from run to run. PageSpeed Insights itself n
 - Inter, Inter Tight, Plus Jakarta Sans, Roboto and Spectral: the live CSS points at `staging.gonewzealandtours.com`, which no longer exists, so those fonts never load on live either (the site shows a system font). The dead font rules are removed; nothing visible changes. To get the intended fonts, add real font files.
 - The survey, chat widget and reCAPTCHA start after the first interaction; forms still call the live site's services.
 - Text colours that failed contrast are slightly darker or lighter; phone carousels replace stacked card lists on phones.
+
+### Edit content (admin → Pages / Packages → Edit content)
+Every text, link and image of every page is editable (`App\Support\ContentItems` reads the page as served; edits are stored in `content_items` and applied at serve time by `ContentOverrides`).
+Repeated blocks (FAQ entries, testimonials, package cards, itinerary days) can be removed, restored or copied (`content_blocks`). Header/footer text can apply to the whole site.
+Limits: background photos set in CSS, the structure of menus, the quiz steps (see Quiz) and brand-new pages are not editable here.

@@ -31,6 +31,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('content', [ContentController::class, 'edit'])->name('content.edit');
         Route::post('content', [ContentController::class, 'update'])->name('content.update');
+        Route::get('content/block-items', [ContentController::class, 'blockItems'])->name('content.block-items');
+        Route::post('content/blocks', [ContentController::class, 'blocks'])->name('content.blocks');
         Route::post('content/upload', [ContentController::class, 'upload'])->name('content.upload');
 
         Route::get('packages', [PackageController::class, 'index'])->name('packages.index');
