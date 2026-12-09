@@ -22,7 +22,4 @@ Homestead.json
 Homestead.yaml
 _source/
 npm-debug.log
-public/nz-bundles/
-public/wp-content/
-public/wp-includes/
 yarn-error.log
