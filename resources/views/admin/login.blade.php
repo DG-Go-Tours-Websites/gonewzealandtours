@@ -14,32 +14,32 @@
         header img { display: block; height: 46px; width: auto; }
         .site-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 14px; color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; transition: background .15s; }
         .site-link:hover { background: rgba(255, 255, 255, .15); }
-        .stage { flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 420px); align-items: center; gap: 48px; padding: 32px 0; }
+        .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); align-items: center; gap: 48px; padding: 32px clamp(0px, 7vw, 120px) 32px 0; }
         .intro { color: #fff; max-width: 460px; }
-        .intro h1 { margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+        .intro h1 { margin: 0 0 14px; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
         .intro p { margin: 0 0 22px; font-size: 18px; opacity: .9; }
         .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
         .chips li { padding: 6px 14px; font-size: 14px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; backdrop-filter: blur(4px); }
-        .card { padding: 36px 34px 32px; background: #fff; border-radius: 20px; border-top: 6px solid var(--orange); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
-        .card h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--navy); }
-        .card .sub { margin: 0 0 22px; color: #566673; font-size: 15px; }
+        .card { padding: 48px 46px 42px; background: #fff; border-radius: 20px; border-top: 6px solid var(--orange); box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+        .card h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--navy); }
+        .card .sub { margin: 0 0 28px; color: #566673; font-size: 17px; }
         .alert { display: flex; gap: 8px; margin: 0 0 18px; padding: 10px 12px; font-size: 14px; color: #8a1f1f; background: #fdecec; border-left: 4px solid #c0392b; border-radius: 6px; }
-        .lbl { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--navy); }
-        .field { margin-bottom: 18px; } .box { position: relative; }
-        .field .ico { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: #6b8294; pointer-events: none; }
-        .field input[type=email], .field input[type=password], .field input[type=text] { width: 100%; height: 50px; padding: 0 48px 0 42px; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 12px; transition: border-color .15s, background .15s; }
+        .lbl { display: block; margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--navy); }
+        .field { margin-bottom: 22px; } .box { position: relative; }
+        .field .ico { position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: #6b8294; pointer-events: none; }
+        .field input[type=email], .field input[type=password], .field input[type=text] { width: 100%; height: 58px; padding: 0 52px 0 46px; font: inherit; font-size: 17px; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 12px; transition: border-color .15s, background .15s; }
         .field input:focus { outline: 0; background: #fff; border-color: var(--navy); }
         .field.err input { border-color: #c0392b; background: #fff; }
-        .eye { position: absolute; right: 4px; top: 4px; width: 42px; height: 42px; display: grid; place-items: center; color: #4d6578; background: none; border: 0; border-radius: 10px; cursor: pointer; }
+        .eye { position: absolute; right: 5px; top: 5px; width: 48px; height: 48px; display: grid; place-items: center; color: #4d6578; background: none; border: 0; border-radius: 10px; cursor: pointer; }
         .eye:hover { background: #dfe7ed; }
         .eye svg { width: 20px; height: 20px; }
         .eye .off { display: none; }
         .eye[aria-pressed=true] .on { display: none; }
         .eye[aria-pressed=true] .off { display: block; }
         .eye:focus-visible, .btn:focus-visible, .site-link:focus-visible, .remember input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-        .remember { display: flex; align-items: center; gap: 10px; margin: 2px 0 22px; font-size: 14px; color: #3d4f5c; cursor: pointer; }
+        .remember { display: flex; align-items: center; gap: 10px; margin: 2px 0 26px; font-size: 16px; color: #3d4f5c; cursor: pointer; }
         .remember input { width: 18px; height: 18px; accent-color: var(--navy); }
-        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 12px; cursor: pointer; transition: background .15s, transform .05s; }
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 60px; font-family: inherit; font-size: 18px; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 12px; cursor: pointer; transition: background .15s, transform .05s; }
         .btn:hover { background: #10293a; }
         .btn:active { transform: translateY(1px); }
         .btn[disabled] { opacity: .75; cursor: progress; }
@@ -47,7 +47,7 @@
         @media (max-width: 899px) {
             .stage { grid-template-columns: 1fr; gap: 24px; align-content: center; }
             .intro { display: none; }
-            .card { padding: 28px 22px 26px; }
+            .card { padding: 32px 24px 28px; } .card h2 { font-size: 28px; }
             body::before { background: rgba(15, 34, 48, .72); }
         }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

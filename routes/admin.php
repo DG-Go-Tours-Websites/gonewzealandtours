@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\LoginSecurityController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
@@ -61,6 +62,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('settings/caches', [SettingsController::class, 'caches'])->name('settings.caches');
         Route::get('settings/integrations', [SettingsController::class, 'integrations'])->name('settings.integrations');
         Route::put('settings/integrations', [SettingsController::class, 'updateIntegrations'])->name('settings.integrations.update');
+
+        Route::get('settings/security', [LoginSecurityController::class, 'edit'])->name('settings.security');
+        Route::put('settings/security', [LoginSecurityController::class, 'update'])->name('settings.security.update');
+        Route::post('settings/security/unblock', [LoginSecurityController::class, 'unblock'])->name('settings.security.unblock');
 
         Route::resource('users', AdminUserController::class)->except('show')->parameters(['users' => 'user']);
     });
