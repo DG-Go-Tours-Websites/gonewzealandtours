@@ -1,6 +1,6 @@
 # Staging on Hostinger
 
-The code and the 106 saved pages come from Git. Three things are NOT in Git and are uploaded once: `vendor/` (Composer packages),
+The code and the 119 saved pages come from Git. Three things are NOT in Git and are uploaded once: `vendor/` (Composer packages),
 `public/wp-content`, `public/wp-includes`, `public/nz-bundles` (the site's images, styles and scripts, ~350 MB) and the database.
 The upload folder `gonewzealandtours-staging-upload/` has them: `vendor.zip`, `assets.zip`, `database.sql`, `env-for-staging.txt`.
 

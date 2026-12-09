@@ -26,7 +26,7 @@ Log in at http://127.0.0.1:8010/admin (email and password: `ADMIN_SEED_EMAIL` / 
 - `?nz=live` bypasses the optimizer and the admin edits (page exactly as saved).
 
 ## What is where
-- `resources/mirror/<path>/index.html`: the 106 pages exactly as the live site served them (never edited)
+- `resources/mirror/<path>/index.html`: the 119 pages exactly as the live site served them (never edited)
 - `public/wp-content`, `public/wp-includes`: the live site's assets at the same paths (git-ignored, 357 MB; recreate with the scripts below)
 - `app/Http/Controllers/MirrorController.php` + `routes/web.php`: serve every URL from `resources/mirror`
 - `app/Support/MirrorOptimizer.php`: the serve-time optimizer (below); `app/Support/ContentOverrides.php`: applies admin edits when a page is served; `app/Http/Controllers/Admin/`, `routes/admin.php`, `resources/views/admin/`, `public/admin-assets/`: the admin; `FormController`: receives the forms
