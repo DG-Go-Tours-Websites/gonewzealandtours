@@ -35,6 +35,10 @@ class MirrorController extends Controller
             $html = \App\Support\ContentFixes::apply($html);
             // Share previews and structured data, built from the page's final title and description.
             $html = \App\Support\SeoTags::add($html, $path, request()->getSchemeAndHttpHost());
+            // The saved HTML carries the original site's reCAPTCHA key, which only works on the original domain. Use ours.
+            if ($key = \App\Services\Recaptcha::siteKey()) {
+                $html = str_replace('6LdO4HUsAAAAAAINMCCLTixdCWIbGhdJ0DHDgv2E', $key, $html);
+            }
         }
 
         // Phone package carousels (public/nz-mobile): the one deliberate change to the copy; wider screens render exactly as the live site.
