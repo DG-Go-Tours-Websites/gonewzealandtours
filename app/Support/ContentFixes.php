@@ -52,8 +52,8 @@ class ContentFixes
             }
             $html = $before.$strip($header).$rest;
         }
-        // The "% off" pills keep white text, so their orange is deepened to the same hue at 4.7:1 (the brand orange gives white only 2.4:1)
-        $html = preg_replace('~(\{background-color:)var\(\s*--e-global-color-secondary\s*\)(;padding:7px 10px 7px 10px;border-radius:50px)~', '${1}#a4660f${2}', $html);
+        // The "% off" pills keep white text, so their orange is the header navy (white on it is about 12:1; on the brand orange it is only 2.4:1)
+        $html = preg_replace('~(\{background-color:)var\(\s*--e-global-color-secondary\s*\)(;padding:7px 10px 7px 10px;border-radius:50px)~', '${1}var( --e-global-color-primary )${2}', $html);
         // The small Google-blue link text (3.6:1)
         $html = preg_replace('~(font-size:12px;font-weight:400;color:)#4285F4;~i', '${1}#1558b0;', $html);
         // The theme's "Skip to content" link needs somewhere to go; package pages have no <main id="content">
