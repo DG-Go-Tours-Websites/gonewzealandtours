@@ -21,9 +21,8 @@
 .nz-skip:focus { top: 8px; }
 
 
-/* Buttons on the brand orange: navy text (white on orange is 2.4:1); back to white on hover/focus, where the live site turns them navy. */
-.nz-ob, .nz-ob .elementor-button-text, .nz-ob .elementor-button-content-wrapper, .nz-ob .elementor-button-icon { color: #183448 !important; }
-.nz-ob svg, .nz-ob svg path { fill: #183448 !important; }
-.nz-ob:hover, .nz-ob:focus, .nz-ob:hover .elementor-button-text, .nz-ob:focus .elementor-button-text, .nz-ob:hover .elementor-button-content-wrapper, .nz-ob:focus .elementor-button-content-wrapper { color: #fff !important; }
-.nz-ob:hover svg, .nz-ob:focus svg, .nz-ob:hover svg path, .nz-ob:focus svg path { fill: #fff !important; }
-.cn-button.nz-ob:hover, .cn-button.nz-ob:focus { color: #183448 !important; }
+/* Buttons on the brand orange: white text on #ea9216 is only 2.4:1, so they get a deeper orange (#b45309, 5.0:1) with white text. Hover and focus turn navy, as most of the page's buttons already do. */
+.nz-ob { background-color: #b45309 !important; }
+.nz-ob:hover, .nz-ob:focus { background-color: #183448 !important; }
+.nz-ob, .nz-ob .elementor-button-text, .nz-ob .elementor-button-content-wrapper, .nz-ob .elementor-button-icon { color: #fff !important; }
+.nz-ob svg, .nz-ob svg path { fill: #fff !important; }

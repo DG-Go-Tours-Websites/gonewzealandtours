@@ -62,7 +62,7 @@
   }
   function fixContrast(el) {
     if (!el.getClientRects().length || !text(el)) return;
-    // Buttons: mark the ones on brand orange; fixes.css gives them navy text, and white again on hover (when most of them turn navy)
+    // Buttons: mark the ones on brand orange; fixes.css gives them a deeper orange with white text (hover keeps the page colours)
     var btn = el.closest('.elementor-button, .cn-button');
     if (btn) {
       if (btn.__nz) return; btn.__nz = 1;
