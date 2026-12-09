@@ -59,7 +59,7 @@ class MirrorOptimizer
         }, $html) ?? $html;
 
         // 3b. plugin libraries that only matter when the page has the matching widget (a page without one never runs them)
-        $plain = preg_replace('~<(script|style)\b.*?</\1>~is', '', $html) ?? $html;
+        $plain = preg_replace(['~<(script|style)\b.*?</\1>~is', '~<link\b[^>]*>~i'], '', $html) ?? $html; // (a stylesheet link is not a widget on the page)
         foreach (['datatables.min.js' => '~dce-datatable|dataTables~i', 'plyr.polyfilled.min.js' => '~plyr|dce-video|advanced-video~i', 'tippy-bundle.umd.min.js' => '~dce-tooltip|data-tippy|tippy~i', 'popper.min.js' => '~dce-tooltip|data-tippy|tippy~i'] as $lib => $marker) {
             if (! preg_match($marker, $plain)) {
                 $html = preg_replace('~<script\b[^>]*'.preg_quote($lib, '~').'[^>]*></script>~i', '', $html) ?? $html;
@@ -147,7 +147,7 @@ class MirrorOptimizer
 
         // 7. fixes (css + js) and the interaction loader
         $v = max((int) @filemtime(public_path('nz-fixes/fixes.js')), (int) @filemtime(public_path('nz-fixes/fixes.css')));
-        if (! self::off('fx')) { $head .= '<link rel="stylesheet" href="/nz-fixes/fixes.css?v='.$v.'">'; }
+        if (! self::off('fx')) { $head .= self::off('crit') ? '<link rel="stylesheet" href="/nz-fixes/fixes.css?v='.$v.'">' : '<style>'.@file_get_contents(public_path('nz-fixes/fixes.css')).'</style>'; }
         $loader = '<script>'.file_get_contents(public_path('nz-fixes/loader.js')).'</script>'
             .(self::off('fx') ? '' : '<script src="/nz-fixes/fixes.js?v='.$v.'" defer></script>');
 
@@ -169,7 +169,7 @@ class MirrorOptimizer
             $html = preg_replace('~</body>~i', $queue.'</body>', $html, 1) ?? $html;
         }
         if (! self::off('early')) { $head = '<script>'.file_get_contents(public_path('nz-fixes/early.js')).'</script>'.$head; }
-        $html = preg_replace('~</head>~i', $head.'</head>', $html, 1) ?? $html;
+        $html = preg_replace_callback('~</head>~i', fn () => $head.'</head>', $html, 1) ?? $html;
         $html = preg_replace('~</body>~i', $loader.'</body>', $html, 1) ?? $html;
 
         return $html;

@@ -40,7 +40,7 @@ class MirrorController extends Controller
         // Phone package carousels (public/nz-mobile): the one deliberate change to the copy; wider screens render exactly as the live site.
         if (! $live && ! in_array('mob', explode(',', (string) request()->query('nzoff', '')), true)) {
             $v = @filemtime(public_path('nz-mobile/mobile-packages.js'));
-            $html = preg_replace('~</head>~i', '<link rel="stylesheet" href="/nz-mobile/mobile-packages.css?v='.$v.'"></head>', $html, 1);
+            $html = preg_replace_callback('~</head>~i', fn () => (in_array('crit', explode(',', (string) request()->query('nzoff', '')), true) ? '<link rel="stylesheet" href="/nz-mobile/mobile-packages.css?v='.$v.'">' : '<style>'.@file_get_contents(public_path('nz-mobile/mobile-packages.css')).'</style>').'</head>', $html, 1);
             $html = preg_replace('~</body>~i', '<script src="/nz-mobile/mobile-packages.js?v='.$v.'" defer></script></body>', $html, 1);
         }
 
