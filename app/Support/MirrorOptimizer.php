@@ -38,6 +38,13 @@ class MirrorOptimizer
 
         // 1b. an image the live site references but does not have (a 404 there too): a transparent pixel, so the page shows the same and logs no error
         $html = str_replace(['/wp-content/uploads/2025/09/star-icon-689d6aa6da8d4.webp', '\/wp-content\/uploads\/2025\/09\/star-icon-689d6aa6da8d4.webp'], ['/nz-assets/blank.gif', '\/nz-assets\/blank.gif'], $html);
+        // 1c. a file name with a non-ASCII character (an em dash) is often mangled when the zip is unpacked on the server:
+        // use the plain-ASCII copy of that picture (same name without the dash) when there is one
+        $html = preg_replace_callback('~/wp-content/uploads/[^"\'\s)<>\\\\]*(?:[^\x00-\x7F]|%E2%80%94)[^"\'\s)<>\\\\]*~u', function ($m) {
+            $plain = preg_replace('~-{2,}~', '-', str_replace('%E2%80%94', '', preg_replace('~[^\x00-\x7F]~u', '', $m[0])));
+
+            return is_file(public_path(ltrim(rawurldecode($plain), '/'))) ? $plain : $m[0];
+        }, $html) ?? $html;
         $html = self::lighterImages($html);
         // the cookie banner and UTM scripts only need the page parsed: deferred, they stop blocking the first paint (jQuery, which they use, stays ahead of them)
         $html = preg_replace('~<script\b(?![^>]*\b(?:defer|async)\b)([^>]*\ssrc="[^"]*(?:handl-utm-grabber|cookie-notice/js/front\.min\.js)[^"]*")~i', '<script defer$1', $html) ?? $html;
