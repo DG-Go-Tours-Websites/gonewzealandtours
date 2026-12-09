@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\ContentItem;
 use App\Models\Faq;
 use App\Models\Package;
 use App\Models\Page;
@@ -22,7 +23,7 @@ use Illuminate\Support\Facades\Cache;
  */
 class ContentOverrides
 {
-    private const KEY = 'nz.overrides.v1';
+    private const KEY = 'nz.overrides.v2';
     private static ?array $memo = null;
 
     public static function forget(): void
@@ -41,7 +42,7 @@ class ContentOverrides
         try {
             return self::$memo = Cache::rememberForever(self::KEY, fn () => self::build());
         } catch (\Throwable $e) {
-            return self::$memo = ['pairs' => [], 'pages' => [], 'packages' => [], 'hidden' => [], 'images' => [], 'templates' => [], 'settings' => []];
+            return self::$memo = ['pairs' => [], 'pages' => [], 'packages' => [], 'hidden' => [], 'images' => [], 'templates' => [], 'settings' => [], 'items' => []];
         }
     }
 
@@ -77,7 +78,12 @@ class ContentOverrides
             $settings[$k] = ['orig' => SiteSetting::get($o), 'new' => SiteSetting::get($k)];
         }
 
-        return compact('pairs', 'pages', 'packages', 'hidden', 'images', 'templates', 'settings');
+        $items = [];
+        foreach (ContentItem::orderBy('id')->get() as $ci) {
+            $items[$ci->page][] = ['kind' => $ci->kind, 'original' => $ci->original, 'value' => $ci->value];
+        }
+
+        return compact('pairs', 'pages', 'packages', 'hidden', 'images', 'templates', 'settings', 'items');
     }
 
     /** The saved page a package URL should show: its own, or the template page for packages added in the admin. */
@@ -101,6 +107,12 @@ class ContentOverrides
         $d = self::data();
         $row = preg_match('~^package/([^/]+)$~', $path, $m) ? ($d['packages'][$m[1]] ?? null) : ($d['pages'][$path] ?? null);
 
+        // 0. Edits made in the content editor: this page first, then the ones for the whole site
+        foreach ([$path, '*'] as $scope) {
+            if (! empty($d['items'][$scope])) {
+                $html = ContentItems::apply($html, $d['items'][$scope]);
+            }
+        }
         // 1. Site-wide edited text (exact element text), longest first so a long sentence is not cut by a shorter one
         $pairs = $d['pairs'];
         uksort($pairs, fn ($a, $b) => strlen($b) <=> strlen($a));

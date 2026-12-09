@@ -17,12 +17,12 @@
                 <td><a class="text-gray-600 underline" href="{{ $p->url }}" target="_blank" rel="noopener">{{ $p->url }}</a></td>
                 <td>{{ $kinds[$p->kind] ?? $p->kind }}</td>
                 <td>{{ $p->is_published ? 'Live' : 'Switched off' }}</td>
-                <td class="whitespace-nowrap"><a class="a-btn-ghost !py-1" href="{{ route('admin.pages.edit', $p) }}">Edit</a>
+                <td class="whitespace-nowrap"><a class="a-btn !py-1" href="{{ route('admin.content.edit', ['p' => $p->path]) }}">Edit content</a> <a class="a-btn-ghost !py-1" href="{{ route('admin.pages.edit', $p) }}">SEO &amp; settings</a>
                     @if ($p->path !== '')<form method="POST" action="{{ route('admin.pages.toggle', $p) }}" class="inline">@csrf<button class="a-btn-ghost !py-1">{{ $p->is_published ? 'Switch off' : 'Switch on' }}</button></form>@endif</td>
             </tr>
         @endforeach
         </tbody>
     </table>
 </div>
-<p class="mt-3 text-sm text-gray-600">{{ $pages->count() }} pages. Package pages are under Packages.</p>
+<p class="mt-3 text-sm text-gray-600">{{ $pages->count() }} pages. Package pages are under Packages. The menu and footer are on every page: <a class="text-brand-primary underline" href="{{ route('admin.content.edit', ['p' => '', 'section' => 'header']) }}">edit the header &amp; menu</a> or <a class="text-brand-primary underline" href="{{ route('admin.content.edit', ['p' => '', 'section' => 'footer']) }}">the footer</a>.</p>
 @endsection

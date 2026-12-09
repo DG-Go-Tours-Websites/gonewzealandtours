@@ -18,12 +18,7 @@ class MirrorController extends Controller
         abort_if(str_contains($path, '..'), 404);
         $live = request()->query('nz') === 'live';
 
-        $file = resource_path('mirror/'.($path === '' ? 'index' : $path).'/index.html');
-        // A package added in the admin has no saved page: it shows its template page with its own title.
-        if (! is_file($file) && preg_match('~^package/([^/]+)$~', $path, $m) && ($tpl = ContentOverrides::templateFor($m[1]))) {
-            $file = resource_path('mirror/package/'.$tpl.'/index.html');
-        }
-        abort_unless(is_file($file), 404);
+        abort_unless(\App\Support\MirrorPage::file($path), 404);
         // WordPress sends /blog to /blog/ (a permanent redirect); the saved pages live at the slash address.
         if ($path !== '' && ! str_ends_with(request()->getPathInfo(), '/')) {
             // (a plain redirect() would strip the trailing slash again)
@@ -31,18 +26,9 @@ class MirrorController extends Controller
         }
         abort_if(! $live && ContentOverrides::isUnpublished($path), 404);
 
-        $html = (string) file_get_contents($file);
-        // The live site's own markup has broken links ("https://https://gonewzealandtours.com//blog/", "//blog/"). Once the domain is turned into
-        // /mirror/ they read "https:///mirror//blog/" and a browser sends the visitor to a host called "blog". Make them plain /blog/.
-        $html = preg_replace('~https?:/{2,3}(?:\\\\?/)mirror(?:\\\\?/)+~', '/mirror/', $html);
-        $html = preg_replace('~(?<![:/])/mirror(?:\\\\?/){2,}~', '/mirror/', $html);
-        $html = str_replace(['/mirror/', '\\/mirror\\/'], ['/', '\\/'], $html);
+        $html = \App\Support\MirrorPage::base($path, request()->getSchemeAndHttpHost(), ! $live);
 
         if (! $live) {
-            // Serve-time clean-up for PageSpeed (trackers out, local images, canonical, fixes).
-            $html = \App\Support\MirrorOptimizer::optimize($html, '/'.$path.($path === '' ? '' : '/'), request()->getSchemeAndHttpHost());
-            // Forms post to this site (not the original owner's), so enquiries reach the admin inbox.
-            $html = preg_replace('~("adminAjax":")https?:(?:\\\\?/){2}[^"]*?wp-admin(?:\\\\?/)admin-ajax\.php~', '${1}/wp-admin/admin-ajax.php', $html);
             // Admin edits.
             $html = ContentOverrides::apply($html, $path);
             // Contact details, banner figures and heading outline (App\Support\ContentFixes).

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
@@ -27,6 +28,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');
         Route::post('enquiries/{enquiry}/ghl-retry', [EnquiryController::class, 'retryGhl'])->name('enquiries.ghl-retry');
         Route::delete('enquiries/{enquiry}', [EnquiryController::class, 'destroy'])->name('enquiries.destroy');
+
+        Route::get('content', [ContentController::class, 'edit'])->name('content.edit');
+        Route::post('content', [ContentController::class, 'update'])->name('content.update');
+        Route::post('content/upload', [ContentController::class, 'upload'])->name('content.upload');
 
         Route::get('packages', [PackageController::class, 'index'])->name('packages.index');
         Route::get('packages/create', [PackageController::class, 'create'])->name('packages.create');

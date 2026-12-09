@@ -17,7 +17,7 @@
                 <td><a class="text-gray-600 underline" href="{{ $p->url }}" target="_blank" rel="noopener">{{ $p->url }}</a></td>
                 <td>{{ $p->is_published ? 'Live' : 'Hidden' }}</td>
                 <td class="whitespace-nowrap">
-                    <a class="a-btn-ghost !py-1" href="{{ route('admin.packages.edit', $p) }}">Edit</a>
+                    <a class="a-btn !py-1" href="{{ route('admin.content.edit', ['p' => 'package/'.$p->slug]) }}">Edit content</a> <a class="a-btn-ghost !py-1" href="{{ route('admin.packages.edit', $p) }}">Details &amp; SEO</a>
                     <button class="a-btn-ghost !py-1" form="t-{{ $p->id }}">{{ $p->is_published ? 'Hide' : 'Show' }}</button>
                     @if ($p->template_slug)<button class="a-btn-danger !py-1" form="x-{{ $p->id }}" onclick="return confirm('Delete this package?')">Delete</button>@endif
                 </td>
