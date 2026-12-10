@@ -6,8 +6,8 @@
 @media (max-width: 767px) { .main-quiz { min-height: 437px; } }
 
 /* The scrolling package-name ticker: fixed height so the web font arriving does not shift the page. */
-.marquee { height: 60px; overflow: hidden; }
-@media (max-width: 767px) { .marquee { height: 34px; } }
+.marquee { height: 64px; overflow: hidden; }
+@media (max-width: 767px) { .marquee { height: 46px; } }
 
 /* Gallery photos are 16:9 files shown in a box of another shape: crop instead of squeezing them. */
 .wp-caption img.attachment-full { object-fit: cover; }
@@ -291,3 +291,54 @@ a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-he
 .page-id-2395 .elementor-element-2e69e080>.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile{display:none!important}
 /* team: new banner photo (Queenstown) with a darker overlay for the white text */
 .page-id-2395 .elementor-element-0831ff2,.page-id-2395 .elementor-element-0831ff2>.elementor-motion-effects-container>.elementor-motion-effects-layer{background-image:linear-gradient(180deg,rgba(14,36,52,.55),rgba(14,36,52,.35) 55%,rgba(14,36,52,.55)),url("/wp-content/uploads/2025/11/faq-hero-scaled.webp")!important;background-size:cover!important;background-position:center 40%!important}
+
+/* Get a Quote pop-up: country code with a flag, dial code inside the phone box */
+#instant-quote .nz-cc{position:relative;display:block!important;width:100%!important;height:auto!important;min-width:0}
+#instant-quote .nz-cc-native{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#instant-quote .nz-cc-btn{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:1px solid #dcdcdc;border-radius:10px;background:#fff;color:#222;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+#instant-quote .nz-cc-btn:focus-visible{outline:none;border-color:#ea9216;box-shadow:0 0 0 3px rgba(234,146,22,.15)}
+#instant-quote .nz-cc-btn img,#instant-quote .nz-cc-list img{width:28px;height:20px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
+#instant-quote .nz-cc-noflag{display:inline-block;width:28px;height:20px;border-radius:3px;background:#e5e9ed;flex:none}
+#instant-quote .nz-cc-t{flex:1;white-space:nowrap}
+#instant-quote .nz-cc-chev{width:8px;height:8px;border-right:2px solid #6b7d8b;border-bottom:2px solid #6b7d8b;transform:rotate(45deg) translateY(-2px);flex:none;margin-right:4px}
+#instant-quote .nz-cc-list{position:absolute;left:0;top:calc(100% + 6px);z-index:20;min-width:100%;width:max-content;max-width:min(320px,80vw);margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #d5dce2;border-radius:12px;box-shadow:0 18px 40px rgba(10,30,45,.2)}
+#instant-quote .nz-cc-list[hidden]{display:none}
+#instant-quote .nz-cc-list li{display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:15px;color:#222;cursor:pointer}
+#instant-quote .nz-cc-list li:hover,#instant-quote .nz-cc-list li:focus{background:#f3faff;outline:none}
+#instant-quote .nz-cc-list li[aria-selected="true"]{font-weight:600}
+#instant-quote .nz-cc-n{flex:1}
+#instant-quote .nz-cc-d{color:#6b7d8b}
+#instant-quote .nz-ph{position:relative}
+#instant-quote .nz-ph-pre{position:absolute;left:14px;top:24px;transform:translateY(-50%);font-size:15px;font-weight:600;color:#222;pointer-events:none}
+#instant-quote .nz-cc-list{display:flex;flex-direction:column}
+#instant-quote .nz-cc-list[hidden]{display:none}
+#instant-quote .nz-cc-list li{width:100%;box-sizing:border-box;margin:0;white-space:nowrap}
+#instant-quote .nf-form-cont .nz-cc-list li{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;float:none!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;line-height:1.3!important;padding:10px 14px!important;background:transparent!important}
+#instant-quote .nf-form-cont .nz-cc-list li:hover,#instant-quote .nf-form-cont .nz-cc-list li:focus{background:#f3faff!important}
+#instant-quote .nf-form-cont .nz-cc-list li[aria-selected="true"]{background:#eaf4fb!important}
+#instant-quote .nf-form-cont .nz-cc-list .nz-cc-n{flex:1!important;margin:0!important;text-align:left!important}
+#instant-quote .nf-form-cont .nz-cc-list .nz-cc-d{margin:0!important}
+#instant-quote .nf-form-cont .nz-cc-list{align-items:stretch!important;justify-content:flex-start!important;padding:6px 0!important;margin:0!important;text-align:left!important;list-style:none!important}
+#instant-quote .nf-form-cont .nz-cc-list li{max-width:none!important;flex:0 0 auto!important;margin:0!important}
+#instant-quote .nf-form-cont .nz-cc-list li>*{display:inline-block!important;width:auto!important;max-width:none!important;margin:0!important}
+#instant-quote .nf-form-cont .nz-cc-list li .nz-cc-n{flex:1!important;width:auto!important}
+#instant-quote .nf-form-cont .nz-cc-list li .nz-cc-noflag{width:28px!important;height:20px!important;flex:none!important}
+
+/* ---- Home page: package-name ticker under the hero ---- */
+.elementor-element-556fb42 .marquee{height:64px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(14,36,52,0),rgba(14,36,52,.6));border-top:1px solid rgba(255,255,255,.2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.elementor-element-556fb42 .marquee__inner{align-items:center;animation-duration:80s}
+.elementor-element-556fb42 .marquee:hover .marquee__inner{animation-play-state:paused}
+.elementor-element-556fb42 .marquee__inner h5{display:flex;align-items:center;font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1;padding:0;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.elementor-element-556fb42 .marquee__inner span{font-size:0;top:0;width:9px;height:9px;margin:0 30px;border-radius:50%;background:#ea9216;box-shadow:0 0 0 5px rgba(234,146,22,.28)}
+@media (max-width:767px){
+.elementor-element-556fb42 .marquee{height:46px}
+.elementor-element-556fb42 .marquee__inner{animation-duration:55s}
+.elementor-element-556fb42 .marquee__inner h5{font-size:15px}
+.elementor-element-556fb42 .marquee__inner span{margin:0 20px;width:7px;height:7px;box-shadow:0 0 0 4px rgba(234,146,22,.28)}
+}
+@media (prefers-reduced-motion:reduce){.elementor-element-556fb42 .marquee__inner{animation:none}.elementor-element-556fb42 .marquee{overflow-x:auto}}
+
+/* ---- Home page: separate the Special Offers band from the Perfect Way section ---- */
+.elementor-element-92a869f{background:#f3faff;border-bottom:1px solid #dcebf5}
+.elementor-element-92a869f>.e-con-inner,.elementor-element-92a869f{padding-top:60px;padding-bottom:60px}
+.elementor-element-7b0533a{box-shadow:0 18px 40px rgba(24,52,72,.22)}

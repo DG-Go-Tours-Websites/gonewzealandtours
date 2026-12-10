@@ -6,9 +6,10 @@
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'Admin') | {{ $site['brand'] }}</title>
     <link rel="stylesheet" href="/admin-assets/admin.css?v={{ @filemtime(public_path('admin-assets/admin.css')) }}">
+    <link rel="stylesheet" href="/admin-assets/admin-theme.css?v={{ @filemtime(public_path('admin-assets/admin-theme.css')) }}">
     <script src="/admin-assets/admin.js?v={{ @filemtime(public_path('admin-assets/admin.js')) }}" defer></script>
 </head>
-<body class="bg-gray-50 text-brand-ink" x-data="{ nav: false }">
+<body class="nz-admin bg-gray-50 text-brand-ink" x-data="{ nav: false }">
 @php
     $links = [
         ['Dashboard', route('admin.dashboard'), 'admin.dashboard'],
@@ -29,7 +30,7 @@
 <div class="min-h-screen lg:flex">
     <aside class="bg-brand-navy text-white lg:w-60 lg:shrink-0">
         <div class="flex items-center justify-between px-4 py-3">
-            <a href="{{ route('admin.dashboard') }}" class="font-semibold">{{ $site['brand'] }} admin</a>
+            <a href="{{ route('admin.dashboard') }}"><span class="nz-brand">{{ $site['brand'] }}</span><small>Admin</small></a>
             <button type="button" class="p-2 lg:hidden" @click="nav = !nav" :aria-expanded="nav" aria-label="Toggle menu">&#9776;</button>
         </div>
         <nav :class="nav ? '' : 'hidden lg:block'" class="px-2 pb-4" aria-label="Admin">

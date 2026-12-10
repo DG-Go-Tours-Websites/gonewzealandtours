@@ -175,3 +175,88 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', steps); else steps();
 })();
+
+/* Get a Quote pop-up: country code with a flag ("US (+1)") and the dial code shown inside the phone box.
+   The real <select> stays in the form (Ninja Forms reads it); the flag list only drives it. */
+(function () {
+  var FLAGS = { US: 1, CA: 1, AU: 1 };
+  function parse(o) {
+    var m = /^([\d-]+)_([A-Z]{2})$/.exec(o.value);
+    if (!m) return null;
+    var t = /\+([\d-]+)\s*$/.exec(o.text);
+    return { iso: m[2], dial: t ? t[1] : m[1], name: o.text.replace(/\s*\+[\d-]+\s*$/, ''), value: o.value };
+  }
+  /* the dial code of the chosen country sits inside the phone box; Ninja Forms re-draws the phone field now and then, so this can run again and again */
+  function prefix() {
+    var sel = document.querySelector('#instant-quote select[data-nz-cc]');
+    var phone = document.querySelector('#instant-quote input[name="phone"]');
+    if (!sel || !phone) return;
+    var o = sel.selectedIndex >= 0 ? parse(sel.options[sel.selectedIndex]) : null;
+    var pw = phone.parentNode; pw.classList.add('nz-ph');
+    var pre = pw.querySelector('.nz-ph-pre');
+    if (!pre) { pre = document.createElement('span'); pre.className = 'nz-ph-pre'; pre.setAttribute('aria-hidden', 'true'); pw.insertBefore(pre, phone); }
+    var t = o ? '+' + o.dial : '';
+    if (pre.textContent !== t) pre.textContent = t;
+    var pad = o ? (22 + (o.dial.length + 1) * 10) + 'px' : '';
+    if (phone.style.paddingLeft !== pad) phone.style.paddingLeft = pad;
+  }
+  function enhance(sel) {
+    if (sel.getAttribute('data-nz-cc')) return;
+    var opts = [].map.call(sel.options, parse).filter(Boolean);
+    if (!opts.length) return;
+    sel.setAttribute('data-nz-cc', '1');
+    var holder = sel.parentNode;
+    var wrap = document.createElement('div'); wrap.className = 'nz-cc';
+    holder.insertBefore(wrap, sel); wrap.appendChild(sel); sel.classList.add('nz-cc-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'nz-cc-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    var list = document.createElement('ul'); list.className = 'nz-cc-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
+    wrap.appendChild(btn); wrap.appendChild(list);
+
+    function flag(o) { return FLAGS[o.iso] ? '<img src="/nz-assets/flags/' + o.iso.toLowerCase() + '.svg" alt="" width="28" height="20">' : '<span class="nz-cc-noflag"></span>'; }
+    function cur() { for (var i = 0; i < opts.length; i++) if (opts[i].value === sel.value) return opts[i]; return null; }
+    function paint() {
+      var o = cur();
+      btn.innerHTML = (o ? flag(o) + '<span class="nz-cc-t">' + o.iso + ' (+' + o.dial + ')</span>' : '<span class="nz-cc-noflag"></span><span class="nz-cc-t">Select</span>') + '<span class="nz-cc-chev" aria-hidden="true"></span>';
+      prefix();
+      [].forEach.call(list.children, function (li) { li.setAttribute('aria-selected', li.getAttribute('data-v') === sel.value ? 'true' : 'false'); });
+    }
+    function close() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function choose(v) {
+      sel.value = v;
+      ['input', 'change'].forEach(function (n) { sel.dispatchEvent(new Event(n, { bubbles: true })); });
+      paint(); close(); btn.focus();
+    }
+    opts.forEach(function (o) {
+      var li = document.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = -1; li.setAttribute('data-v', o.value);
+      li.innerHTML = flag(o) + '<span class="nz-cc-n">' + o.name + '</span><span class="nz-cc-d">+' + o.dial + '</span>';
+      li.addEventListener('click', function () { choose(o.value); });
+      li.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(o.value); }
+        else if (e.key === 'ArrowDown' && li.nextSibling) { e.preventDefault(); li.nextSibling.focus(); }
+        else if (e.key === 'ArrowUp' && li.previousSibling) { e.preventDefault(); li.previousSibling.focus(); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
+      });
+      list.appendChild(li);
+    });
+    btn.addEventListener('click', function () { var open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) (list.querySelector('[aria-selected="true"]') || list.firstChild).focus(); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) btn.click(); } });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+    sel.addEventListener('change', paint);
+    // most visitors are in the US: start on it, so the box shows "+1" like the other Go Tours forms
+    if (!sel.value) { var us = opts.filter(function (o) { return o.iso === 'US'; })[0]; if (us) { sel.value = us.value; ['input', 'change'].forEach(function (n) { sel.dispatchEvent(new Event(n, { bubbles: true })); }); } }
+    paint();
+  }
+  function scan() {
+    var s = document.querySelectorAll('#instant-quote select');
+    [].forEach.call(s, function (x) { if (x.options.length && /country/i.test(x.options[0].text)) enhance(x); });
+    prefix();
+  }
+  function start() {
+    var box = document.getElementById('instant-quote');
+    if (!box) return;
+    new MutationObserver(scan).observe(box, { childList: true, subtree: true });
+    scan();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

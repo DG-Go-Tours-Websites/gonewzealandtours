@@ -27,15 +27,14 @@ class ContentFixes
 
         // 1. Footer contacts: one email, one phone number (the main ones)
         $html = str_replace(['mailto:info@goirishtours.com', 'info@newzealandtours.com'], ['mailto:'.$email, htmlspecialchars($email)], $html);
-        $html = preg_replace('~(<a\b[^>]*href=")tel:18006865645("[^>]*>.*?<span class="elementor-icon-list-text">)[^<]*(</span>)~s', '${1}tel:'.str_replace(' ', '%20', $phoneHref).'${2}'.htmlspecialchars($phone).'${3}', $html);
+        if ($phone !== self::MAIN_PHONE) { $html = preg_replace('~(<a\b[^>]*href=")tel:18006865645("[^>]*>.*?<span class="elementor-icon-list-text">)[^<]*(</span>)~s', '${1}tel:'.str_replace(' ', '%20', $phoneHref).'${2}'.htmlspecialchars($phone).'${3}', $html); }
 
         // The privacy policy's contact line was auto-linked into a broken address ("http://marketing@https://...")
         $html = preg_replace('~<a\b[^>]*href="https?://marketing@https?://[^"]*"[^>]*>marketing@https?://[^<]*</a>~i', '<a href="mailto:'.htmlspecialchars($email).'">'.htmlspecialchars($email).'</a>', $html);
 
         // 2. Banner claims and review count
-        $c = self::counts();
         foreach (['stat_locations' => ['~>\s*\d+(\s+New Zealand Locations\s*<)~i', 'locations'], 'stat_tours' => ['~>\s*\d+(\s+Private Tours\s*<)~i', 'tours'], 'stat_guides' => ['~>\s*\d+(\s+Professional Guides\s*<)~i', 'guides']] as $key => [$re, $auto]) {
-            $n = (int) (SiteSetting::get($key) ?: $c[$auto]);
+            $n = (int) SiteSetting::get($key); // empty = keep the live site's figure
             if ($n > 0) { $html = preg_replace($re, '>'.$n.'${1}', $html); }
         }
         if (($g = (int) SiteSetting::get('google_review_count')) > 0) {
@@ -95,7 +94,7 @@ class ContentFixes
         $html = preg_replace('~<img\b(?![^>]*\balt=)([^>]*?\\\\")\s*/?>~i', '<img$1 alt=\\"\\">', $html);
         // Footer address: the saved page carries another office's address. Show the one set in Settings; without one, hide the block.
         $address = trim((string) SiteSetting::get('address'));
-        if (str_contains($html, 'Kilroys House')) {
+        if ($address !== '' && str_contains($html, 'Kilroys House')) {
             if ($address !== '') {
                 $html = preg_replace('~(<h6\b[^>]*>)\s*Kilroys House,.*?(</h6>)~s', '$1'.nl2br(htmlspecialchars($address)).'$2', $html);
                 $html = preg_replace('~(elementor-element-132c1d8\b.*?<i aria-hidden="true" class="icon )icon-envelope1(")~s', '$1icon-map-marker1$2', $html, 1);
@@ -104,8 +103,6 @@ class ContentFixes
                 $html = preg_replace('~</head>~i', '<style>.elementor-element-132c1d8{display:none!important}</style></head>', $html, 1);
             }
         }
-        // Footer year follows the calendar
-        $html = preg_replace('~(&copy;|©)\s*20\d\d(\s+GO New Zealand Tours)~i', '$1 '.date('Y').'$2', $html);
 
         // A list item linked to "http://Flexible%20Daily%20Schedule%20" (a typed label, not an address): plain text instead of a dead link
         $html = preg_replace('~<a\b[^>]*href="https?://[^"/.]*%20[^"]*"[^>]*>(.*?)</a>~is', '${1}', $html);
@@ -119,6 +116,8 @@ class ContentFixes
             'Go-Irish-Tours-Logo-min-1-1-1-2-3.png' => 'Go Scottish Tours', 'Layer_1-3.png' => 'Go Asian Tours', 'logo.png' => 'Go Iceland Tours'];
         $html = preg_replace_callback('~(<img\b[^>]*\bsrc="[^"]*/)([^"/]+)("[^>]*\balt=")[^"]*"~i', fn ($m) => (isset($partners[$m[2]]) && str_contains($m[1], "/2025/09/")) ? $m[1].$m[2].$m[3].$partners[$m[2]].'"' : $m[0], $html);
 
+        // Footer year follows the calendar
+        $html = preg_replace('~(&copy;|©)\s*20\d\d(\s+GO New Zealand Tours)~i', '$1 '.date('Y').'$2', $html);
         // Package cards repeat "Package Inclusions:" as a level-2 heading; it is a sub-heading of each card
         $html = preg_replace('~<h2\b([^>]*)>(\s*(?:<[^>]+>\s*)*Package Inclusions:)~i', '<h2$1 aria-level="4">$2', $html);
 

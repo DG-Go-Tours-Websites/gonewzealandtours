@@ -1,0 +1,89 @@
+/* Admin look: warm background, navy sidebar, serif headings, soft cards. Loaded after admin.css. */
+:root{--nz-navy:#183448;--nz-navy2:#2f566f;--nz-bg:#ebe7e0;--nz-orange:#ea9216;--nz-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif}
+body.nz-admin{background:var(--nz-bg)}
+.nz-admin aside{background:var(--nz-navy)}
+.nz-admin aside>div:first-child{padding:20px 20px 10px;display:flex;align-items:center;justify-content:space-between}
+.nz-admin aside>div:first-child .nz-brand{font-family:var(--nz-serif);font-size:23px;font-weight:500;line-height:1.15;display:block}
+.nz-admin aside>div:first-child small{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-top:2px}
+.nz-admin aside nav{padding:10px 20px 24px}
+.nz-admin aside nav a,.nz-admin aside nav button{padding:11px 15px;border-radius:10px;font-size:15px}
+.nz-admin aside nav a.bg-white\/15{background:rgba(255,255,255,.18)}
+@media(min-width:1024px){.nz-admin aside{width:300px}}
+.nz-admin main h1{font-family:var(--nz-serif);font-weight:500}
+.nz-admin .a-card{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(24,52,72,.08)}
+
+.nzd-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.nzd-h1{font-family:var(--nz-serif);font-size:38px;font-weight:500;color:var(--nz-navy);margin:0}
+.nzd-range{display:inline-flex;background:#fff;border-radius:999px;box-shadow:0 1px 3px rgba(24,52,72,.1);overflow:hidden}
+.nzd-range a{padding:11px 20px;font-size:15px;color:var(--nz-navy);text-decoration:none}
+.nzd-range a.on{background:var(--nz-navy);color:#fff}
+.nzd-alert{background:#efe3d0;border:1px solid #e8c98f;border-radius:14px;padding:16px 20px;margin-bottom:20px;color:#1f2937}
+.nzd-alert p{margin:4px 0 0}.nzd-alert a{text-decoration:underline}
+.nzd-grid{display:grid;gap:20px;margin-bottom:20px}
+.nzd-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nzd-chart-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.nzd-bottom{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.nzd-card{background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 1px 3px rgba(24,52,72,.08)}
+.nzd-label{margin:0;font-size:15px;color:#555}
+.nzd-num{margin:6px 0 4px;font-family:var(--nz-serif);font-size:44px;line-height:1.1;color:var(--nz-navy)}
+.nzd-sub{margin:0;font-size:13px;color:#555}.nzd-sub a{color:var(--nz-navy)}
+.nzd-good{color:#0f8a5f}
+.nzd-h2{font-family:var(--nz-serif);font-size:26px;font-weight:500;color:var(--nz-navy);margin:0 0 6px}
+.nzd-h2-sm{font-size:21px}
+.nzd-hint{margin:0 0 14px;font-size:13px;color:var(--nz-orange)}
+.nzd-none{color:#777;margin:0}
+.nzd-max{text-align:right;margin:-26px 0 0;font-size:14px;color:#555}
+.nzd-bars{height:240px;display:flex;align-items:flex-end;gap:3px;margin-top:20px;border-bottom:1px solid #e5e5e5;background:repeating-linear-gradient(#fff 0 53px,#eee 53px 54px)}
+.nzd-bar{flex:1;background:var(--nz-navy);border-radius:3px 3px 0 0;min-height:0}
+.nzd-axis{display:flex;justify-content:space-between;font-size:14px;color:#555;margin-top:12px}
+.nzd-row{display:flex;justify-content:space-between;gap:10px;font-size:16px;color:#1f2937;margin-top:12px}
+.nzd-row a{color:var(--nz-navy);text-decoration:underline}
+.nzd-trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nzd-track{height:6px;background:#e7e2da;border-radius:99px;margin-top:6px;overflow:hidden}
+.nzd-track i{display:block;height:100%;border-radius:99px}
+.nzd-navy{background:var(--nz-navy)}.nzd-orange{background:var(--nz-orange)}
+.nzd-titlebar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.nzd-titlebar a{color:var(--nz-navy);text-decoration:underline;font-size:15px}
+.nzd-table-wrap{padding:0;overflow-x:auto}
+.nzd-table{width:100%;border-collapse:collapse;font-size:15px}
+.nzd-table th{text-align:left;font-size:14px;font-weight:600;color:var(--nz-navy);padding:18px 20px;border-bottom:1px solid #e8e8e8}
+.nzd-table td{padding:16px 20px;border-bottom:1px solid #eee;vertical-align:middle}
+.nzd-table tr:last-child td{border-bottom:0}
+.nzd-table td a{color:var(--nz-navy);text-decoration:underline;font-size:16px}
+.nzd-table small{display:block;color:#666;font-size:13px}
+.nzd-when{color:#444;white-space:nowrap}
+.nzd-pill{display:inline-block;padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;background:#f6ecd8;color:#1f2937}
+.nzd-pill-contacted,.nzd-pill-quoted{background:#dcecf7}.nzd-pill-won{background:#d9f1e6}.nzd-pill-lost{background:#eee}
+.nzd-health{padding:4px 22px}
+.nzd-hrow{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #eee}
+.nzd-hrow:last-child{border-bottom:0}
+.nzd-hrow strong{font-weight:400;font-size:16px;display:block}.nzd-hrow strong.nzd-b{font-weight:600}
+.nzd-hrow small{display:block;color:#666;font-size:13px;margin-top:2px}.nzd-hrow small a{text-decoration:underline;color:var(--nz-navy)}
+.nzd-dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.nzd-dot.ok{background:#d9f1e6;color:#0f8a5f}.nzd-dot.warn{background:#f6ecd8;color:#b9770e}
+.nzd-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.nzd-actions a{border:2px solid var(--nz-navy);border-radius:12px;padding:14px 22px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nz-navy);text-decoration:none}
+.nzd-actions a:hover{background:var(--nz-navy);color:#fff}
+@media(max-width:1100px){.nzd-4{grid-template-columns:repeat(2,minmax(0,1fr))}.nzd-chart-row,.nzd-bottom{grid-template-columns:1fr}}
+@media(max-width:560px){.nzd-4{grid-template-columns:1fr}.nzd-h1{font-size:30px}}
+@media(min-width:1024px){.nz-admin main{padding:40px 50px}.nz-admin aside nav a,.nz-admin aside nav button{padding:13px 15px}}
+
+/* Logo colours: navy #183448 + orange #ea9216 */
+.nz-admin aside nav a.bg-white\/15{background:var(--nz-orange);color:#fff;font-weight:600}
+.nz-admin aside nav a:hover:not(.bg-white\/15){background:rgba(234,146,22,.18)}
+.nz-admin aside>div:first-child{border-bottom:3px solid var(--nz-orange);margin:0 20px 8px;padding:20px 0 14px}
+.nz-admin aside>div:first-child small{color:var(--nz-orange)}
+.nz-admin .a-btn,.nz-admin button.a-btn{background:var(--nz-orange);color:#fff;border-color:var(--nz-orange)}
+.nz-admin .a-btn:hover{background:#cf7f0c;border-color:#cf7f0c}
+.nz-admin .a-btn-ghost{color:var(--nz-navy);border-color:var(--nz-navy)}
+.nz-admin main a:not([class]){color:var(--nz-navy)}
+.nzd-bar{background:var(--nz-orange)}
+.nzd-navy{background:var(--nz-orange)}
+.nzd-orange{background:var(--nz-navy)}
+.nzd-hint{color:var(--nz-orange)}
+.nzd-alert{background:#fdf1de;border-color:#f0c47a}
+.nzd-card{border-top:3px solid transparent}
+.nzd-stat{border-top-color:var(--nz-orange)}
+.nzd-pill{background:#fdf1de}
+.nzd-actions a:hover{background:var(--nz-orange);border-color:var(--nz-orange)}
+.nzd-range a.on{background:var(--nz-navy)}
