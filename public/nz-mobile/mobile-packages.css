@@ -54,7 +54,7 @@
   .nzmp-pkg .e-loop-item .e-con-inner > :last-child > :nth-last-child(2) h5 { margin: 0 !important; padding: 0 !important; }
   .nzmp-pkg .e-loop-item .e-con-inner > :last-child > :nth-last-child(2) a { display: flex !important; align-items: center; justify-content: center; width: 100%; height: 46px; box-sizing: border-box; border: 2px solid #183448 !important; border-radius: 4px; color: #183448 !important; text-decoration: none !important; box-shadow: none !important; font: 600 15px/1 Inter, system-ui, sans-serif !important; background: transparent; }
   .nzmp-pkg .e-loop-item .e-con-inner > :last-child > :last-child a { height: 46px; width: 100%; padding: 0 8px !important; display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 4px; }
-  .nzmp-pkg .e-loop-item .e-con-inner > :last-child > :last-child .elementor-button-text { font-size: 15px !important; }
+  .nzmp-pkg .e-loop-item .e-con-inner > :last-child > :last-child .elementor-button-text { font-size: 16px !important; }
   .nzmp-bar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 4px; padding: 0 16px; }
   .nzmp-btn {
     display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 9999px;

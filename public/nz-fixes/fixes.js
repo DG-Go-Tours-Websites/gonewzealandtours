@@ -93,7 +93,7 @@
     var i = 0;
     (function chunk() {
       var end = Math.min(i + 40, nodes.length);
-      for (; i < end; i++) { var n = nodes[i]; if (n.children.length > 2 && !/^(A|BUTTON)$/.test(n.tagName)) continue; try { fixContrast(n); } catch (e) { /* ignore */ } }
+      for (; i < end; i++) { var n = nodes[i]; if (n.closest && n.closest('.e-n-tab-title, [role="tab"], [aria-selected], [aria-expanded], .e-n-accordion-item-title')) continue; if (n.children.length > 2 && !/^(A|BUTTON)$/.test(n.tagName)) continue; try { fixContrast(n); } catch (e) { /* ignore */ } }
       if (i < nodes.length) (window.requestIdleCallback || function (f) { setTimeout(f, 30); })(chunk, { timeout: 200 });
     })();
   }
@@ -101,4 +101,77 @@
   function run() { structure(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', function () { setTimeout(function () { structure(); contrast(); }, 900); });
+})();
+
+/* Package cards: give every title in a row the height of the longest one, so ratings, prices, inclusions and buttons line up. */
+(function () {
+  function equalise() {
+    var groups = [];
+    [].forEach.call(document.querySelectorAll('.e-loop-item h3.elementor-heading-title'), function (h) {
+      var g = h.closest('.swiper, .e-loop-container, .elementor-loop-container') || document.body;
+      var i = groups.findIndex(function (x) { return x.g === g; });
+      if (i < 0) { groups.push({ g: g, items: [h] }); } else { groups[i].items.push(h); }
+    });
+    groups.forEach(function (x) {
+      x.items.forEach(function (h) { h.style.minHeight = ''; });
+      if (window.innerWidth < 768) return;
+      var max = 0;
+      x.items.forEach(function (h) { if (h.offsetParent) max = Math.max(max, h.offsetHeight); });
+      if (max) x.items.forEach(function (h) { h.style.minHeight = max + 'px'; });
+    });
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(equalise, 150); }
+  window.addEventListener('load', function () { setTimeout(equalise, 1000); });
+  window.addEventListener('resize', later);
+})();
+
+/* Headings: dark greys become the brand navy, and section titles share one weight, so every section heading matches. */
+(function () {
+  function tidy() {
+    var NAVY = '#183448';
+    var hero = document.querySelector('.elementor-element-58f53325');
+    [].forEach.call(document.querySelectorAll('[data-elementor-type="wp-page"] h1, [data-elementor-type="wp-page"] h2, [data-elementor-type="wp-page"] h3, [data-elementor-type="wp-page"] h4'), function (h) {
+      if (!h.offsetParent || h.closest('.e-loop-item') || (hero && hero.contains(h))) return;
+      var cs = getComputedStyle(h);
+      var m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(cs.color);
+      if (m) {
+        var r = +m[1], g = +m[2], b = +m[3];
+        if (r < 105 && g < 105 && b < 115 && Math.abs(r - g) < 16 && !(r === 24 && g === 52 && b === 72)) h.style.setProperty('color', NAVY, 'important');
+      }
+      if (parseFloat(cs.fontSize) >= 28 && +cs.fontWeight !== 600) h.style.setProperty('font-weight', '600', 'important');
+    });
+  }
+  window.addEventListener('load', function () { setTimeout(tidy, 1200); });
+})();
+
+/* Phones and tablets: nothing under 12px, whatever the original page set. */
+(function () {
+  function bump() {
+    if (window.innerWidth >= 1025) return;
+    var els = document.querySelectorAll('p, li, span, a, label, small, h2, h3, h4, h5, h6, td, div');
+    var i = 0;
+    (function chunk() {
+      var end = Math.min(i + 300, els.length);
+      for (; i < end; i++) {
+        var e = els[i];
+        if (!e.offsetParent && getComputedStyle(e).position !== 'fixed') continue;
+        var own = false;
+        for (var n = e.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3 && n.textContent.replace(/\s+/g, '').length > 2) { own = true; break; } }
+        if (own && parseFloat(getComputedStyle(e).fontSize) < 12) e.style.setProperty('font-size', '12px', 'important');
+      }
+      if (i < els.length) (window.requestIdleCallback || function (f) { setTimeout(f, 30); })(chunk, { timeout: 300 });
+    })();
+  }
+  window.addEventListener('load', function () { setTimeout(bump, 1500); });
+})();
+
+/* "Step 1" ... "Step 5" labels become small badges */
+(function () {
+  function steps() {
+    [].forEach.call(document.querySelectorAll('h1,h2,h3,h4,h5,h6'), function (h) {
+      if (/^Step\s*\d+$/i.test(h.textContent.trim())) h.classList.add('nz-step');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', steps); else steps();
 })();

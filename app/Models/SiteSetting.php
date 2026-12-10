@@ -47,5 +47,6 @@ class SiteSetting extends Model
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);
         cache()->forget('site_settings');
+        \App\Support\PageCache::flush();
     }
 }

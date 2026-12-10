@@ -69,3 +69,225 @@
    A darker orange with a white edge stays visible on both the navy and the white forms. */
 .nf-form-cont input[type=submit].nf-element:hover,
 .nf-form-cont input[type=submit].nf-element:focus-visible { background-color: #a85f08 !important; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; cursor: pointer; }
+
+/* Carousel arrows were 45x58 with a 50px radius, which draws an oval. Make them true circles. */
+@media (min-width:768px){
+.elementor-swiper-button.elementor-swiper-button-prev,
+.elementor-swiper-button.elementor-swiper-button-next{width:56px!important;height:56px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box}
+}
+
+/* Package cards (carousels and lists): equal height, same rows lined up, button on the bottom edge, price row never breaks a word. */
+@media (min-width:768px){
+.e-loop-item.swiper-slide,.e-loop-item.swiper-slide > .e-con,.e-loop-item.swiper-slide > .e-con > .e-con-inner{height:100%}
+.e-loop-item > .e-con > .e-con-inner > .e-con:last-child{flex:1 1 auto}
+.e-loop-item .elementor-widget-button:last-child{margin-top:auto!important}
+.e-loop-item h3.elementor-heading-title{line-height:1.25}
+.e-loop-item .e-con.e-child:has(> .elementor-widget-heading h6){display:grid!important;grid-template-columns:1fr auto;grid-auto-flow:row;align-items:center;gap:4px 12px}
+.e-loop-item .e-con.e-child:has(> .elementor-widget-heading h6) > :nth-child(1){grid-column:1;grid-row:1}
+.e-loop-item .e-con.e-child:has(> .elementor-widget-heading h6) > :nth-child(2){grid-column:1 / -1;grid-row:2;width:auto!important}
+.e-loop-item .e-con.e-child:has(> .elementor-widget-heading h6) > :nth-child(3){grid-column:2;grid-row:1;width:auto!important;justify-self:end}
+.e-loop-item h6.elementor-heading-title{white-space:nowrap}
+}
+
+/* ---- Layout polish (desktop) ---- */
+@media (min-width:1025px){
+/* menu on one line: logo takes only the space it needs */
+.elementor-location-header .elementor-element-57733bf1{flex:0 0 auto;width:auto!important}
+.elementor-location-header .elementor-element-de7000a{flex:1 1 auto;min-width:0;width:auto!important}
+#menu-main-menu{flex-wrap:nowrap;justify-content:flex-end}
+#menu-main-menu > li > a{white-space:nowrap;padding-left:clamp(10px,calc(1.6vw - 8px),22px)!important;padding-right:clamp(10px,calc(1.6vw - 8px),22px)!important;font-size:16px!important}
+}
+@media (min-width:768px){
+/* footer: contact column never runs into the next one; less empty space */
+.elementor-location-footer .elementor-element-210517e0{min-width:0}
+.elementor-location-footer .elementor-element-210517e0 .elementor-heading-title,.elementor-location-footer .elementor-element-210517e0 a{overflow-wrap:anywhere;word-break:normal;font-size:17px}
+.elementor-location-footer .elementor-element-1ffcf1c7{min-height:0!important;height:auto!important;padding-top:56px!important;padding-bottom:48px!important}
+.elementor-location-footer .elementor-element-1ffcf1c7 > .e-con-inner{min-height:0!important;height:auto!important;justify-content:flex-start;padding-top:20px!important;padding-bottom:20px!important}
+.elementor-location-footer .elementor-element-355e0702{margin-top:0!important}
+.elementor-location-footer .elementor-element-210517e0{flex:0 0 360px;width:360px!important}
+.elementor-location-footer .elementor-element-210517e0 a{overflow-wrap:normal}
+.elementor-location-footer .elementor-element-355e0702{align-items:flex-start}
+/* hero photo: dark only where the text sits, so the mountains show */
+.elementor-2 .elementor-element.elementor-element-58f53325::before{background-image:linear-gradient(180deg,rgba(24,52,72,.74) 0%,rgba(24,52,72,.42) 48%,rgba(24,52,72,.66) 100%)!important}
+/* three-way cards and package cards react to the pointer */
+.elementor-element-350fa72 > .e-con.e-child{transition:transform .2s ease,box-shadow .2s ease}
+.elementor-element-350fa72 > .e-con.e-child:hover{transform:translateY(-4px)}
+.e-loop-item.swiper-slide{transition:transform .2s ease}
+}
+/* quiz: tidy card edge, bigger season icons, clear hover / selected state */
+#nf-form-3-cont{border-radius:14px;border-bottom:0!important;box-shadow:0 18px 50px rgba(8,24,36,.35);overflow:hidden}
+#nf-form-3-cont li img{width:60px!important;height:60px!important;max-width:none!important;min-width:60px!important;object-fit:contain}
+#nf-form-3-cont li label{border-radius:12px!important;transition:border-color .15s,background-color .15s,box-shadow .15s}
+#nf-form-3-cont li:hover label,#nf-form-3-cont li:has(input:checked) label{border-color:#ea9216!important;background-color:#fff7ea;box-shadow:0 6px 18px rgba(234,146,22,.22);cursor:pointer}
+/* carousel dots: visible rest state, solid active state */
+.swiper-pagination-bullet{background:#b4c3cf!important;opacity:1!important;height:7px!important;border-radius:4px}
+.swiper-pagination-bullet.swiper-pagination-bullet-active{background:#ea9216!important}
+/* cookie notice: a small card in the corner instead of a full-width bar over the page */
+@media (min-width:768px){
+#cookie-notice.cn-position-bottom{left:16px!important;right:auto!important;bottom:86px!important;width:440px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.3);overflow:hidden}
+#cookie-notice .cookie-notice-container{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 44px 16px 18px!important;text-align:left}
+#cookie-notice #cn-notice-text{font-size:14px;line-height:1.45}
+#cookie-notice .cn-close-icon{top:10px!important;right:10px!important;opacity:.9}
+}
+/* quiz: white card all the way round (no navy edge), season tiles with room for the icon and label */
+#nf-form-3-cont{background:#fff!important}
+#nf-form-3-cont li label{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:130px}
+#nf-form-3-cont.nf-form-cont,.main-quiz #nf-form-3-cont{border:0!important;border-width:0!important}
+.swiper-pagination-bullet{cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover{background:#f2b457!important;transform:scaleY(1.4)}
+.swiper-pagination-bullet:focus-visible{outline:2px solid #183448;outline-offset:3px}
+
+/* one heading typeface everywhere (a few sections used Fontspring / Satoshi) */
+[data-elementor-type="wp-page"] :is(h1,h2,h3,h4,h5){font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* the "Best Value / Trusted Expertise" carousel arrows were pale orange on white */
+.elementor-widget-n-carousel .elementor-swiper-button{opacity:1!important;background:#fff!important;border:2px solid #ea9216!important;box-shadow:0 4px 14px rgba(24,52,72,.16);transition:background-color .15s,color .15s}
+.elementor-widget-n-carousel .elementor-swiper-button:hover{background:#ea9216!important}
+.elementor-widget-n-carousel .elementor-swiper-button:hover i,.elementor-widget-n-carousel .elementor-swiper-button:hover svg{color:#fff!important;fill:#fff!important}
+.elementor-widget-n-carousel .elementor-swiper-button.swiper-button-disabled{opacity:.45!important}
+.elementor-widget-n-carousel .elementor-swiper-button{border-color:#d9820c!important;color:#d9820c!important}
+.elementor-widget-n-carousel .elementor-swiper-button i,.elementor-widget-n-carousel .elementor-swiper-button svg{color:#d9820c;fill:#d9820c;opacity:1!important}
+/* arrows with nothing to scroll (all slides already visible) are hidden instead of shown greyed out */
+.elementor-swiper-button.swiper-button-lock{display:none!important}
+
+/* ---- Phones: comfortable buttons and spacing ---- */
+@media (max-width:767px){
+.elementor-button,input[type=submit].nf-element{min-height:48px;padding:12px 20px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.2}
+.elementor-button .elementor-button-content-wrapper{justify-content:center}
+.elementor-widget-button + .elementor-widget-button,.elementor-widget-button + .elementor-element .elementor-button{margin-top:12px}
+.elementor-widget-heading + .elementor-widget-button,.elementor-widget-text-editor + .elementor-widget-button{margin-top:16px}
+.elementor-widget-button .elementor-button-wrapper{width:100%}
+.elementor-widget-button .elementor-button{width:100%}
+/* the sticky "Request a quote" bar: roomy, finger-sized, and it no longer hides the end of the page */
+.sticky-footer-cta{padding-top:8px!important;padding-bottom:8px!important;min-height:0!important}
+.sticky-footer-cta .elementor-button{min-height:46px;font-size:16px}
+body{padding-bottom:72px}
+/* footer on phones */
+.elementor-location-footer .elementor-icon-list-item{align-items:center}
+.elementor-location-footer .elementor-icon-list-icon{width:30px}
+.elementor-location-footer .elementor-element-1748e15a .elementor-heading-title,.elementor-location-footer .elementor-element-1748e15a p{text-align:center;line-height:1.4}
+}
+@media (max-width:767px){
+/* leave room on the right of the sticky bar for the chat bubble, so the button is never covered */
+.sticky-footer-cta > .e-con-inner{padding-left:16px!important;padding-right:80px!important}
+.sticky-footer-cta .elementor-button{width:100%}
+}
+@media (max-width:767px){
+.sticky-footer-cta .elementor-element,.sticky-footer-cta .elementor-widget-button,.sticky-footer-cta .elementor-button-wrapper{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+.sticky-footer-cta .elementor-button{white-space:nowrap;font-size:16px;padding-left:12px!important;padding-right:12px!important}
+.sticky-footer-cta .e-con{padding-left:0!important;padding-right:0!important}
+}
+
+/* ---- Phones: tap targets and text size found by the all-pages check ---- */
+@media (max-width:767px){
+/* blog / post meta (category and date links) */
+.elementor-post-info__terms-list-item{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.elementor-icon-list-item > a,.elementor-icon-list-item > a .elementor-icon-list-text{min-height:40px}
+.elementor-icon-list-item > a{display:flex;align-items:center}
+/* menu and footer link lists, phone and email links */
+a.elementor-item{min-height:44px;display:flex!important;align-items:center}
+.elementor-location-footer .elementor-heading-title a[href^="tel:"],.elementor-location-footer .elementor-heading-title a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:40px}
+/* previous / next post links */
+.elementor-post-navigation a{min-height:48px}
+.post-navigation__prev--title,.post-navigation__next--title{font-size:13px!important;line-height:1.35}
+.elementor-post-navigation .post-navigation__arrow-wrapper,.elementor-post-navigation .post-navigation__arrow-wrapper a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (max-width:767px){
+.nav-next a,.nav-previous a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:40px}
+}
+
+/* Package pages: less empty space between the "Package Itinerary" heading and the tabs */
+.elementor-element-7fe9dd4 > .e-con-inner{padding-top:44px!important;padding-bottom:12px!important}
+.elementor-element-60fc657 > .e-con-inner{padding-top:12px!important}
+@media (max-width:767px){
+.elementor-element-7fe9dd4 > .e-con-inner{padding-top:28px!important;padding-bottom:8px!important}
+.elementor-element-60fc657 > .e-con-inner{padding-top:0!important}
+}
+
+/* ---- Tablets (768-1024px): same tap targets and text size as phones ---- */
+@media (min-width:768px) and (max-width:1024px){
+.elementor-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.elementor-post-info__terms-list-item{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.elementor-icon-list-item > a{display:flex;align-items:center;min-height:40px}
+.elementor-location-footer a.elementor-item,.elementor-location-footer .elementor-icon-list-item > a{min-height:44px;display:flex;align-items:center}
+a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:40px}
+.elementor-post-navigation a{min-height:48px}
+.post-navigation__prev--title,.post-navigation__next--title{font-size:13px!important;line-height:1.35}
+.nav-next a,.nav-previous a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+}
+
+/* ---- Why Us page ---- */
+.nz-step{display:inline-block;text-transform:uppercase!important;font-size:13px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;line-height:1!important;color:#8a4f05!important;background:#fdeed2;padding:8px 16px;border-radius:999px;margin-bottom:6px}
+.page-id-841 .elementor-element-c7696fc{background-color:#f3faff!important}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .elementor-widget-image img{border-radius:18px!important;box-shadow:0 20px 44px rgba(24,52,72,.2)!important;object-fit:cover}
+.page-id-841 :is(.elementor-element-c7696fc,.elementor-element-cf12322) .elementor-widget-image img{border-radius:18px!important;box-shadow:0 20px 44px rgba(24,52,72,.18)!important}
+@media (min-width:768px){
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) > .e-con-inner{padding-top:64px!important;padding-bottom:64px!important;align-items:center}
+.page-id-841 :is(.elementor-element-c7696fc,.elementor-element-cf12322) > .e-con-inner{padding-top:72px!important;padding-bottom:72px!important;align-items:center}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) > .e-con-inner > .e-con{padding-right:48px}
+}
+.page-id-841 .elementor-element-05aa90e .e-con,.page-id-841 .elementor-element-05aa90e .e-con-inner{column-gap:14px}
+.page-id-841 .elementor-element-05aa90e .elementor-widget-heading + .elementor-widget-heading{margin-left:6px}
+
+/* ---- Why Us: modern look ---- */
+.page-id-841 .elementor-element-a92f1f8 h1{font-size:clamp(40px,5.2vw,68px)!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.05!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.page-id-841 .elementor-element-a92f1f8 .elementor-widget-text-editor p,.page-id-841 .elementor-element-a92f1f8 h3{font-weight:400;line-height:1.5;max-width:640px;margin-left:auto;margin-right:auto;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.page-id-841 .elementor-element-a92f1f8 .elementor-button{border-radius:999px!important;box-shadow:0 12px 30px rgba(233,144,22,.4)}
+.page-id-841 .elementor-element-a92f1f8 [class*="quiz"],.page-id-841 .elementor-element-a92f1f8 .elementor-widget-shortcode>.elementor-widget-container>div{border-radius:24px!important;box-shadow:0 30px 70px rgba(10,30,45,.35)!important}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) :is(h2,h3):not(.nz-step){font-size:clamp(30px,3.4vw,46px)!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.1!important}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .elementor-widget-text-editor{color:#4a5d6b;font-size:18px;line-height:1.7}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-dc8dace,.elementor-element-237d09e){background:#fff}
+.page-id-841 :is(.elementor-element-93997f4,.elementor-element-d22b077){background:#f3faff!important}
+.page-id-841 :is(.elementor-element-c7696fc,.elementor-element-cf12322) :is(h2,h3){font-weight:800!important;letter-spacing:-.02em}
+.page-id-841 .elementor-element-d5fb5e9{background:linear-gradient(135deg,#183448,#245a7a)!important}
+.page-id-841 .elementor-element-b0ed1b6 .elementor-button{border-radius:999px!important;padding:16px 34px!important;box-shadow:0 12px 30px rgba(233,144,22,.4)}
+.page-id-841 .elementor-widget-image img{transition:transform .5s ease}
+.page-id-841 .elementor-widget-image:hover img{transform:scale(1.02)}
+@media (prefers-reduced-motion:reduce){.page-id-841 .elementor-widget-image img{transition:none}.page-id-841 .elementor-widget-image:hover img{transform:none}}
+.page-id-841 .elementor-element-a92f1f8 h2:not(:is(h1)){font-size:clamp(17px,1.7vw,22px)!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0;max-width:640px;margin-left:auto;margin-right:auto}
+.page-id-841 .elementor-element-d5fb5e9 .e-con:not(.e-parent){background:transparent!important}
+
+/* ---- Why Us: steps 1-5 ---- */
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .e-con:has(> .elementor-widget-heading .nz-step){position:relative;isolation:isolate}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .elementor-widget-heading:has(h2:not(.nz-step),h3:not(.nz-step)) .elementor-heading-title::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:#e99016;margin-top:16px}
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .elementor-widget-image img{box-shadow:16px 16px 0 #183448,0 24px 48px rgba(24,52,72,.2)!important}
+@media (max-width:767px){
+.page-id-841 :is(.elementor-element-2e2d3ec,.elementor-element-93997f4,.elementor-element-dc8dace,.elementor-element-d22b077,.elementor-element-237d09e) .elementor-widget-image img{box-shadow:8px 8px 0 #183448,0 16px 32px rgba(24,52,72,.2)!important}
+}
+
+/* ---- Meet Our Team: modern cards ---- */
+.page-id-2395 .elementor-element-2e69e080{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:28px!important}
+.page-id-2395 .elementor-element-2e69e080>.e-con{width:268px;max-width:100%;flex:0 0 auto;display:flex}
+.page-id-2395 .elementor-element-2e69e080>.e-con>.e-con{width:100%;height:100%;border-radius:20px!important;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(24,52,72,.12)!important;transition:transform .25s ease,box-shadow .25s ease}
+.page-id-2395 .elementor-element-2e69e080>.e-con>.e-con:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(24,52,72,.2)!important}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image{overflow:hidden}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:transform .5s ease}
+.page-id-2395 .elementor-element-2e69e080>.e-con>.e-con:hover .elementor-widget-image img{transform:scale(1.05)}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-heading h3{font-weight:800;letter-spacing:.02em}
+.page-id-2395 .elementor-element-2e69e080 .elementor-button{border-radius:999px!important}
+@media (prefers-reduced-motion:reduce){.page-id-2395 .elementor-element-2e69e080 *{transition:none!important}}
+.page-id-2395 .elementor-element-2e69e080>.e-con{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(24,52,72,.12);transition:transform .25s ease,box-shadow .25s ease}
+.page-id-2395 .elementor-element-2e69e080>.e-con:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(24,52,72,.2)}
+.page-id-2395 .elementor-element-2e69e080>.e-con:hover .elementor-widget-image img{transform:scale(1.05)}
+.page-id-2395 .elementor-element-2e69e080 .e-con .e-con{width:100%!important;max-width:none!important;flex:1 1 auto;box-shadow:none!important;border-radius:0!important;transform:none!important;margin:0!important}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-text-editor{height:auto!important;max-height:none!important;overflow:visible!important}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-text-editor p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:#4a5d6b;line-height:1.6}
+.page-id-2395 .elementor-element-2e69e080>.e-con,.page-id-2395 .elementor-element-2e69e080>.e-con>.e-con{padding:0!important;gap:0}
+.page-id-2395 .elementor-element-2e69e080>.e-con>.e-con>.e-con:not(:has(> .elementor-widget-image)){flex:1 1 auto}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image,.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image img{width:100%!important;max-width:none!important}
+/* team: 3 columns, aligned */
+.page-id-2395 .elementor-element-2e69e080{gap:32px!important;max-width:1160px;margin-left:auto;margin-right:auto}
+.page-id-2395 .elementor-element-2e69e080>.e-con{width:calc((100% - 64px)/3)!important;flex:0 0 calc((100% - 64px)/3)!important}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image{height:340px;margin:0!important;padding:0!important}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image .elementor-widget-container,.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image a{display:block;height:100%}
+.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image img{height:100%!important;aspect-ratio:auto}
+@media (max-width:1024px){.page-id-2395 .elementor-element-2e69e080>.e-con{width:calc((100% - 32px)/2)!important;flex-basis:calc((100% - 32px)/2)!important}}
+@media (max-width:640px){.page-id-2395 .elementor-element-2e69e080>.e-con{width:100%!important;flex-basis:100%!important}.page-id-2395 .elementor-element-2e69e080 .elementor-widget-image,.page-id-2395 .elementor-element-2e69e080 .e-con:has(> .elementor-widget-image){height:320px}.page-id-2395 .elementor-element-2e69e080 .e-con:has(> .elementor-widget-image){flex-basis:320px!important}}
+.page-id-2395 .elementor-element-2e69e080 .e-con{gap:0!important;row-gap:0!important}
+.page-id-2395 .elementor-element-2e69e080 .e-con:not(:has(*)){height:340px!important;min-height:340px!important;flex:0 0 340px!important;padding:0!important;background-size:cover!important;background-position:center top!important}
+.page-id-2395 .elementor-element-2e69e080 .e-con:has(> .elementor-widget-heading h3){gap:14px!important;justify-content:space-between;padding:20px!important}
+.page-id-2395 .elementor-element-2e69e080 .e-con:has(.e-con){flex-direction:column;height:auto!important;min-height:0!important}
+/* team: respect cards hidden in Elementor on all devices (Shaun is hidden on live) */
+.page-id-2395 .elementor-element-2e69e080>.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile{display:none!important}
+/* team: new banner photo (Queenstown) with a darker overlay for the white text */
+.page-id-2395 .elementor-element-0831ff2,.page-id-2395 .elementor-element-0831ff2>.elementor-motion-effects-container>.elementor-motion-effects-layer{background-image:linear-gradient(180deg,rgba(14,36,52,.55),rgba(14,36,52,.35) 55%,rgba(14,36,52,.55)),url("/wp-content/uploads/2025/11/faq-hero-scaled.webp")!important;background-size:cover!important;background-position:center 40%!important}

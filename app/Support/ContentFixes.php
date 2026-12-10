@@ -43,7 +43,14 @@ class ContentFixes
         }
 
         // 3. Heading outline: menus and footer are not part of the page's outline
+        // (package pages have no <main>; their body starts at the single-post template)
         $mainAt = stripos($html, '<main');
+        if ($mainAt === false) {
+            $mainAt = stripos($html, 'data-elementor-type="single-post"');
+        }
+        if ($mainAt === false) {
+            $mainAt = stripos($html, 'data-elementor-type="wp-page"');
+        }
         $footAt = stripos($html, 'data-elementor-type="footer"');
         $headAt = stripos($html, 'data-elementor-type="header"');
         if ($mainAt !== false) {
@@ -54,6 +61,23 @@ class ContentFixes
                 $off = $footAt - $mainAt; $rest = substr($rest, 0, $off).$strip(substr($rest, $off));
             }
             $html = $before.$strip($header).$rest;
+
+            // Every page needs one h1: where the page has none, its first visible heading becomes it (same classes, so the look is unchanged)
+            if (! preg_match('~<h1\b(?![^>]*role="presentation")~i', $html)) {
+                $at = strlen($before.$strip($header));
+                $body = substr($html, $at);
+                $done = false;
+                // (the review badge above some landing pages' title is not the page's heading)
+                $body = preg_replace_callback('~<h2\b((?:(?!role=)[^>])*)>(.*?)</h2>~is', function ($m) use (&$done) {
+                    if ($done || preg_match('~Reviews on Google~i', $m[2])) {
+                        return $m[0];
+                    }
+                    $done = true;
+
+                    return '<h1'.$m[1].'>'.$m[2].'</h1>';
+                }, $body);
+                $html = substr($html, 0, $at).$body;
+            }
         }
         // The "% off" pills keep white text, so their orange is the header navy (white on it is about 12:1; on the brand orange it is only 2.4:1)
         $html = preg_replace('~(\{background-color:)var\(\s*--e-global-color-secondary\s*\)(;padding:7px 10px 7px 10px;border-radius:50px)~', '${1}var( --e-global-color-primary )${2}', $html);
@@ -69,6 +93,32 @@ class ContentFixes
         // plain markup: <img ...>; inside the page's JSON the quotes are escaped: <img ...\">
         $html = preg_replace('~<img\b(?![^>]*\balt=)([^>\\\\]*?)\s*/?>~i', '<img$1 alt="">', $html);
         $html = preg_replace('~<img\b(?![^>]*\balt=)([^>]*?\\\\")\s*/?>~i', '<img$1 alt=\\"\\">', $html);
+        // Footer address: the saved page carries another office's address. Show the one set in Settings; without one, hide the block.
+        $address = trim((string) SiteSetting::get('address'));
+        if (str_contains($html, 'Kilroys House')) {
+            if ($address !== '') {
+                $html = preg_replace('~(<h6\b[^>]*>)\s*Kilroys House,.*?(</h6>)~s', '$1'.nl2br(htmlspecialchars($address)).'$2', $html);
+                $html = preg_replace('~(elementor-element-132c1d8\b.*?<i aria-hidden="true" class="icon )icon-envelope1(")~s', '$1icon-map-marker1$2', $html, 1);
+            } else {
+                $html = preg_replace('~(<h6\b[^>]*>)\s*Kilroys House,.*?(</h6>)~s', '$1$2', $html);
+                $html = preg_replace('~</head>~i', '<style>.elementor-element-132c1d8{display:none!important}</style></head>', $html, 1);
+            }
+        }
+        // Footer year follows the calendar
+        $html = preg_replace('~(&copy;|©)\s*20\d\d(\s+GO New Zealand Tours)~i', '$1 '.date('Y').'$2', $html);
+
+        // A list item linked to "http://Flexible%20Daily%20Schedule%20" (a typed label, not an address): plain text instead of a dead link
+        $html = preg_replace('~<a\b[^>]*href="https?://[^"/.]*%20[^"]*"[^>]*>(.*?)</a>~is', '${1}', $html);
+
+        // WordPress leftovers in <head> that point crawlers at an API and editor that do not exist here
+        $html = preg_replace('~<link\b[^>]*(?:wp-json|xmlrpc\.php|rel=[\'"]shortlink[\'"]|api\.w\.org|oembed)[^>]*>\s*~i', '', $html);
+        $html = preg_replace('~<link\b[^>]*rel=["\']dns-prefetch["\'][^>]*s\.w\.org[^>]*>\s*~i', '', $html);
+
+        // "Our Partners" carousel: the sister brands' logos carry their file names as alt text
+        $partners = ['Go-Irish-Tours-Logo-min-1-1-1-2-1.png' => 'Go Irish Tours', 'Go-Irish-Tours-Logo-min-1-1-1-2-2-1.png' => 'Stag It', 'Go-Irish-Tours-Logo-min-1-1-1-2-3-1.png' => 'Hen It',
+            'Go-Irish-Tours-Logo-min-1-1-1-2-3.png' => 'Go Scottish Tours', 'Layer_1-3.png' => 'Go Asian Tours', 'logo.png' => 'Go Iceland Tours'];
+        $html = preg_replace_callback('~(<img\b[^>]*\bsrc="[^"]*/)([^"/]+)("[^>]*\balt=")[^"]*"~i', fn ($m) => (isset($partners[$m[2]]) && str_contains($m[1], "/2025/09/")) ? $m[1].$m[2].$m[3].$partners[$m[2]].'"' : $m[0], $html);
+
         // Package cards repeat "Package Inclusions:" as a level-2 heading; it is a sub-heading of each card
         $html = preg_replace('~<h2\b([^>]*)>(\s*(?:<[^>]+>\s*)*Package Inclusions:)~i', '<h2$1 aria-level="4">$2', $html);
 

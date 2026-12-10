@@ -32,6 +32,7 @@ class ContentOverrides
         Cache::forget(self::KEY);
         Cache::forget('nz.counts');
         self::$memo = null;
+        PageCache::flush();
     }
 
     /** @return array{pairs:array,pages:array,packages:array,hidden:array,images:array,templates:array,settings:array} */

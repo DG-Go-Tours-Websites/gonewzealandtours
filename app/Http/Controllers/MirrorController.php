@@ -18,6 +18,11 @@ class MirrorController extends Controller
         abort_if(str_contains($path, '..'), 404);
         $live = request()->query('nz') === 'live';
 
+        // /index/ is a second copy of the home page; send it to the one address.
+        // (/explore-ireland/ is an Ireland-site leftover with no links to it; it goes to the home page too.)
+        if ($path === 'index' || $path === 'explore-ireland') {
+            return response('', 301)->header('Location', '/');
+        }
         abort_unless(\App\Support\MirrorPage::file($path), 404);
         // WordPress sends /blog to /blog/ (a permanent redirect); the saved pages live at the slash address.
         if ($path !== '' && ! str_ends_with(request()->getPathInfo(), '/')) {
@@ -25,6 +30,13 @@ class MirrorController extends Controller
             return response('', 301)->header('Location', request()->getPathInfo().'/'.(request()->getQueryString() ? '?'.request()->getQueryString() : ''));
         }
         abort_if(! $live && ContentOverrides::isUnpublished($path), 404);
+
+        // Finished pages are kept on disk (App\Support\PageCache) until content, settings or the code behind them change.
+        $origin = request()->getSchemeAndHttpHost();
+        $cacheable = ! $live && request()->getQueryString() === null;
+        if ($cacheable && ($hit = \App\Support\PageCache::get($path, $origin)) !== null) {
+            return $this->respond($hit);
+        }
 
         $html = \App\Support\MirrorPage::base($path, request()->getSchemeAndHttpHost(), ! $live);
 
@@ -48,6 +60,21 @@ class MirrorController extends Controller
             $html = preg_replace('~</body>~i', '<script src="/nz-mobile/mobile-packages.js?v='.$v.'" defer></script></body>', $html, 1);
         }
 
-        return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
+        if ($cacheable) {
+            \App\Support\PageCache::put($path, $origin, $html);
+        }
+
+        return $this->respond($html);
+    }
+
+    /** Sends the page with an ETag so a repeat visit can be answered with a 304. */
+    private function respond(string $html)
+    {
+        $r = response($html)->header('Content-Type', 'text/html; charset=UTF-8')->setEtag(md5($html));
+        // The browser re-checks on every visit (the ETag answers 304 when nothing changed), so admin edits show immediately.
+        $r->headers->set('Cache-Control', 'no-cache');
+        $r->isNotModified(request());
+
+        return $r;
     }
 }

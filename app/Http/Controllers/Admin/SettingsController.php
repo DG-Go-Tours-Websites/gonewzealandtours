@@ -18,6 +18,7 @@ class SettingsController extends Controller
         'phone' => ['Phone shown on the website', 'Replaces the number in the header, footer and contact page, e.g. +1 866-217-7339.', 'nullable|string|max:40'],
         'phone_href' => ['Phone for tap-to-call', 'Used in the tel: links, e.g. +1 866-217-7339.', 'nullable|string|max:40'],
         'email' => ['Public email shown on the website', 'Replaces the email address in the footer and contact page.', 'nullable|email|max:150'],
+        'address' => ['Office address shown in the footer', 'Separate lines with a comma, e.g. 12 Queen Street, Auckland 1010. Empty hides the address block (the saved page carries another office\'s address).', 'nullable|string|max:300'],
         'social_facebook' => ['Facebook URL', 'Replaces the Facebook link everywhere.', 'nullable|url|max:300'],
         'social_instagram' => ['Instagram URL', 'Replaces the Instagram link everywhere.', 'nullable|url|max:300'],
         'stat_locations' => ['Banner: number of locations', 'The "120 New Zealand Locations" line at the top of the home page. Empty = counted from this site (published location pages).', 'nullable|integer|min:1|max:100000'],

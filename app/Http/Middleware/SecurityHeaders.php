@@ -6,9 +6,9 @@ use Closure;
 use Illuminate\Http\Request;
 
 /**
- * Baseline security headers on every response. A strict Content-Security-Policy is deliberately
- * not set because GTM, Google reCAPTCHA and inline Alpine expressions need a tailored policy
- * (listed as a pre-launch task in docs/reference/SEO_CHECKLIST.md).
+ * Baseline security headers on every response. A script/style Content-Security-Policy is deliberately not set because
+ * the saved pages rely on inline scripts, GTM, GoHighLevel and reCAPTCHA; the policy below limits framing, plugins,
+ * <base> hijacking and form targets, which do not need any of them.
  */
 class SecurityHeaders
 {
@@ -19,6 +19,11 @@ class SecurityHeaders
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $response->headers->set('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'");
+        // HSTS only on the real site: staging hostnames and local testing keep working over plain http.
+        if ($request->isSecure() && ! config('nz.noindex')) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
+        }
         if (config('nz.noindex')) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
