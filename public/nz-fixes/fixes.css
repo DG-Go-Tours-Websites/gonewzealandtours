@@ -64,3 +64,8 @@
 @media (max-width: 699px) {
   #nf-form-3-cont nf-rows-wrap:has(.firstname-container) .nf-row:has(.phone-container) .nf-cell + .nf-cell { margin-top: 14px; }
 }
+
+/* Form submit buttons: on hover the theme turned them navy, the same colour as the contact form, so the button vanished.
+   A darker orange with a white edge stays visible on both the navy and the white forms. */
+.nf-form-cont input[type=submit].nf-element:hover,
+.nf-form-cont input[type=submit].nf-element:focus-visible { background-color: #a85f08 !important; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; cursor: pointer; }
