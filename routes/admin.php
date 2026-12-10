@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\HistoryController;
+use App\Http\Controllers\Admin\TrashController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\LoginSecurityController;
 use App\Http\Controllers\Admin\PackageController;
@@ -66,6 +68,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('settings/security', [LoginSecurityController::class, 'edit'])->name('settings.security');
         Route::put('settings/security', [LoginSecurityController::class, 'update'])->name('settings.security.update');
         Route::post('settings/security/unblock', [LoginSecurityController::class, 'unblock'])->name('settings.security.unblock');
+
+        Route::get('history', [HistoryController::class, 'index'])->name('history.index');
+        Route::get('history/{revision}', [HistoryController::class, 'show'])->name('history.show');
+        Route::post('history/{revision}/restore', [HistoryController::class, 'restore'])->name('history.restore');
+        Route::get('trash', [TrashController::class, 'index'])->name('trash.index');
+        Route::post('trash/{type}/{id}/restore', [TrashController::class, 'restore'])->name('trash.restore');
+        Route::delete('trash/{type}/{id}', [TrashController::class, 'destroy'])->middleware('throttle:10,1')->name('trash.destroy');
 
         Route::resource('users', AdminUserController::class)->except('show')->parameters(['users' => 'user']);
     });

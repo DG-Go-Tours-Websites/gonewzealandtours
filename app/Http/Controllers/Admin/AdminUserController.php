@@ -26,7 +26,8 @@ class AdminUserController extends Controller
             'email' => ['required', 'email', 'max:150', 'unique:admin_users,email'],
             'password' => ['required', Password::min(10)->letters()->numbers()],
         ]);
-        AdminUser::create($data); // password is hashed by the model cast
+        $new = AdminUser::create($data); // password is hashed by the model cast
+        History::created('admin_user', $new);
 
         return redirect()->route('admin.users.index')->with('status', 'Admin user added.');
     }
@@ -46,7 +47,11 @@ class AdminUserController extends Controller
         if (empty($data['password'])) {
             unset($data['password']);
         }
+        $was = History::snap('admin_user', $user);
+        $pwChanged = ! empty($data['password']);
         $user->update($data);
+        History::updated('admin_user', $user, $was);
+        if ($pwChanged) { History::log('admin_user', $user, 'updated', ['password' => null], ['password' => '(changed)']); }
 
         return redirect()->route('admin.users.index')->with('status', 'Admin user saved.');
     }
@@ -61,7 +66,8 @@ class AdminUserController extends Controller
             return back()->withErrors(['delete' => 'You cannot delete the last admin.']);
         }
         $user->delete();
+        History::deleted('admin_user', $user);
 
-        return redirect()->route('admin.users.index')->with('status', 'Admin user removed.');
+        return redirect()->route('admin.users.index')->with('status', 'Admin user moved to the Trash. You can restore them there for '.History::TRASH_DAYS.' days.');
     }
 }

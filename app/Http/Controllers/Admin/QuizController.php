@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\QuizOption;
 use App\Models\QuizStep;
 use App\Support\ContentOverrides;
+use App\Support\History;
 use Illuminate\Http\Request;
 
 class QuizController extends Controller
@@ -20,10 +21,14 @@ class QuizController extends Controller
     {
         $d = $request->validate(['q' => ['required', 'array'], 'q.*' => ['required', 'string', 'max:400'], 'o' => ['nullable', 'array'], 'o.*' => ['required', 'string', 'max:300']]);
         foreach (QuizStep::whereIn('id', array_keys($d['q']))->get() as $s) {
+            $was = History::snap('quiz_step', $s);
             $s->update(['question' => trim(strip_tags($d['q'][$s->id]))]);
+            History::updated('quiz_step', $s, $was);
         }
         foreach (QuizOption::whereIn('id', array_keys($d['o'] ?? []))->get() as $o) {
+            $was = History::snap('quiz_option', $o);
             $o->update(['label' => trim(strip_tags($d['o'][$o->id]))]);
+            History::updated('quiz_option', $o, $was);
         }
         ContentOverrides::forget();
 

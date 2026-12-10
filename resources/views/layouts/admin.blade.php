@@ -22,6 +22,8 @@
         ['FAQs', route('admin.faqs.index'), 'admin.faqs.*'],
         ['Site settings', route('admin.settings.edit'), 'admin.settings.*'],
         ['Admin users', route('admin.users.index'), 'admin.users.*'],
+        ['History', route('admin.history.index'), 'admin.history.*'],
+        ['Trash', route('admin.trash.index'), 'admin.trash.*'],
     ];
 @endphp
 <div class="min-h-screen lg:flex">

@@ -19,7 +19,7 @@
                 <td class="whitespace-nowrap">
                     <a class="a-btn !py-1" href="{{ route('admin.content.edit', ['p' => 'package/'.$p->slug]) }}">Edit content</a> <a class="a-btn-ghost !py-1" href="{{ route('admin.packages.edit', $p) }}">Details &amp; SEO</a>
                     <button class="a-btn-ghost !py-1" form="t-{{ $p->id }}">{{ $p->is_published ? 'Hide' : 'Show' }}</button>
-                    @if ($p->template_slug)<button class="a-btn-danger !py-1" form="x-{{ $p->id }}" onclick="return confirm('Delete this package?')">Delete</button>@endif
+                    @if ($p->template_slug)<button class="a-btn-danger !py-1" form="x-{{ $p->id }}" onclick="return confirm('Move this package to the Trash?')">Delete</button>@endif
                 </td>
             </tr>
         @endforeach

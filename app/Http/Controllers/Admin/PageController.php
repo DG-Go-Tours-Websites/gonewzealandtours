@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Support\ContentOverrides;
+use App\Support\History;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -41,7 +42,9 @@ class PageController extends Controller
         $data['is_published'] = $request->boolean('is_published');
         $data['replacements'] = collect($data['replacements'] ?? [])->filter(fn ($r) => filled($r['find'] ?? null))->map(fn ($r) => ['find' => $r['find'], 'replace' => (string) ($r['replace'] ?? '')])->values()->all();
         if ($page->path === '') { $data['is_published'] = true; } // the home page cannot be switched off
+        $was = History::snap('page', $page);
         $page->update($data);
+        History::updated('page', $page, $was);
         ContentOverrides::forget();
 
         return back()->with('status', 'Page saved. It is live on the website now.');
@@ -50,7 +53,9 @@ class PageController extends Controller
     public function toggle(Page $page)
     {
         abort_if($page->path === '', 403);
+        $was = History::snap('page', $page);
         $page->update(['is_published' => ! $page->is_published]);
+        History::updated('page', $page, $was);
         ContentOverrides::forget();
 
         return back()->with('status', $page->is_published ? 'Page is live again.' : 'Page switched off (visitors see a 404).');

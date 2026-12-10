@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Package;
 use App\Services\MediaService;
 use App\Support\ContentOverrides;
+use App\Support\History;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -29,6 +30,7 @@ class PackageController extends Controller
         // Shows the template's saved page with this title; its original title text is the one that gets swapped.
         $data['original'] = ['title' => $tpl->original['title'] ?? $tpl->title, 'duration' => $tpl->original['duration'] ?? $tpl->duration, 'image_url' => $tpl->original['image_url'] ?? $tpl->image_url, 'seo_title' => $tpl->original['seo_title'] ?? null, 'meta_description' => $tpl->original['meta_description'] ?? null];
         $package = Package::create($data);
+        History::created('package', $package);
         ContentOverrides::forget();
 
         return redirect()->route('admin.packages.edit', $package)->with('status', 'Package added. It shows the layout of "'.$tpl->title.'" with your title, and is live at '.$package->url.' (it is not added to the card lists on other pages).');
@@ -42,7 +44,9 @@ class PackageController extends Controller
     public function update(Request $request, Package $package)
     {
         $data = $this->validated($request, $package);
+        $was = History::snap('package', $package);
         $package->update($data);
+        History::updated('package', $package, $was);
         ContentOverrides::forget();
 
         return back()->with('status', 'Package saved. It is live on the website now.');
@@ -50,7 +54,9 @@ class PackageController extends Controller
 
     public function toggle(Package $package)
     {
+        $was = History::snap('package', $package);
         $package->update(['is_published' => ! $package->is_published]);
+        History::updated('package', $package, $was);
         ContentOverrides::forget();
 
         return back()->with('status', $package->is_published ? 'Package is live again.' : 'Package hidden: its page shows a 404 and it is removed from card lists.');
@@ -60,9 +66,10 @@ class PackageController extends Controller
     {
         abort_unless($package->template_slug, 403, 'Saved packages cannot be deleted; switch them off instead.');
         $package->delete();
+        History::deleted('package', $package);
         ContentOverrides::forget();
 
-        return redirect()->route('admin.packages.index')->with('status', 'Package deleted.');
+        return redirect()->route('admin.packages.index')->with('status', 'Package moved to the Trash. You can restore it there for '.History::TRASH_DAYS.' days.');
     }
 
     private function validated(Request $request, ?Package $package): array

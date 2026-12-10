@@ -9,7 +9,7 @@
         @foreach ($users as $u)
             <tr><td>{{ $u->name }} @if ($u->is(auth('admin')->user()))<span class="text-xs text-gray-600">(you)</span>@endif</td><td>{{ $u->email }}</td>
                 <td class="whitespace-nowrap"><a class="a-btn-ghost !py-1" href="{{ route('admin.users.edit', $u) }}">Edit</a>
-                    <form method="POST" action="{{ route('admin.users.destroy', $u) }}" class="inline" onsubmit="return confirm('Remove this admin?')">@csrf @method('DELETE')<button class="a-btn-danger !py-1">Remove</button></form></td></tr>
+                    <form method="POST" action="{{ route('admin.users.destroy', $u) }}" class="inline" onsubmit="return confirm('Move this admin to the Trash?')">@csrf @method('DELETE')<button class="a-btn-danger !py-1">Remove</button></form></td></tr>
         @endforeach
         </tbody>
     </table>

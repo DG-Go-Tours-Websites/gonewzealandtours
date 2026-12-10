@@ -28,7 +28,7 @@ class NzImport extends Command
     public function handle(): int
     {
         if ($this->option('fresh')) {
-            foreach ([Testimonial::class, Faq::class, QuizOption::class, QuizStep::class, Package::class, Page::class] as $m) { $m::query()->delete(); }
+            foreach ([Testimonial::class, Faq::class, QuizOption::class, QuizStep::class, Package::class, Page::class] as $m) { in_array(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses_recursive($m)) ? $m::withTrashed()->forceDelete() : $m::query()->delete(); }
         }
         $root = resource_path('mirror');
         $forms = [];

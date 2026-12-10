@@ -10,6 +10,7 @@ use App\Models\Page;
 use App\Services\MediaService;
 use App\Support\ContentItems;
 use App\Support\ContentOverrides;
+use App\Support\History;
 use App\Support\MirrorPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -68,6 +69,8 @@ class ContentController extends Controller
         foreach ($this->analysis($path, $request)['items'] as $it) { $known[ContentItem::hash($it['kind'], $it['original'])] = $it; }
 
         $n = 0;
+        $prev = ContentItem::whereIn('page', [$path, '*'])->get()->keyBy(fn ($r) => $r->page.'|'.$r->hash);
+        $log = [];
         foreach (array_slice($changes, 0, 3000) as $c) {
             $kind = (string) ($c['kind'] ?? ''); $orig = (string) ($c['original'] ?? '');
             // an alt text belongs to an image the page really has; the others must be a real item of the page
@@ -78,7 +81,12 @@ class ContentController extends Controller
             $target = ($c['scope'] ?? 'page') === 'site' ? '*' : $path;
             // drop both scopes first: one edit per item
             ContentItem::where('hash', $hash)->whereIn('page', [$path, '*'])->delete();
-            if (! empty($c['reset'])) { $n++; continue; }
+            $old = $prev->get($path.'|'.$hash) ?? $prev->get('*|'.$hash);
+            $note = function (?string $after) use (&$log, $kind, $orig, $hash, $target, $it, $old) {
+                if (($old?->value) === $after) { return; }
+                $log[$hash] = ['kind' => $kind, 'original' => $orig, 'page' => $target, 'rich' => $kind === 'text' && $it['rich'], 'before' => $old?->value, 'after' => $after];
+            };
+            if (! empty($c['reset'])) { $note(null); $n++; continue; }
             $rich = $kind === 'text' && $it['rich'];
             $value = ContentItems::clean($kind, (string) ($c['value'] ?? ''), $rich);
             if ($value === '' && ! in_array($kind, ['alt', 'text'], true)) { continue; }
@@ -86,10 +94,12 @@ class ContentController extends Controller
             if ($kind === 'src' && ! preg_match('~^(/|https?://)~i', $value)) { continue; }
             // nothing to store when the value is what the page already has
             $was = $kind === 'alt' ? (string) ($it['alt'] ?? '') : $orig;
-            if (html_entity_decode($value, ENT_QUOTES | ENT_HTML5) === html_entity_decode($was, ENT_QUOTES | ENT_HTML5)) { $n++; continue; }
+            if (html_entity_decode($value, ENT_QUOTES | ENT_HTML5) === html_entity_decode($was, ENT_QUOTES | ENT_HTML5)) { $note(null); $n++; continue; }
             ContentItem::create(['page' => $target, 'kind' => $kind, 'hash' => $hash, 'original' => $orig, 'value' => $value, 'rich' => $rich]);
+            $note($value);
             $n++;
         }
+        History::content($this->title($path), $log);
         ContentOverrides::forget();
 
         if ($back = $this->back($request)) { return redirect($back)->with('status', $n ? "Saved {$n} change".($n === 1 ? '' : 's').'. It is live on the website now.' : 'Nothing was changed.'); }
