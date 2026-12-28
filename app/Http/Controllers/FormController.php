@@ -21,7 +21,7 @@ class FormController extends Controller
 {
     /** form id => ['redirect' => url] or ['message' => html] */
     private const DONE = [
-        3 => ['redirect' => '/thank-you/'], 21 => ['redirect' => '/thank-you/'],
+        3 => ['redirect' => '/thank-you/'], 21 => ['redirect' => '/thank-you/'], 23 => ['redirect' => '/thank-you/'],
         1 => ['message' => '<p>Thank you for contacting us. We will be in touch shortly.</p>'],
         4 => ['message' => '<p>Thank you for subscribing!</p>'],
     ];
