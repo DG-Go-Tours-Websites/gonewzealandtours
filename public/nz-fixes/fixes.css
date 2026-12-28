@@ -119,23 +119,6 @@
 /* arrows with nothing to scroll (all slides already visible) are hidden instead of shown greyed out */
 .elementor-swiper-button.swiper-button-lock{display:none!important}
 
-/* ---- Phones: comfortable buttons and spacing ---- */
-@media (max-width:767px){
-.elementor-button,input[type=submit].nf-element{min-height:48px;padding:12px 20px!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.2}
-.elementor-button .elementor-button-content-wrapper{justify-content:center}
-.elementor-widget-button + .elementor-widget-button,.elementor-widget-button + .elementor-element .elementor-button{margin-top:12px}
-.elementor-widget-heading + .elementor-widget-button,.elementor-widget-text-editor + .elementor-widget-button{margin-top:16px}
-.elementor-widget-button .elementor-button-wrapper{width:100%}
-.elementor-widget-button .elementor-button{width:100%}
-/* the sticky "Request a quote" bar: roomy, finger-sized, and it no longer hides the end of the page */
-.sticky-footer-cta{padding-top:8px!important;padding-bottom:8px!important;min-height:0!important}
-.sticky-footer-cta .elementor-button{min-height:46px;font-size:16px}
-body{padding-bottom:72px}
-/* footer on phones */
-.elementor-location-footer .elementor-icon-list-item{align-items:center}
-.elementor-location-footer .elementor-icon-list-icon{width:30px}
-.elementor-location-footer .elementor-element-1748e15a .elementor-heading-title,.elementor-location-footer .elementor-element-1748e15a p{text-align:center;line-height:1.4}
-}
 @media (max-width:767px){
 /* leave room on the right of the sticky bar for the chat bubble, so the button is never covered */
 .sticky-footer-cta > .e-con-inner{padding-left:16px!important;padding-right:80px!important}
@@ -145,30 +128,6 @@ body{padding-bottom:72px}
 .sticky-footer-cta .elementor-element,.sticky-footer-cta .elementor-widget-button,.sticky-footer-cta .elementor-button-wrapper{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
 .sticky-footer-cta .elementor-button{white-space:nowrap;font-size:16px;padding-left:12px!important;padding-right:12px!important}
 .sticky-footer-cta .e-con{padding-left:0!important;padding-right:0!important}
-}
-
-/* ---- Phones: tap targets and text size found by the all-pages check ---- */
-@media (max-width:767px){
-/* blog / post meta (category and date links) */
-.elementor-post-info__terms-list-item{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
-.elementor-icon-list-item > a,.elementor-icon-list-item > a .elementor-icon-list-text{min-height:40px}
-.elementor-icon-list-item > a{display:flex;align-items:center}
-/* menu and footer link lists, phone and email links */
-a.elementor-item{min-height:44px;display:flex!important;align-items:center}
-.elementor-location-footer .elementor-heading-title a[href^="tel:"],.elementor-location-footer .elementor-heading-title a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:40px}
-/* previous / next post links */
-.elementor-post-navigation a{min-height:48px}
-.post-navigation__prev--title,.post-navigation__next--title{font-size:13px!important;line-height:1.35}
-.elementor-post-navigation .post-navigation__arrow-wrapper,.elementor-post-navigation .post-navigation__arrow-wrapper a{min-height:44px;display:inline-flex;align-items:center}
-}
-@media (max-width:767px){
-.nav-next a,.nav-previous a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
-a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:40px}
-}
-
-@media (max-width:767px){
-.elementor-element-7fe9dd4 > .e-con-inner{padding-top:28px!important;padding-bottom:8px!important}
-.elementor-element-60fc657 > .e-con-inner{padding-top:0!important}
 }
 
 /* ---- Tablets (768-1024px): same tap targets and text size as phones ---- */
