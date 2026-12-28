@@ -57,7 +57,10 @@
       + '<div class="nzmp-pos"><p><span class="nzmp-now">1</span> / ' + cards.length + '</p><div class="nzmp-prog" aria-hidden="true"><i></i></div></div>'
       + '<button type="button" class="nzmp-btn" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     wrap.appendChild(track); wrap.appendChild(bar);
-    container.parentNode.insertBefore(wrap, container); container.style.display = 'none';
+    container.parentNode.insertBefore(wrap, container);
+    // keep the spacing the cards had in the page (the text above relies on it: e.g. a -65px bottom margin plus the cards' 60px top margin)
+    var cs = getComputedStyle(container); wrap.style.marginTop = cs.marginTop; wrap.style.marginBottom = cs.marginBottom;
+    container.style.display = 'none';
     // archive pages are paginated: keep "Next" / page links visible, right under the carousel
     [].slice.call(container.children).forEach(function (n) { if (/^(NAV|UL)$/.test(n.tagName) && /pagination|page-numbers|nav-links/.test(n.className + ' ' + n.innerHTML.slice(0, 200))) wrap.parentNode.insertBefore(n, container); });
     var pager = widget.querySelector('.swiper-pagination'); if (pager) pager.style.display = 'none';
