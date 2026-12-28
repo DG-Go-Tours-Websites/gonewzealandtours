@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Support\CardImages;
+use Illuminate\Console\Command;
+
+/** Makes the 960px copies of the package-card pictures (see App\Support\CardImages). Safe to run again; originals are never touched. */
+class NzCardImages extends Command
+{
+    protected $signature = 'nz:card-images';
+    protected $description = 'Create 960px WebP copies of the package-card pictures';
+
+    public function handle(): int
+    {
+        if (! function_exists('imagewebp')) { $this->error('PHP GD with WebP support is needed.'); return self::FAILURE; }
+        $urls = [];
+        foreach (glob(resource_path('mirror/{,*/,*/*/,*/*/*/}index.html'), GLOB_BRACE) as $file) {
+            foreach (CardImages::cardUrls((string) file_get_contents($file)) as $u) { $urls[$u] = true; }
+        }
+        $made = 0; $saved = 0; $before = 0;
+        foreach (array_keys($urls) as $u) {
+            $src = public_path(ltrim(rawurldecode($u), '/'));
+            if (is_file($src)) { $before += filesize($src); }
+            if (($s = CardImages::make($u)) !== null) { $made++; $saved += $s; }
+        }
+        $this->info(count($urls).' card pictures found ('.round($before / 1048576, 1).' MB); '.$made.' copies made, saving '.round($saved / 1048576, 1).' MB per full set.');
+
+        return self::SUCCESS;
+    }
+}

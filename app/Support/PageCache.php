@@ -24,7 +24,7 @@ class PageCache
     {
         $files = [
             app_path('Support/MirrorOptimizer.php'), app_path('Support/MirrorPage.php'), app_path('Support/ContentOverrides.php'),
-            app_path('Support/ContentFixes.php'), app_path('Support/SeoTags.php'), app_path('Http/Controllers/MirrorController.php'),
+            app_path('Support/ContentFixes.php'), app_path('Support/CardImages.php'), app_path('Support/SeoTags.php'), app_path('Http/Controllers/MirrorController.php'),
             public_path('nz-fixes/fixes.css'), public_path('nz-fixes/fixes.js'),
             public_path('nz-mobile/mobile-packages.css'), public_path('nz-mobile/mobile-packages.js'),
             \App\Support\MirrorPage::file($path) ?: '',

@@ -46,6 +46,7 @@ class MirrorOptimizer
             return is_file(public_path(ltrim(rawurldecode($plain), '/'))) ? $plain : $m[0];
         }, $html) ?? $html;
         $html = self::lighterImages($html);
+        if (! self::off('cardimg')) { $html = CardImages::apply($html); }
         // the cookie banner and UTM scripts only need the page parsed: deferred, they stop blocking the first paint (jQuery, which they use, stays ahead of them)
         $html = preg_replace('~<script\b(?![^>]*\b(?:defer|async)\b)([^>]*\ssrc="[^"]*(?:handl-utm-grabber|cookie-notice/js/front\.min\.js)[^"]*")~i', '<script defer$1', $html) ?? $html;
         // the skip link (#content) needs a focusable target
