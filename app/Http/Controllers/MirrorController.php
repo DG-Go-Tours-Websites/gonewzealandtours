@@ -19,8 +19,7 @@ class MirrorController extends Controller
         $live = request()->query('nz') === 'live';
 
         // /index/ is a second copy of the home page; send it to the one address.
-        // (/explore-ireland/ is an Ireland-site leftover with no links to it; it goes to the home page too.)
-        if ($path === 'index' || $path === 'explore-ireland') {
+        if ($path === 'index') {
             return response('', 301)->header('Location', '/');
         }
         abort_unless(\App\Support\MirrorPage::file($path), 404);

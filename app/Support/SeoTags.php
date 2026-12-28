@@ -81,9 +81,11 @@ class SeoTags
         $kind = $seg[0] ?? '';
         $nice = ucwords(str_replace('-', ' ', $seg[1] ?? ''));
 
-        // Pages that share a name with another page get their own title.
+        // Titles stay exactly as the live site has them (set nz.tidy_titles to true to give shared names their own title and shorten long ones).
+        $tidy = (bool) config('nz.tidy_titles');
         $newTitle = null;
-        if ($kind === 'tour_type') { $newTitle = ($name ?: $nice).' Tour Packages'; }
+        if (! $tidy) { $newTitle = null; }
+        elseif ($kind === 'tour_type') { $newTitle = ($name ?: $nice).' Tour Packages'; }
         elseif ($kind === 'category') { $newTitle = ($name ?: $nice).' Articles and Guides'; }
         elseif ($kind === 'location') { $newTitle = ($name ?: $nice).' Tours and Packages'; }
         elseif (strtolower($name) === 'faq') { $newTitle = 'Frequently Asked Questions'; }
@@ -93,7 +95,7 @@ class SeoTags
             $title = $newTitle.' – '.$brand;
         }
         // Over 60 characters gets cut off in search results; the brand suffix is the first thing to drop (the site name is still in the markup).
-        if (mb_strlen($title) > 60 && preg_match('~\s[–-]\s'.$brand.'$~u', $title)) {
+        if ($tidy && mb_strlen($title) > 60 && preg_match('~\s[–-]\s'.$brand.'$~u', $title)) {
             $short = trim(preg_replace('~\s[–-]\s'.$brand.'$~u', '', $title));
             if (mb_strlen($short) >= 20) {
                 $html = preg_replace('~<title>.*?</title>~is', '<title>'.$enc($short).'</title>', $html, 1);
