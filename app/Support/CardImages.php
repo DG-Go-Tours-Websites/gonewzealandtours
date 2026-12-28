@@ -3,16 +3,32 @@
 namespace App\Support;
 
 /**
- * Package-card pictures are 1920px (up to 900 KB) files shown about 400px wide. When a page is served, the pictures of its
- * package cards (the "loop-item" slides) are swapped for 960px copies kept in public/nz-img/960 (made by `php artisan nz:card-images`).
- * 960px still fills a card on a 2x screen. Full-width pictures (heroes, galleries) are never touched. A picture without a
- * copy keeps its original. `?nzoff=cardimg` shows the originals.
+ * Many pictures are 1920px files (up to 900 KB) drawn only a few hundred pixels wide (package cards, destination cards, side photos).
+ * When a page is served, pictures that are shown small are swapped for 960px copies kept in public/nz-img/960 (made by `php artisan nz:card-images`);
+ * 960px still fills the box on a 2x screen. Which pictures are shown small comes from two places:
+ *  - package cards (the "loop-item" slides), found in the page itself;
+ *  - resources/mirror-snippets/image-widths.json, written by scripts/compare/measure-images.mjs (how wide Chrome draws each picture on a
+ *    desktop and on a phone, per page). Only pictures drawn 700px wide or less are touched; full-width pictures (heroes) never are.
+ * Responsive <img> tags whose `sizes` says "100vw" get the width they are really drawn at, so the browser picks a smaller file.
+ * A picture without a copy keeps its original. `?nzoff=cardimg` shows the originals.
  */
 class CardImages
 {
     public const WIDTH = 960;
     public const QUALITY = 78;
+    public const MAX_DRAWN = 700;
     private const UPLOADS = '/wp-content/uploads/';
+
+    /** @var array<string,array>|null */
+    private static ?array $widths = null;
+
+    /** @return array{bg:array<string,array{0:int,1:int}>,img:array<string,array{0:int,1:int}>} */
+    public static function measured(string $path): array
+    {
+        self::$widths ??= json_decode((string) @file_get_contents(resource_path('mirror-snippets/image-widths.json')), true) ?: [];
+
+        return self::$widths[$path] ?? ['bg' => [], 'img' => []];
+    }
 
     /** Original picture URLs used as the background of package cards on this page. */
     public static function cardUrls(string $html): array
@@ -28,22 +44,56 @@ class CardImages
         return array_keys($urls);
     }
 
+    /** Background pictures this page draws small, according to the measurements. */
+    public static function smallUrls(string $path): array
+    {
+        $urls = [];
+        foreach (self::measured($path)['bg'] as $url => [$desk, $mob]) {
+            $w = max($desk, $mob);
+            if ($w > 0 && $w <= self::MAX_DRAWN && str_starts_with($url, self::UPLOADS) && str_ends_with($url, '.webp')) { $urls[] = $url; }
+        }
+
+        return $urls;
+    }
+
     public static function variantPath(string $url): string
     {
         return '/nz-img/'.self::WIDTH.'/'.substr($url, strlen(self::UPLOADS));
     }
 
-    public static function apply(string $html): string
+    public static function apply(string $html, string $path = ''): string
     {
         static $has = [];
         $map = [];
-        foreach (self::cardUrls($html) as $url) {
+        foreach (array_unique(array_merge(self::cardUrls($html), self::smallUrls($path))) as $url) {
             $v = self::variantPath($url);
             $has[$v] ??= is_file(public_path(ltrim(rawurldecode($v), '/')));
             if ($has[$v]) { $map[$url] = $v; }
         }
+        if ($map) { $html = strtr($html, $map); }
 
-        return $map ? strtr($html, $map) : $html;
+        // <img srcset> that claims to fill the whole width: tell the browser how wide it is really drawn
+        // (the browser reports the file it chose, e.g. Queenstown-1536x864.webp, while the tag's src is Queenstown.webp: match on the name without the size)
+        $img = [];
+        foreach (self::measured($path)['img'] as $u => [$d, $mo]) {
+            $b = preg_replace('~-\d+x\d+(\.\w+)$~', '$1', $u);
+            $img[$b] = [max($d, $img[$b][0] ?? 0), max($mo, $img[$b][1] ?? 0)];
+        }
+        if ($img) {
+            $html = preg_replace_callback('~<img\b[^>]*\ssrcset="[^"]*"[^>]*>~i', function ($m) use ($img) {
+                $tag = $m[0];
+                if (! preg_match('~\ssizes="\(max-width:\s*\d+px\)\s*100vw,\s*\d+px"~', $tag) || ! preg_match('~\ssrc="([^"]+)"~', $tag, $s)) { return $tag; }
+                $key = preg_replace('~-\d+x\d+(\.\w+)$~', '$1', $s[1]);
+                if (! isset($img[$key]) || max($img[$key]) < 1) { return $tag; }
+                [$desk, $mob] = $img[$key];
+                $mob = $mob ?: $desk; $desk = $desk ?: $mob;
+                $sizes = $mob === $desk ? $desk.'px' : '(max-width: 767px) '.$mob.'px, '.$desk.'px';
+
+                return preg_replace('~\ssizes="[^"]*"~', ' sizes="'.$sizes.'"', $tag);
+            }, $html) ?? $html;
+        }
+
+        return $html;
     }
 
     /** Make the copy for one picture. Returns the bytes saved, or null when no copy is worth keeping. */

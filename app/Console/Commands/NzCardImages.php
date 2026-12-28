@@ -15,6 +15,9 @@ class NzCardImages extends Command
     {
         if (! function_exists('imagewebp')) { $this->error('PHP GD with WebP support is needed.'); return self::FAILURE; }
         $urls = [];
+        foreach (json_decode((string) @file_get_contents(resource_path('mirror-snippets/image-widths.json')), true) ?: [] as $page => $_) {
+            foreach (CardImages::smallUrls($page) as $u) { $urls[$u] = true; }
+        }
         foreach (glob(resource_path('mirror/{,*/,*/*/,*/*/*/}index.html'), GLOB_BRACE) as $file) {
             foreach (CardImages::cardUrls((string) file_get_contents($file)) as $u) { $urls[$u] = true; }
         }
