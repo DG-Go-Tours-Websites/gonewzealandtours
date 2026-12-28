@@ -191,7 +191,7 @@ class ContentOverrides
         if (filled($row['meta_description']) && $row['meta_description'] !== ($orig['meta_description'] ?? null)) {
             $d = self::esc($row['meta_description']);
             $set = false;
-            $html = preg_replace_callback('~(<meta[^>]+(?:property|name)=["\'](?:description|og:description|twitter:description)["\'][^>]+content=")[^"]*~i', function ($x) use ($d, &$set) { $set = true; return $x[1].$d; }, $html);
+            $html = preg_replace_callback('~(<meta[^>]+(?:property|name)=["\'](?:description|og:description|twitter:description)["\'][^>]+content=")[^"]*~i', function ($x) use ($d, &$set) { if (stripos($x[0], 'og:') === false && stripos($x[0], 'twitter:') === false) { $set = true; } return $x[1].$d; }, $html);
             if (! $set) {
                 $html = preg_replace('~</head>~i', '<meta name="description" content="'.$d.'"></head>', $html, 1);
             }

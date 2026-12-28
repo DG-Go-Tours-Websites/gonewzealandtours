@@ -102,7 +102,7 @@ class SeoTags
             }
         }
 
-        if (! preg_match('~<meta[^>]+name=["\']description["\']~i', $html)) {
+        if ($tidy && ! preg_match('~<meta[^>]+name=["\']description["\']~i', $html)) {
             $n = $name ?: $nice;
             $desc = match (true) {
                 $kind === 'location' => "Discover $n on a self-drive, chauffeur-driven or coach tour of New Zealand. See the Go New Zealand Tours packages that include $n.",
@@ -118,7 +118,7 @@ class SeoTags
         }
 
         // Pages that should not be in search results: the thank-you page, dated archives and page 2+ of a list.
-        if (($path === 'thank-you' || preg_match('~^\d{4}/\d{2}/\d{2}$~', $path) || $page > 1) && ! preg_match('~content=["\'][^"\']*noindex~i', $html)) {
+        if ($tidy && ($path === 'thank-you' || preg_match('~^\d{4}/\d{2}/\d{2}$~', $path) || $page > 1) && ! preg_match('~content=["\'][^"\']*noindex~i', $html)) {
             $html = preg_replace('~<meta[^>]+name=["\']robots["\'][^>]*>~i', '', $html);
             $html = preg_replace('~</head>~i', '<meta name="robots" content="noindex, follow"></head>', $html, 1);
         }

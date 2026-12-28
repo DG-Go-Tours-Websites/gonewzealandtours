@@ -106,7 +106,7 @@ class MirrorOptimizer
         } else {
             $head .= '<link rel="canonical" href="'.e(rtrim($origin, '/').'/'.ltrim($path, '/')).'">';
         }
-        if (! preg_match('~<meta[^>]+name=["\']description["\']~i', $html)) {
+        if (config('nz.tidy_titles') && ! preg_match('~<meta[^>]+name=["\']description["\']~i', $html)) {
             if ($d = self::description($html)) {
                 $head .= '<meta name="description" content="'.e($d).'">';
             }
