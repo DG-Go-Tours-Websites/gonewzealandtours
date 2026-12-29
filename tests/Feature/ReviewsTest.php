@@ -241,4 +241,35 @@ class ReviewsTest extends TestCase
         $this->admin();
         $this->get('/admin/testimonials')->assertOk()->assertSee('3 reviews or fewer')->assertSee('slider');
     }
+
+    public function test_admin_list_is_paged(): void
+    {
+        $this->admin();
+        $first = $this->get('/admin/testimonials')->assertOk();
+        $this->assertSame(10, substr_count($first->getContent(), 'aria-label="Review by'));
+        $first->assertSee('Showing 1–10 of 12', false)->assertSee('page=2', false);
+        $second = $this->get('/admin/testimonials?page=2')->assertOk();
+        $this->assertSame(2, substr_count($second->getContent(), 'aria-label="Review by'));
+        $second->assertSee('All reviews (12)', false);
+    }
+
+    public function test_admin_list_search_filters_by_name_or_text(): void
+    {
+        $this->admin();
+        $r = $this->get('/admin/testimonials?q=Sophia')->assertOk();
+        $this->assertSame(1, substr_count($r->getContent(), 'aria-label="Review by'));
+        $this->get('/admin/testimonials?q=zzzz-no-match')->assertOk()->assertSee('No reviews match that search.');
+    }
+
+    public function test_saving_one_page_only_changes_the_reviews_on_that_page(): void
+    {
+        $this->admin();
+        $a = Testimonial::orderBy('sort_order')->first();
+        $b = Testimonial::orderBy('sort_order')->get()->last();
+        $this->put('/admin/testimonials?page=1', ['name' => [$a->id => 'Renamed'], 'when' => [$a->id => '1 day ago'], 'quote' => [$a->id => $a->quote], 'label' => [$a->id => 'See it on Google'],
+            'order' => [$a->id => 0], 'published' => [$a->id => '1']])->assertSessionHasNoErrors();
+        $this->assertSame('Renamed', $a->fresh()->name);
+        $this->assertTrue($b->fresh()->is_published, 'a review on another page is left as it was');
+        $this->assertSame($b->name, $b->fresh()->name);
+    }
 }

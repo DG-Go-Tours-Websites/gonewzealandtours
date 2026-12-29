@@ -13,11 +13,16 @@ use Illuminate\Http\Request;
 /** Admin > Testimonials: the reviews shown in the reviews section of the website (App\Support\Reviews). */
 class TestimonialController extends Controller
 {
-    public function index()
-    {
-        $rows = Testimonial::orderBy('sort_order')->orderBy('id')->get();
+    public const PER_PAGE = 10;
 
-        return view('admin.testimonials.index', ['rows' => $rows, 'liveCount' => $rows->where('is_published', true)->count(), 'sliderFrom' => Reviews::SLIDER_FROM]);
+    public function index(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        $rows = Testimonial::query()
+            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->where('name', 'like', '%'.$q.'%')->orWhere('quote', 'like', '%'.$q.'%')))
+            ->orderBy('sort_order')->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
+
+        return view('admin.testimonials.index', ['rows' => $rows, 'q' => $q, 'total' => Testimonial::count(), 'liveCount' => Testimonial::where('is_published', true)->count(), 'sliderFrom' => Reviews::SLIDER_FROM]);
     }
 
     public function store(Request $request, MediaService $media)

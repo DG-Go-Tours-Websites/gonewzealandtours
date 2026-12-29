@@ -19,7 +19,9 @@
     </form>
 </section>
 
-<h2 class="mb-2 text-lg font-semibold">All reviews ({{ $rows->count() }})</h2>
+<h2 class="mb-2 text-lg font-semibold">All reviews ({{ $total }})</h2>
+<form method="get" class="mb-4 flex gap-2"><label class="sr-only" for="q">Search reviews</label><input class="a-input max-w-sm" id="q" name="q" value="{{ $q }}" placeholder="Search name or review"><button class="a-btn-ghost">Search</button>@if ($q !== '')<a class="a-btn-ghost" href="{{ route('admin.testimonials.index') }}">Clear</a>@endif</form>
+@if ($rows->hasPages())<p class="mb-2 text-sm text-gray-600">Showing {{ $rows->firstItem() }}–{{ $rows->lastItem() }} of {{ $rows->total() }}. Save before moving to another page: only the reviews on this page are saved.</p>@endif
 <form method="POST" action="{{ route('admin.testimonials.update') }}" enctype="multipart/form-data" class="space-y-4">
     @csrf @method('PUT')
     @forelse ($rows as $t)
@@ -46,9 +48,10 @@
                 <button type="submit" class="a-btn-ghost" form="del-{{ $t->id }}" onclick="return confirm('Delete the review by {{ addslashes($t->name) }}?')">Delete</button>
             </div>
         </section>
-    @empty<p class="a-card text-sm">No reviews yet. Add the first one above.</p>@endforelse
+    @empty<p class="a-card text-sm">{{ $q !== '' ? 'No reviews match that search.' : 'No reviews yet. Add the first one above.' }}</p>@endforelse
     @if ($rows->count())<button class="a-btn">Save testimonials</button>@endif
 </form>
+<nav class="mt-4" aria-label="Reviews pages">{{ $rows->links() }}</nav>
 @foreach ($rows as $t)
     <form id="del-{{ $t->id }}" method="POST" action="{{ route('admin.testimonials.destroy', $t) }}" class="hidden">@csrf @method('DELETE')</form>
 @endforeach
