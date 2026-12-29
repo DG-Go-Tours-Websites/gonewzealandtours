@@ -52,6 +52,8 @@ class MirrorOptimizer
         // the skip link (#content) needs a focusable target
         $html = preg_replace('~(<(?:main|div)\b(?![^>]*tabindex)[^>]*\sid="content")~i', '$1 tabindex="-1"', $html, 1) ?? $html;
 
+        // 2a. the same trackers' no-JavaScript fallbacks (a 1x1 picture from facebook.com/tr, googletagmanager.com/ns ...)
+        $html = preg_replace('~<noscript>(?:(?!</noscript>).)*?(?:facebook\.com/tr|googletagmanager\.com/ns|bat\.bing\.com|clarity\.ms|powerstarsbuilding\.com)(?:(?!</noscript>).)*?</noscript>~is', '', $html) ?? $html;
         // 2. + 3. trackers out, heavy third-party widgets after the first interaction
         $html = preg_replace_callback('~<script\b([^>]*)>(.*?)</script>~is', function ($m) {
             if (preg_match(self::TRACKERS, $m[1].' '.substr($m[2], 0, 600))) {
