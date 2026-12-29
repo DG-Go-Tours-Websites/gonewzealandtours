@@ -14,7 +14,7 @@ class LoginSecurityController extends Controller
     public function edit(Request $request)
     {
         return view('admin.security', [
-            'values' => LoginGuard::settings(),
+            'values' => LoginGuard::settings() + ['idle' => \App\Http\Middleware\AdminIdleTimeout::minutes()],
             'locked' => LoginGuard::locked(),
             'recent' => DB::table('login_attempts')->where('created_at', '>=', now()->subHours(24))->orderByDesc('created_at')->limit(15)->get(),
             'myIp' => (string) $request->ip(),
@@ -27,6 +27,7 @@ class LoginSecurityController extends Controller
         $data = $request->validate([
             'lockout_attempts' => ['required', 'integer', 'between:2,20'],
             'lockout_minutes' => ['required', 'integer', 'between:1,1440'],
+            'admin_idle_minutes' => ['required', 'integer', 'between:0,1440'],
             'lockout_alert_emails' => ['nullable', 'string', 'max:500', function ($attr, $value, $fail) {
                 foreach (array_filter(array_map('trim', explode(',', (string) $value))) as $email) {
                     if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -37,6 +38,7 @@ class LoginSecurityController extends Controller
         ]);
         SiteSetting::put('lockout_attempts', (string) $data['lockout_attempts']);
         SiteSetting::put('lockout_minutes', (string) $data['lockout_minutes']);
+        SiteSetting::put('admin_idle_minutes', (string) $data['admin_idle_minutes']);
         SiteSetting::put('lockout_alert_emails', trim((string) ($data['lockout_alert_emails'] ?? '')) ?: null);
 
         return back()->with('status', 'Login security saved.');

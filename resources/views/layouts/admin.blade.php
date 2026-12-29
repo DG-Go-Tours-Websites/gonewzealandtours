@@ -20,6 +20,7 @@
         ['Quiz', route('admin.quiz.index'), 'admin.quiz.*'],
         ['Pages', route('admin.pages.index'), 'admin.pages.*'],
         ['Testimonials', route('admin.testimonials.index'), 'admin.testimonials.*'],
+        ['Media', route('admin.media.index'), 'admin.media.*'],
         ['FAQs', route('admin.faqs.index'), 'admin.faqs.*'],
         ['Site settings', route('admin.settings.edit'), 'admin.settings.*'],
         ['Admin users', route('admin.users.index'), 'admin.users.*'],
@@ -56,5 +57,9 @@
         @yield('content')
     </main>
 </div>
+@if (auth('admin')->check() && ($idle = \App\Http\Middleware\AdminIdleTimeout::minutes()) > 0)
+<form id="nz-idle-out" method="POST" action="{{ route('admin.logout') }}" hidden>@csrf</form>
+<script>(function(){var ms={{ $idle }}*60000,t;function r(){clearTimeout(t);t=setTimeout(function(){document.getElementById('nz-idle-out').submit();},ms);}['click','keydown','mousemove','scroll','touchstart'].forEach(function(e){addEventListener(e,r,{passive:true});});r();})();</script>
+@endif
 </body>
 </html>

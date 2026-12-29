@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\GoogleLoginController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\TrashController;
 use App\Http\Controllers\Admin\ContentController;
@@ -21,7 +23,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.store');
 
-    Route::middleware('auth:admin')->group(function () {
+    Route::get('google', [GoogleLoginController::class, 'redirect'])->middleware('throttle:20,1')->name('google');
+    Route::get('google/callback', [GoogleLoginController::class, 'callbackAction'])->middleware('throttle:20,1')->name('google.callback');
+
+    Route::middleware(['auth:admin', \App\Http\Middleware\AdminIdleTimeout::class])->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
 
@@ -50,6 +55,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
         Route::post('pages/{page}/toggle', [PageController::class, 'toggle'])->name('pages.toggle');
+
+        Route::get('media', [MediaController::class, 'index'])->name('media.index');
+        Route::post('media', [MediaController::class, 'store'])->name('media.store');
+        Route::put('media/{media}', [MediaController::class, 'update'])->name('media.update');
+        Route::delete('media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
 
         Route::get('faqs', [FaqController::class, 'index'])->name('faqs.index');
 

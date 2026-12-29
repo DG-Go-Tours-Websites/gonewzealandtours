@@ -50,12 +50,19 @@ class MediaService
             $variants[$w] = "{$base}-{$w}.webp";
         }
 
-        return [
+        $result = [
             'path' => $variants[max(array_keys($variants))],
             'width' => $width,
             'height' => $height,
             'variants' => $variants,
         ];
+        try {
+            \App\Models\Media::create($result); // listed in Admin > Media
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return $result;
     }
 
     public function delete(string $path): void

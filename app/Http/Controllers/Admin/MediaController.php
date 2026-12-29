@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Media;
+use App\Services\MediaService;
+use Illuminate\Http\Request;
+
+/** Admin > Media: every image uploaded in the admin, with its alt text, size and a copyable address. */
+class MediaController extends Controller
+{
+    public function index(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        $items = Media::query()
+            ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->where('path', 'like', "%{$q}%")->orWhere('alt', 'like', "%{$q}%")))
+            ->latest('id')->paginate(24)->withQueryString();
+
+        return view('admin.media.index', ['items' => $items, 'q' => $q]);
+    }
+
+    public function store(Request $request, MediaService $media)
+    {
+        $request->validate(['files' => ['required', 'array', 'max:20'], 'files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:6144'], 'alt' => ['nullable', 'string', 'max:200']]);
+        $n = 0;
+        foreach ($request->file('files') as $file) {
+            try {
+                $row = $media->storeImage($file, 'library');
+                if (filled($request->input('alt'))) {
+                    Media::where('path', $row['path'])->update(['alt' => trim($request->input('alt'))]);
+                }
+                $n++;
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
+        return back()->with('status', $n ? "Uploaded {$n} image".($n === 1 ? '' : 's').'.' : 'None of those files could be used.');
+    }
+
+    public function update(Request $request, Media $media)
+    {
+        $data = $request->validate(['alt' => ['nullable', 'string', 'max:200'], 'credit' => ['nullable', 'string', 'max:200']]);
+        $media->update(['alt' => trim((string) ($data['alt'] ?? '')) ?: null, 'credit' => trim((string) ($data['credit'] ?? '')) ?: null]);
+
+        return back()->with('status', 'Saved.');
+    }
+
+    public function destroy(Media $media, MediaService $service)
+    {
+        foreach (($media->variants ?: [$media->path]) as $p) {
+            $service->delete($p);
+        }
+        $media->delete();
+
+        return back()->with('status', 'Image deleted. If a page still used it, that spot will show no picture until you choose another.');
+    }
+}

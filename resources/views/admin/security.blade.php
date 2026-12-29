@@ -23,6 +23,12 @@
         </div>
     </div>
     <div>
+        <label class="a-label" for="admin_idle_minutes">Sign out after no activity (minutes)</label>
+        <input class="a-input md:w-1/2" id="admin_idle_minutes" name="admin_idle_minutes" type="number" min="0" max="1440" value="{{ old('admin_idle_minutes', $values['idle']) }}" required>
+        <p class="mt-1 text-xs text-gray-600">An admin who has not clicked or typed for this long is signed out. 0 = never.</p>
+        @error('admin_idle_minutes')<p class="mt-1 text-sm text-red-700" role="alert">{{ $message }}</p>@enderror
+    </div>
+    <div>
         <label class="a-label" for="lockout_alert_emails">Send lock-out alerts to</label>
         <input class="a-input" id="lockout_alert_emails" name="lockout_alert_emails" value="{{ old('lockout_alert_emails', $values['emails']) }}" placeholder="name@example.com, other@example.com">
         <p class="mt-1 text-xs text-gray-600">One or more addresses, separated by commas. Empty = the enquiry notification address ({{ $fallback ? 'now: '.$fallback : 'none set: nobody is emailed' }}).</p>
