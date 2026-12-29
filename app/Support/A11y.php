@@ -12,6 +12,7 @@ class A11y
     {
         $html = self::mainLandmark($html);
         $html = self::uniqueLandmarks($html);
+        $html = self::galleryLabels($html);
 
         return $html;
     }
@@ -72,6 +73,14 @@ class A11y
             $seen[$x[2]] = ($seen[$x[2]] ?? 0) + 1;
 
             return $x[1].$x[2].' '.$seen[$x[2]].$x[3];
+        }, $html);
+    }
+
+    /** Gallery photos are shown as background images in a role="img" box with an empty label: use the title the link already has. */
+    private static function galleryLabels(string $html): string
+    {
+        return preg_replace_callback('/(<a\b[^>]*data-elementor-lightbox-title="([^"]*)"[^>]*>\s*<div class="e-gallery-image[^>]*?) aria-label=""/i', function ($m) {
+            return $m[1].' aria-label="'.($m[2] !== '' ? $m[2] : 'Photo').'"';
         }, $html);
     }
 }
