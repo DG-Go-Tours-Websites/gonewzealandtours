@@ -8,6 +8,7 @@
     <div><label class="a-label" for="alt">Description for screen readers (optional)</label><input class="a-input" id="alt" name="alt" maxlength="200"></div>
     <button class="a-btn">Upload</button>
 </form>
+<form method="POST" action="{{ route('admin.media.import') }}" class="mb-4 flex flex-wrap items-center gap-3">@csrf<button class="a-btn-ghost">Add existing images</button><span class="text-sm text-gray-600">Lists pictures that were uploaded or imported before this screen existed. Safe to press again.</span></form>
 <form method="GET" class="mb-4 flex gap-2"><label class="sr-only" for="q">Search</label><input class="a-input" id="q" name="q" value="{{ $q }}" placeholder="Search by file name or description"><button class="a-btn-ghost">Search</button></form>
 @if ($items->isEmpty())
     <p class="a-card text-sm text-gray-600">No images yet. Images uploaded anywhere in the admin (content, packages, testimonials) appear here.</p>

@@ -119,4 +119,18 @@ class AdminAccessTest extends TestCase
         $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.com', 'password' => 'long-enough-pass-1', 'password_confirmation' => 'long-enough-pass-1'])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('admin_users', ['email' => 'sam@example.com']);
     }
+
+    public function test_existing_images_in_storage_can_be_added_to_the_library(): void
+    {
+        Storage::fake('public');
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        foreach (['media/pic-abc-480.webp', 'media/pic-abc-1280.webp', 'content/2026/01/solo.png'] as $f) {
+            Storage::disk('public')->put($f, $png);
+        }
+        $this->actingAs($this->admin(), 'admin');
+        $this->post('/admin/media/import')->assertSessionHas('status', 'Added 2 existing images to the library.');
+        $this->assertSame(2, Media::count());
+        $this->assertSame('media/pic-abc-1280.webp', Media::where('path', 'like', 'media/pic%')->first()->path);
+        $this->post('/admin/media/import')->assertSessionHas('status', 'Every image in storage is already listed.');
+    }
 }

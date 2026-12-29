@@ -39,6 +39,13 @@ class MediaController extends Controller
         return back()->with('status', $n ? "Uploaded {$n} image".($n === 1 ? '' : 's').'.' : 'None of those files could be used.');
     }
 
+    public function import()
+    {
+        $n = \App\Services\MediaImporter::run();
+
+        return back()->with('status', $n ? "Added {$n} existing image".($n === 1 ? '' : 's').' to the library.' : 'Every image in storage is already listed.');
+    }
+
     public function update(Request $request, Media $media)
     {
         $data = $request->validate(['alt' => ['nullable', 'string', 'max:200'], 'credit' => ['nullable', 'string', 'max:200']]);
