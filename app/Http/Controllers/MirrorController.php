@@ -48,6 +48,10 @@ class MirrorController extends Controller
             $html = ContentOverrides::apply($html, $path);
             // Contact details, banner figures and heading outline (App\Support\ContentFixes).
             $html = \App\Support\ContentFixes::apply($html);
+            // Fixed oai-* class names on the form inputs (App\Support\FormClasses).
+            if (! in_array('oai', explode(',', (string) request()->query('nzoff', '')), true)) {
+                $html = \App\Support\FormClasses::apply($html);
+            }
             // The reviews section, built from Admin > Testimonials (App\Support\Reviews).
             if (! in_array('reviews', explode(',', (string) request()->query('nzoff', '')), true)) {
                 $html = \App\Support\Reviews::apply($html, $path);
