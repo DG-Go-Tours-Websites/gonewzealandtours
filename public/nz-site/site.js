@@ -21,7 +21,7 @@
     var all = document.body.getElementsByTagName('*'), props = [['color', 'color'], ['borderTopColor', 'border-color'], ['fill', 'fill']];
     for (var i = 0; i < all.length; i++) {
       var e = all[i], cs = getComputedStyle(e), hit = null;
-      if (e.closest('.elementskit-navbar-nav')) continue; // the main menu is handled in fixes.css
+      if (e.matches('a.ekit-menu-nav-link')) continue; // the top-level menu links are handled in fixes.css
       for (var k = 0; k < props.length; k++) if (cs[props[k][0]] === NEW) { hit = hit || []; hit.push(props[k][1]); }
       if (!hit) continue;
       var bg = bgOf(e);
