@@ -17,6 +17,8 @@ class CardImages
     public const WIDTH = 960;
     public const QUALITY = 78;
     public const MAX_DRAWN = 700;
+    public const WIDE = 1440;
+    public const WIDE_QUALITY = 75;
     private const UPLOADS = '/wp-content/uploads/';
 
     /** @var array<string,array>|null */
@@ -56,9 +58,21 @@ class CardImages
         return $urls;
     }
 
-    public static function variantPath(string $url): string
+    /** Large background pictures (hero banners) this page draws wider than a card but never wider than a 1440px screen. */
+    public static function wideUrls(string $path): array
     {
-        return '/nz-img/'.self::WIDTH.'/'.substr($url, strlen(self::UPLOADS));
+        $urls = [];
+        foreach (self::measured($path)['bg'] as $url => [$desk, $mob]) {
+            $w = max($desk, $mob);
+            if ($w > self::MAX_DRAWN && $w <= self::WIDE && str_starts_with($url, self::UPLOADS) && str_ends_with($url, '.webp')) { $urls[] = $url; }
+        }
+
+        return $urls;
+    }
+
+    public static function variantPath(string $url, int $width = self::WIDTH): string
+    {
+        return '/nz-img/'.$width.'/'.substr($url, strlen(self::UPLOADS));
     }
 
     public static function apply(string $html, string $path = ''): string
@@ -67,6 +81,11 @@ class CardImages
         $map = [];
         foreach (array_unique(array_merge(self::cardUrls($html), self::smallUrls($path))) as $url) {
             $v = self::variantPath($url);
+            $has[$v] ??= is_file(public_path(ltrim(rawurldecode($v), '/')));
+            if ($has[$v]) { $map[$url] = $v; }
+        }
+        foreach (self::wideUrls($path) as $url) {
+            $v = self::variantPath($url, self::WIDE);
             $has[$v] ??= is_file(public_path(ltrim(rawurldecode($v), '/')));
             if ($has[$v]) { $map[$url] = $v; }
         }
@@ -97,18 +116,18 @@ class CardImages
     }
 
     /** Make the copy for one picture. Returns the bytes saved, or null when no copy is worth keeping. */
-    public static function make(string $url): ?int
+    public static function make(string $url, int $width = self::WIDTH): ?int
     {
         $src = public_path(ltrim(rawurldecode($url), '/'));
-        $out = public_path(ltrim(rawurldecode(self::variantPath($url)), '/'));
+        $out = public_path(ltrim(rawurldecode(self::variantPath($url, $width)), '/'));
         if (! is_file($src) || is_file($out)) { return null; }
         [$w, $h] = @getimagesize($src) ?: [0, 0];
-        if ($w <= self::WIDTH * 1.15 || ! ($im = @imagecreatefromwebp($src))) { return null; }
-        $small = imagescale($im, self::WIDTH, -1, IMG_BICUBIC);
+        if ($w <= $width * 1.15 || ! ($im = @imagecreatefromwebp($src))) { return null; }
+        $small = imagescale($im, $width, -1, IMG_BICUBIC);
         imagedestroy($im);
         if (! $small) { return null; }
         @mkdir(dirname($out), 0775, true);
-        imagewebp($small, $out, self::QUALITY);
+        imagewebp($small, $out, $width === self::WIDTH ? self::QUALITY : self::WIDE_QUALITY);
         imagedestroy($small);
         $saved = filesize($src) - filesize($out);
         if ($saved < filesize($src) * 0.2) { @unlink($out); return null; } // not worth it
