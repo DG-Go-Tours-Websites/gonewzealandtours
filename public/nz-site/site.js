@@ -33,7 +33,7 @@
     function close(v) { set(v); b.hidden = true; d.dispatchEvent(new CustomEvent('nz-consent', { detail: v })); if (v === 'yes' && window.__nzChat) window.__nzChat(); }
     b.querySelector('.nzc-yes').onclick = function () { close('yes'); };
     b.querySelector('.nzc-no').onclick = function () { close('no'); };
-    d.body.appendChild(b);
+    d.body.insertBefore(b, d.body.firstChild); // first in the page, so keyboard users reach it at once (the Skip link, if present, stays first)
   }
   if (d.body) show(); else d.addEventListener('DOMContentLoaded', show);
 })();
