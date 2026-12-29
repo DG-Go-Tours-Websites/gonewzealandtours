@@ -188,6 +188,9 @@ class MirrorOptimizer
         $html = preg_replace_callback('~</head>~i', fn () => $head.'</head>', $html, 1) ?? $html;
         $html = preg_replace('~</body>~i', $loader.'</body>', $html, 1) ?? $html;
 
+        // landmarks and heading order for assistive technology (App\Support\A11y); ?nzoff=a11y shows the page without them
+        if (! self::off('a11y')) { $html = A11y::apply($html); }
+
         // the brand orange, darkened so text on it is readable (App\Support\Brand); ?nzoff=brand shows the original colour
         if (! self::off('brand')) { $html = Brand::apply($html); }
 

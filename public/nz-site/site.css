@@ -26,3 +26,6 @@ a:hover .nz-lod-color,a:hover.nz-lod-color,a:focus-visible .nz-lod-color,a:focus
 .nz-orange-light{color:#b15a00!important}
 .nz-gold-light{color:#8a5c00!important}
 .nz-pink-light{color:#9b1c1c!important}
+
+/* no colour animation while the readable colours are being applied (otherwise buttons fade from the saved colour after load) */
+html.nz-fixing *,html.nz-fixing *::before,html.nz-fixing *::after{transition:none!important}

@@ -24,6 +24,7 @@
   var NEW = 'rgb(177, 90, 0)';
   function fixColors() {
     // our own classes change the very colours tested below, so take them off first and judge the page as it was saved
+    document.documentElement.classList.add('nz-fixing');
     var had = document.body.querySelectorAll('.' + CLASSES.join(',.')), prev = [], q;
     for (q = 0; q < had.length; q++) { prev.push([had[q], CLASSES.filter(function (n) { return had[q].classList.contains(n); })]); had[q].classList.remove.apply(had[q].classList, CLASSES); }
     var all = document.body.getElementsByTagName('*'), props = [['color', 'color'], ['borderTopColor', 'border'], ['fill', 'fill']];
@@ -49,6 +50,23 @@
         var has = e.classList.contains(CLASSES[c]), need = want.indexOf(CLASSES[c]) >= 0;
         if (need && !has) e.classList.add(CLASSES[c]); else if (!need && has) e.classList.remove(CLASSES[c]);
       }
+    }
+    void document.body.offsetWidth; // let the new colours take effect while transitions are off
+    document.documentElement.classList.remove('nz-fixing');
+    headingOrder();
+  }
+  // Heading order: a heading may only be one level deeper than the visible heading before it. Where the saved page jumps further, give the
+  // heading the level that fits (aria-level; nothing changes visually). Hidden headings (other breakpoints, closed pop-ups) do not count.
+  function headingOrder() {
+    var hs = document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role=heading]'), prev = 0, i, h, lvl, role;
+    for (i = 0; i < hs.length; i++) { if (hs[i].hasAttribute('data-nz-al')) { hs[i].removeAttribute('aria-level'); hs[i].removeAttribute('data-nz-al'); } }
+    for (i = 0; i < hs.length; i++) {
+      h = hs[i]; role = h.getAttribute('role');
+      if (role === 'presentation' || role === 'none' || h.closest('[aria-hidden=true]')) continue;
+      if (h.checkVisibility ? !h.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true }) : !h.getClientRects().length) continue;
+      lvl = parseInt(h.getAttribute('aria-level'), 10) || (/^H[1-6]$/.test(h.tagName) ? +h.tagName.charAt(1) : 2);
+      if (prev && lvl > prev + 1) { lvl = prev + 1; h.setAttribute('aria-level', lvl); h.setAttribute('data-nz-al', '1'); }
+      prev = lvl;
     }
   }
   // Hover and focus colours that the page's stylesheets write as the (now darker) orange: where the element sits on a dark background,
@@ -91,7 +109,9 @@
       watch();
     }, 400);
   }
-  if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
+  // start as soon as the page is parsed (the load event can be seconds away on pages with many photos), and once more when everything has loaded
+  whenIdle();
+  window.addEventListener('load', function () { setTimeout(function () { try { fixColors(); } catch (e) { /* never break the page */ } }, 300); });
 
   var d = document, KEY = 'nz_consent', ls = null;
   try { ls = window.localStorage; } catch (e) {}
