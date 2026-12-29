@@ -5,8 +5,8 @@
     .mm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
     .mm-bar h1 { margin: 0 auto 0 0; }
     .mm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-    .mm-tabs a { padding: 6px 14px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid #d5d0c8; color: #183448; text-decoration: none; }
-    .mm-tabs a[aria-current=true] { background: #183448; color: #fff; border-color: #183448; }
+    .mm-tabs a { white-space: nowrap; padding: 6px 14px; border-radius: 999px; font-size: 14px; background: #fff; border: 1px solid #d5d0c8; color: #183448; text-decoration: none; }
+    .mm-tabs a[aria-current=true] { background: #183448 !important; color: #fff !important; border-color: #183448; font-weight: 600; }
     .mm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .mm-tile { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #e4e0d8; cursor: pointer; aspect-ratio: 1; display: block; width: 100%; }
     .mm-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
