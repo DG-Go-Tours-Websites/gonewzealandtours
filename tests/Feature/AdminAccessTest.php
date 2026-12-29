@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/** Idle sign-out, Sign in with Google, the media library, one admin user per team member. */
+/** Idle sign-out, the media library, one admin user per team member. */
 class AdminAccessTest extends TestCase
 {
     use RefreshDatabase;
@@ -41,52 +41,6 @@ class AdminAccessTest extends TestCase
         $this->actingAs($this->admin(), 'admin');
         $this->put('/admin/settings/security', ['lockout_attempts' => 5, 'lockout_minutes' => 15, 'admin_idle_minutes' => 10])->assertSessionHasNoErrors();
         $this->assertSame('10', SiteSetting::get('admin_idle_minutes'));
-    }
-
-    public function test_google_button_is_hidden_until_configured(): void
-    {
-        $this->page('/admin/login')->assertDontSee('Sign in with Google');
-        $this->get('/admin/google')->assertNotFound();
-        SiteSetting::put('google_client_id', 'cid');
-        SiteSetting::putSecret('google_client_secret', 'sec');
-        $this->page('/admin/login')->assertSee('Sign in with Google');
-        $this->get('/admin/google')->assertRedirectContains('accounts.google.com');
-    }
-
-    private function googleSetup(): void
-    {
-        SiteSetting::put('google_client_id', 'cid');
-        SiteSetting::putSecret('google_client_secret', 'sec');
-    }
-
-    public function test_google_signs_in_an_existing_admin_only(): void
-    {
-        $this->googleSetup();
-        $this->admin('team@example.com');
-        Http::fake([
-            'oauth2.googleapis.com/*' => Http::response(['access_token' => 't']),
-            'openidconnect.googleapis.com/*' => Http::sequence()
-                ->push(['email' => 'Team@Example.com', 'email_verified' => true])
-                ->push(['email' => 'stranger@example.com', 'email_verified' => true])
-                ->push(['email' => 'team@example.com', 'email_verified' => false]),
-        ]);
-        $this->withSession(['google_state' => 'abc'])->get('/admin/google/callback?state=abc&code=x')->assertRedirect('/admin');
-        $this->assertAuthenticated('admin');
-        $this->post('/admin/logout');
-        $this->withSession(['google_state' => 'abc'])->get('/admin/google/callback?state=abc&code=x')->assertRedirect('/admin/login');
-        $this->assertGuest('admin');
-        $this->withSession(['google_state' => 'abc'])->get('/admin/google/callback?state=abc&code=x')->assertRedirect('/admin/login');
-        $this->assertGuest('admin');
-    }
-
-    public function test_google_refuses_a_wrong_state(): void
-    {
-        $this->googleSetup();
-        $this->admin('team@example.com');
-        Http::fake();
-        $this->withSession(['google_state' => 'abc'])->get('/admin/google/callback?state=zzz&code=x')->assertRedirect('/admin/login');
-        $this->assertGuest('admin');
-        Http::assertNothingSent();
     }
 
     public function test_media_library_upload_describe_delete(): void

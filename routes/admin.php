@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\FaqController;
-use App\Http\Controllers\Admin\GoogleLoginController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\TrashController;
@@ -22,9 +21,6 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('login.store');
-
-    Route::get('google', [GoogleLoginController::class, 'redirect'])->middleware('throttle:20,1')->name('google');
-    Route::get('google/callback', [GoogleLoginController::class, 'callbackAction'])->middleware('throttle:20,1')->name('google.callback');
 
     Route::middleware(['auth:admin', \App\Http\Middleware\AdminIdleTimeout::class])->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');

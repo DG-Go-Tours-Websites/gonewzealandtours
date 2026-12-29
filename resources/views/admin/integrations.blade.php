@@ -38,18 +38,6 @@
         <input class="a-input" id="chat_widget_id" name="chat_widget_id" value="{{ old('chat_widget_id', $values['chat_widget_id']) }}">
     </section>
 
-    <section class="a-card">
-        <h2 class="mb-1 font-semibold">Sign in with Google (admin)</h2>
-        <p class="mb-4 text-sm text-gray-600">Adds a "Sign in with Google" button to the admin login. Only people who already have an admin user (same email) can use it. In Google Cloud Console create an OAuth client (type Web application) and add this redirect address: <code>{{ $googleCallback }}</code>. Leave empty to switch it off.</p>
-        <div class="grid gap-4 md:grid-cols-2">
-            <div>
-                <label class="a-label" for="google_client_id">Client ID</label>
-                <input class="a-input" id="google_client_id" name="google_client_id" value="{{ old('google_client_id', $values['google_client_id']) }}">
-            </div>
-            @include('admin.partials.secret', ['name' => 'google_client_secret', 'label' => 'Client secret'])
-        </div>
-    </section>
-
     <button class="a-btn">Save integration settings</button>
 </form>
 @endsection

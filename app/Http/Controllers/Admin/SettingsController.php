@@ -73,13 +73,11 @@ class SettingsController extends Controller
     public function integrations()
     {
         return view('admin.integrations', [
-            'values' => ['recaptcha_site_key' => SiteSetting::get('recaptcha_site_key'), 'ghl_location_id' => SiteSetting::get('ghl_location_id'), 'chat_widget_id' => SiteSetting::get('chat_widget_id'), 'google_client_id' => SiteSetting::get('google_client_id')],
+            'values' => ['recaptcha_site_key' => SiteSetting::get('recaptcha_site_key'), 'ghl_location_id' => SiteSetting::get('ghl_location_id'), 'chat_widget_id' => SiteSetting::get('chat_widget_id')],
             'secrets' => [
                 'recaptcha_secret_key' => $this->source(SiteSetting::secret('recaptcha_secret_key'), config('nz.recaptcha.secret_key')),
                 'ghl_api_token' => $this->source(SiteSetting::secret('ghl_api_token'), config('nz.ghl.token')),
-                'google_client_secret' => $this->source(SiteSetting::secret('google_client_secret'), null),
             ],
-            'googleCallback' => route('admin.google.callback'),
             'ghlOn' => GhlClient::enabled(),
         ]);
     }
@@ -92,17 +90,14 @@ class SettingsController extends Controller
             'ghl_api_token' => ['nullable', 'string', 'max:500'],
             'ghl_location_id' => ['nullable', 'alpha_num', 'max:100'],
             'chat_widget_id' => ['nullable', 'alpha_num', 'max:60'],
-            'google_client_id' => ['nullable', 'string', 'max:200'],
-            'google_client_secret' => ['nullable', 'string', 'max:200'],
             'remove' => ['nullable', 'array'],
-            'remove.*' => ['in:recaptcha_secret_key,ghl_api_token,google_client_secret'],
+            'remove.*' => ['in:recaptcha_secret_key,ghl_api_token'],
         ]);
 
         SiteSetting::put('recaptcha_site_key', trim((string) ($data['recaptcha_site_key'] ?? '')) ?: null);
         SiteSetting::put('ghl_location_id', trim((string) ($data['ghl_location_id'] ?? '')) ?: null);
         SiteSetting::put('chat_widget_id', (string) ($data['chat_widget_id'] ?? '')); // empty switches the chat off
-        SiteSetting::put('google_client_id', trim((string) ($data['google_client_id'] ?? '')) ?: null);
-        foreach (['recaptcha_secret_key', 'ghl_api_token', 'google_client_secret'] as $key) {
+        foreach (['recaptcha_secret_key', 'ghl_api_token'] as $key) {
             if (in_array($key, $data['remove'] ?? [], true)) {
                 SiteSetting::putSecret($key, null);
             } elseif (filled($data[$key] ?? null)) {
