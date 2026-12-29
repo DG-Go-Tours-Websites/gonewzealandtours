@@ -22,6 +22,10 @@ class MirrorController extends Controller
         if ($path === 'index') {
             return response('', 301)->header('Location', '/');
         }
+        // the second, empty privacy page
+        if ($path === 'privacy-policies') {
+            return response('', 301)->header('Location', '/privacy-policy/');
+        }
         abort_unless(\App\Support\MirrorPage::file($path), 404);
         // WordPress sends /blog to /blog/ (a permanent redirect); the saved pages live at the slash address.
         if ($path !== '' && ! str_ends_with(request()->getPathInfo(), '/')) {
@@ -44,6 +48,8 @@ class MirrorController extends Controller
             $html = ContentOverrides::apply($html, $path);
             // Contact details, banner figures and heading outline (App\Support\ContentFixes).
             $html = \App\Support\ContentFixes::apply($html);
+            // Corrections to the privacy policy and terms (App\Support\LegalFixes).
+            $html = \App\Support\LegalFixes::apply($html, $path);
             // Share previews and structured data, built from the page's final title and description.
             $html = \App\Support\SeoTags::add($html, $path, request()->getSchemeAndHttpHost());
             // The saved HTML carries the original site's reCAPTCHA key, which only works on the original domain. Use ours.
