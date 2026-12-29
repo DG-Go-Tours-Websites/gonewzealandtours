@@ -13,11 +13,23 @@ class MediaController extends Controller
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
+        $show = in_array($request->query('show'), ['missing', 'site', 'uploads'], true) ? $request->query('show') : 'all';
         $items = Media::query()
             ->when($q !== '', fn ($w) => $w->where(fn ($x) => $x->where('path', 'like', "%{$q}%")->orWhere('alt', 'like', "%{$q}%")))
-            ->latest('id')->paginate(24)->withQueryString();
+            ->when($show === 'missing', fn ($w) => $w->where(fn ($x) => $x->whereNull('alt')->orWhere('alt', '')))
+            ->when($show === 'site', fn ($w) => $w->where('path', 'like', 'wp-content/%'))
+            ->when($show === 'uploads', fn ($w) => $w->where('path', 'not like', 'wp-content/%'))
+            ->latest('id')->paginate(48)->withQueryString();
 
-        return view('admin.media.index', ['items' => $items, 'q' => $q]);
+        return view('admin.media.index', [
+            'items' => $items, 'q' => $q, 'show' => $show,
+            'counts' => [
+                'all' => Media::count(),
+                'missing' => Media::where(fn ($x) => $x->whereNull('alt')->orWhere('alt', ''))->count(),
+                'site' => Media::where('path', 'like', 'wp-content/%')->count(),
+                'uploads' => Media::where('path', 'not like', 'wp-content/%')->count(),
+            ],
+        ]);
     }
 
     public function store(Request $request, MediaService $media)
