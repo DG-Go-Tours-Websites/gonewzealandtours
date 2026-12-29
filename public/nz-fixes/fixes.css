@@ -271,3 +271,6 @@ a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-he
   text-decoration: underline; text-decoration-color: #ea9216; text-decoration-thickness: 3px; text-underline-offset: 8px;
 }
 .elementskit-navbar-nav > li:hover > a .elementskit-submenu-indicator { color: #fff !important; }
+
+/* home hero: the three figures (120 locations, 89 tours, 15 guides) are pale grey on a photo: white with a soft shadow */
+.elementor-element-013ec6b .elementor-icon-list-text{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}

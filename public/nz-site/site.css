@@ -20,6 +20,7 @@
 /* when the pointer is on (or keyboard focus is in) a button or link its own hover style takes over again: white text on the dark orange */
 a:hover .nz-lod-color,a:hover.nz-lod-color,a:focus-visible .nz-lod-color,a:focus-visible.nz-lod-color,button:hover .nz-lod-color,button:hover.nz-lod-color,button:focus-visible .nz-lod-color,button:focus-visible.nz-lod-color{color:#fff!important}
 
-/* the drop-down menu panels are dark navy: their hover colours (the theme orange) stay the lighter one; buttons inside keep the darker orange as their background */
+/* the drop-down menu panels are dark navy: their hover colours (the theme orange) stay the lighter one */
 .elementskit-megamenu-panel{--e-global-color-secondary:#ea9216;--e-global-color-accent:#ea9216}
-.elementskit-megamenu-panel .elementor-button,.elementskit-megamenu-panel .elementor-button-wrapper{--e-global-color-secondary:#b15a00;--e-global-color-accent:#b15a00}
+.nz-red-dark{color:#ff9a9a!important}
+.nz-orange-light{color:#b15a00!important}

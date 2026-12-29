@@ -37,6 +37,8 @@ class Brand
         $html = str_ireplace('%23ea9216', '%23b15a00', $html);
         // the second, brighter orange of some buttons (#ff9e0d) is brought to the same colour
         $html = str_ireplace('#ff9e0d', self::NEW, $html);
+        // the light end of the 'Get instant quote' pop-up label gradient (white text on it was 1.9:1): a deeper orange
+        $html = str_ireplace('#f6ad55', '#8f4a00', $html);
         $html = preg_replace('~rgba\(\s*255\s*,\s*158\s*,\s*13\s*,~i', 'rgba(177, 90, 0,', $html) ?? $html;
         $html = preg_replace('~rgba?\(\s*234\s*,\s*146\s*,\s*22\s*(,|\))~i', 'rgba(177, 90, 0$1', $html) ?? $html;
 

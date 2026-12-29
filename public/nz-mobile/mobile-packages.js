@@ -60,6 +60,8 @@
     container.parentNode.insertBefore(wrap, container);
     // keep the spacing the cards had in the page (the text above relies on it: e.g. a -65px bottom margin plus the cards' 60px top margin)
     var cs = getComputedStyle(container); wrap.style.marginTop = cs.marginTop; wrap.style.marginBottom = cs.marginBottom;
+    // on a dark (navy) section the counter and arrows are drawn light
+    (function () { for (var n = wrap; n && n.nodeType === 1; n = n.parentElement) { var c = getComputedStyle(n).backgroundColor, m = c.match(/[\d.]+/g); if (m && (m.length < 4 || parseFloat(m[3]) > 0.9)) { var v = m.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); if (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] < 0.2) bar.classList.add('nzmp-dark'); return; } } })();
     container.style.display = 'none';
     // archive pages are paginated: keep "Next" / page links visible, right under the carousel
     [].slice.call(container.children).forEach(function (n) { if (/^(NAV|UL)$/.test(n.tagName) && /pagination|page-numbers|nav-links/.test(n.className + ' ' + n.innerHTML.slice(0, 200))) wrap.parentNode.insertBefore(n, container); });
