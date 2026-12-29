@@ -30,7 +30,7 @@ class SeoFilesController extends Controller
             }
             $path = trim(str_replace('\\', '/', substr($f->getPath(), strlen($base))), '/');
             // not for search results: duplicates of the home page, dated archives, page 2+ of lists, the thank-you page, the off-brand leftover
-            if ($path === 'index' || $path === 'thank-you' || $path === 'explore-ireland' || preg_match('~^\d{4}/|/page/\d+$~', $path)) {
+            if ($path === 'index' || $path === 'thank-you' || $path === 'explore-ireland' || $path === 'privacy-policies' || preg_match('~^\d{4}/|/page/\d+$~', $path)) {
                 continue;
             }
             $row = preg_match('~^package/([^/]+)$~', $path, $m) ? ($d['packages'][$m[1]] ?? null) : ($d['pages'][$path] ?? null);
