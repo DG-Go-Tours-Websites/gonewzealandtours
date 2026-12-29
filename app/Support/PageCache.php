@@ -16,7 +16,7 @@ class PageCache
 
     private static function dir(): string
     {
-        return storage_path('framework/pagecache');
+        return config('nz.pagecache_dir') ?: storage_path('framework/pagecache'); // the test suite uses its own folder
     }
 
     /** Hash of everything that decides the output besides the request itself. */

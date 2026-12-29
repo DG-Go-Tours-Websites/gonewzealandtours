@@ -154,7 +154,7 @@ class ContentController extends Controller
         if ($id = $request->query('id')) {
             $html = (string) ContentBlock::where('page', $path)->where('op', 'add')->findOrFail($id)->html;
         } else {
-            $html = (string) collect($this->analysis($path, $request)['blocks'])->firstWhere('hash', (string) $request->query('h'))['outer'] ?? '';
+            $html = (string) (collect($this->analysis($path, $request)['blocks'])->firstWhere('hash', (string) $request->query('h'))['outer'] ?? '');
             abort_if($html === '', 404);
         }
         $out = [];
