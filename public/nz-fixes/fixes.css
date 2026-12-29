@@ -259,3 +259,15 @@ a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-he
 
 /* privacy policy: the phone and email links inside the paragraph are underlined (colour alone does not set them apart) */
 .elementor-element-a06ce88 a{text-decoration:underline}
+
+/* main menu: the current page and the hovered item are shown with white text and an orange underline instead of orange text,
+   which cannot be read over the hero photo (the header is see-through at the top of the home page) */
+.elementskit-navbar-nav > li > a.ekit-menu-nav-link.active,
+.elementskit-navbar-nav > li.current-menu-item > a.ekit-menu-nav-link,
+.elementskit-navbar-nav > li > a.ekit-menu-nav-link:hover,
+.elementskit-navbar-nav > li > a.ekit-menu-nav-link:focus-visible,
+.elementskit-navbar-nav > li:hover > a.ekit-menu-nav-link {
+  color: #fff !important;
+  text-decoration: underline; text-decoration-color: #ea9216; text-decoration-thickness: 3px; text-underline-offset: 8px;
+}
+.elementskit-navbar-nav > li:hover > a .elementskit-submenu-indicator { color: #fff !important; }
