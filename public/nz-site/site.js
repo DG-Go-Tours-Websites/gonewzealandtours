@@ -1,39 +1,54 @@
 /* Cookie banner + cookie-free visitor counting (replaces the Cookie Notice plugin; see app/Http/Controllers/TrackController.php) */
 (function () {
-  // The page's orange is darkened for readable text on light backgrounds (App\Support\Brand). On the dark navy parts of the page the
-  // original lighter orange is the readable one, so text, borders and icons that are the new orange on a dark background go back to it.
-  function lightOnDark() {
-    var NEW = 'rgb(177, 90, 0)', OLD = '#ea9216';
-    function lum(c) { var m = c.match(/[\d.]+/g); if (!m) return 1; var v = m.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
-    function bgOf(e) {
-      for (var a = e; a && a.nodeType === 1; a = a.parentElement) {
-        var cs = getComputedStyle(a);
-        if (cs.backgroundImage !== 'none') {
-          if (/url\(/.test(cs.backgroundImage)) return null; // a photo: leave alone
-          var g = cs.backgroundImage.match(/rgba?\([^)]*\)/); // a gradient: judge by its first colour
-          if (g) return g[0];
-        }
-        var c = cs.backgroundColor, m = c.match(/[\d.]+/g);
-        if (m && (m.length < 4 || parseFloat(m[3]) > 0.9)) return c;
+  // The page's orange is darkened for readable text on light backgrounds (App\Support\Brand). Wherever the background is dark (navy sections,
+  // drop-down panels, photos) the original lighter orange is the readable one, and a few other colours of the saved site (yellow, plain orange,
+  // pink, red) only fail on one kind of background. This looks at the colours as they are now and sets or removes a class on each element,
+  // so it can run again whenever a tab, slide or pop-up changes what sits behind the text.
+  var CLASSES = ['nz-lod-color', 'nz-lod-border', 'nz-lod-fill', 'nz-deep-color', 'nz-deep-border', 'nz-deep-fill', 'nz-red-dark', 'nz-orange-light', 'nz-gold-light', 'nz-pink-light'];
+  var GOLD = ['rgb(254, 196, 45)', 'rgb(255, 176, 0)', 'rgb(244, 206, 8)', 'rgb(181, 120, 10)', 'rgb(234, 146, 22)', 'rgb(255, 165, 0)'];
+  function lum(c) { var m = c.match(/[\d.]+/g); if (!m) return 1; var v = m.slice(0, 3).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function bgOf(e) {
+    for (var a = e; a && a.nodeType === 1; a = a.parentElement) {
+      var cs = getComputedStyle(a);
+      if (cs.backgroundImage !== 'none') {
+        if (/url\(/.test(cs.backgroundImage)) return null; // a photo
+        var g = (cs.backgroundImage.match(/rgba?\([^)]*\)/g) || []).filter(function (x) { var m = x.match(/[\d.]+/g); return m.length < 4 || parseFloat(m[3]) > 0.9; }); // a gradient: judge by its first solid colour (faint tints do not count)
+        if (g.length) return g[0];
       }
-      return 'rgb(255, 255, 255)';
+      var c = cs.backgroundColor, m = c.match(/[\d.]+/g);
+      if (m && (m.length < 4 || parseFloat(m[3]) > 0.9)) return c;
     }
-    var all = document.body.getElementsByTagName('*'), props = [['color', 'color'], ['borderTopColor', 'border-color'], ['fill', 'fill']];
+    return 'rgb(255, 255, 255)';
+  }
+  var NEW = 'rgb(177, 90, 0)';
+  function fixColors() {
+    // our own classes change the very colours tested below, so take them off first and judge the page as it was saved
+    var had = document.body.querySelectorAll('.' + CLASSES.join(',.')), prev = [], q;
+    for (q = 0; q < had.length; q++) { prev.push([had[q], CLASSES.filter(function (n) { return had[q].classList.contains(n); })]); had[q].classList.remove.apply(had[q].classList, CLASSES); }
+    var all = document.body.getElementsByTagName('*'), props = [['color', 'color'], ['borderTopColor', 'border'], ['fill', 'fill']];
     for (var i = 0; i < all.length; i++) {
-      var e = all[i], cs = getComputedStyle(e), hit = null;
-      if (e.matches('a.ekit-menu-nav-link')) continue; // the top-level menu links are handled in fixes.css
-      for (var k = 0; k < props.length; k++) if (cs[props[k][0]] === NEW) { hit = hit || []; hit.push(props[k][1]); }
-      // two other colours of the saved site that fail on one kind of background: red (the required-field star) on navy, plain orange (links) on white
-      if ((cs.color === 'rgb(232, 0, 0)' || cs.color === 'rgb(255, 165, 0)') && !e.classList.contains('nz-red-dark') && !e.classList.contains('nz-orange-light')) {
-        var b2 = bgOf(e);
-        if (b2) { var L2 = lum(b2); if (cs.color === 'rgb(232, 0, 0)' && L2 < 0.2) e.classList.add('nz-red-dark'); if (cs.color === 'rgb(255, 165, 0)' && L2 >= 0.2) e.classList.add('nz-orange-light'); }
+      var e = all[i];
+      if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.matches('a.ekit-menu-nav-link')) continue; // the top-level menu links are handled in fixes.css
+      var cs = getComputedStyle(e), want = [], col = cs.color, bg = null, bgDone = false;
+      function back() { if (!bgDone) { bg = bgOf(e); bgDone = true; } return bg; }
+      for (var k = 0; k < props.length; k++) {
+        if (cs[props[k][0]] !== NEW) continue;
+        var b = back();
+        if (b === null) want.push('nz-lod-' + props[k][1]); // over a photo: the light orange it was designed with
+        else if (lum(b) < 0.2) want.push('nz-lod-' + props[k][1]);
+        else if (ratio(NEW, b) < 4.5) want.push('nz-deep-' + props[k][1]);
       }
-      if (!hit) continue;
-      var bg = bgOf(e);
-      if (!bg) continue;
-      // dark background: the original light orange; a tinted light background where the new orange is still under 4.5:1: a deeper orange
-      var L = lum(bg), col = L < 0.2 ? OLD : ((L + 0.05) / (lum(NEW) + 0.05) < 4.5 ? '#8f4a00' : null);
-      if (col) hit.forEach(function (p) { e.classList.add(col === OLD ? 'nz-lod-' + p.replace('-color', '') : 'nz-deep-' + p.replace('-color', '')); });
+      if (col === 'rgb(232, 0, 0)') { var b1 = back(); if (b1 && lum(b1) < 0.2) want.push('nz-red-dark'); }
+      else if (col === 'rgb(252, 165, 165)') { var b2 = back(); if (b2 && ratio(col, b2) < 4.5) want.push('nz-pink-light'); }
+      else if (GOLD.indexOf(col) >= 0) {
+        var b3 = back();
+        if (b3 && lum(b3) >= 0.2 && ratio(col, b3) < 4.5) want.push(col === 'rgb(255, 165, 0)' && ratio('rgb(177, 90, 0)', b3) >= 4.5 ? 'nz-orange-light' : 'nz-gold-light');
+      }
+      for (var c = 0; c < CLASSES.length; c++) {
+        var has = e.classList.contains(CLASSES[c]), need = want.indexOf(CLASSES[c]) >= 0;
+        if (need && !has) e.classList.add(CLASSES[c]); else if (!need && has) e.classList.remove(CLASSES[c]);
+      }
     }
   }
   // Hover and focus colours that the page's stylesheets write as the (now darker) orange: where the element sits on a dark background,
@@ -67,11 +82,14 @@
     if (extra.length) { var st = document.createElement('style'); st.textContent = extra.join('\n'); document.head.appendChild(st); }
   }
   function whenIdle() {
-    (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(function () {
-      lightOnDark(); darkHoverRules();
+    setTimeout(function () {
+       fixColors(); darkHoverRules();
       // pop-ups, forms and menus are built by scripts after the page has loaded: look again when new parts appear
-      var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(lightOnDark, 700); }).observe(document.body, { childList: true, subtree: true });
-    });
+      var t, mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 250); });
+      function watch() { mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'aria-selected', 'aria-hidden', 'hidden', 'open'] }); }
+      function run() { mo.disconnect(); try { fixColors();} catch (e) { /* never break the page */ } watch(); }
+      watch();
+    }, 400);
   }
   if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
 

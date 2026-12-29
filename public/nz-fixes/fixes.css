@@ -264,6 +264,9 @@ a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-he
    which cannot be read over the hero photo (the header is see-through at the top of the home page) */
 .elementskit-navbar-nav > li > a.ekit-menu-nav-link.active,
 .elementskit-navbar-nav > li.current-menu-item > a.ekit-menu-nav-link,
+.elementskit-navbar-nav > li.current-menu-ancestor > a.ekit-menu-nav-link,
+.elementskit-navbar-nav > li.current-menu-parent > a.ekit-menu-nav-link,
+.elementskit-navbar-nav > li.current_page_ancestor > a.ekit-menu-nav-link,
 .elementskit-navbar-nav > li > a.ekit-menu-nav-link:hover,
 .elementskit-navbar-nav > li > a.ekit-menu-nav-link:focus-visible,
 .elementskit-navbar-nav > li:hover > a.ekit-menu-nav-link {
@@ -274,3 +277,6 @@ a[href^="tel:"],a[href^="mailto:"]{display:inline-flex;align-items:center;min-he
 
 /* home hero: the three figures (120 locations, 89 tours, 15 guides) are pale grey on a photo: white with a soft shadow */
 .elementor-element-013ec6b .elementor-icon-list-text{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* countdown (private tours): white digits and labels on light grey boxes */
+.elementor-countdown-digits,.elementor-countdown-label{color:#183448!important}
