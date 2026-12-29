@@ -18,14 +18,9 @@
 .nz-skip { position: absolute; left: 8px; top: -60px; z-index: 100000; background: #0f2230; color: #fff !important; padding: 12px 18px; border-radius: 6px; font: 600 16px/1.2 sans-serif; text-decoration: none; transition: top .15s; }
 .nz-skip:focus { top: 8px; }
 
-/* Phones: a slimmer cookie banner (about half the height) and bigger tap areas for small links.
+/* Phones: bigger tap areas for small links.
    The ::after areas grow the tappable zone only; they do not change the layout. */
 @media (max-width: 767px) {
-  #cookie-notice .cookie-notice-container { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 8px 44px 8px 12px !important; }
-  #cookie-notice #cn-notice-text { flex: 1 1 100%; font-size: 12px !important; line-height: 1.35 !important; margin: 0 !important; }
-  #cookie-notice .cn-buttons-container { display: flex; gap: 8px; margin: 0 !important; }
-  #cookie-notice .cn-button { margin: 0 !important; padding: 6px 14px !important; font-size: 13px !important; line-height: 1.2 !important; min-height: 32px; }
-  #cookie-notice .cn-close-icon { width: 32px !important; height: 32px !important; }
   .elementor-heading-title a, .elementor-post-info__terms-list-item, .elementor-icon-list-item a, .elementor-nav-menu a.elementor-item, .elementor-button-link { position: relative; }
   .elementor-heading-title a::after, .elementor-post-info__terms-list-item::after, .elementor-icon-list-item a::after, .elementor-nav-menu a.elementor-item::after { content: ""; position: absolute; inset: -4px -4px; }
   a[href^="mailto:"], a[href^="tel:"], .nav-next a, .post > a, a.elementor-item, a.elementor-button-link, .elementor-post-info__terms-list-item, .elementor-icon-list-item a, .elementor-heading-title a { padding-top: 4px !important; padding-bottom: 4px !important; margin-top: -4px; margin-bottom: -4px; }
@@ -92,13 +87,6 @@
 /* carousel dots: visible rest state, solid active state */
 .swiper-pagination-bullet{background:#b4c3cf!important;opacity:1!important;height:7px!important;border-radius:4px}
 .swiper-pagination-bullet.swiper-pagination-bullet-active{background:#ea9216!important}
-/* cookie notice: a small card in the corner instead of a full-width bar over the page */
-@media (min-width:768px){
-#cookie-notice.cn-position-bottom{left:16px!important;right:auto!important;bottom:86px!important;width:440px!important;min-width:0!important;max-width:calc(100vw - 32px)!important;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.3);overflow:hidden}
-#cookie-notice .cookie-notice-container{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 44px 16px 18px!important;text-align:left}
-#cookie-notice #cn-notice-text{font-size:14px;line-height:1.45}
-#cookie-notice .cn-close-icon{top:10px!important;right:10px!important;opacity:.9}
-}
 /* quiz: white card all the way round (no navy edge), season tiles with room for the icon and label */
 #nf-form-3-cont{background:#fff!important}
 #nf-form-3-cont li label{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:130px}

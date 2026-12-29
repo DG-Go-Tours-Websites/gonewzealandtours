@@ -11,6 +11,7 @@ Route::post('/wp-admin/admin-ajax.php', FormController::class)->middleware('thro
 
 // Public pages need no session or cookies (nothing on them is per-visitor), which also lets browsers and CDNs cache them.
 $noSession = [\Illuminate\Session\Middleware\StartSession::class, \Illuminate\View\Middleware\ShareErrorsFromSession::class, \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class];
+Route::post('/nz-t', \App\Http\Controllers\TrackController::class)->middleware('throttle:track')->withoutMiddleware($noSession)->name('track');
 Route::get('/robots.txt', [\App\Http\Controllers\SeoFilesController::class, 'robots'])->withoutMiddleware($noSession);
 Route::get('/sitemap.xml', [\App\Http\Controllers\SeoFilesController::class, 'sitemap'])->withoutMiddleware($noSession);
 

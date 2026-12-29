@@ -1,0 +1,11 @@
+/* Cookie banner (replaces the Cookie Notice plugin): a small card in the bottom-left corner, same colours as before */
+#nz-cookie{position:fixed;left:16px;bottom:86px;z-index:99998;width:440px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:16px 18px;border-radius:14px;background:#183448;color:#fff;font:14px/1.45 Poppins,Montserrat,Arial,sans-serif;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+#nz-cookie[hidden]{display:none}
+#nz-cookie p{margin:0 0 12px}
+#nz-cookie a{color:#fff;text-decoration:underline}
+#nz-cookie .nzc-btns{display:flex;flex-wrap:wrap;gap:8px}
+#nz-cookie button{cursor:pointer;border:2px solid #ea9216;border-radius:6px;padding:8px 18px;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;min-height:40px}
+#nz-cookie .nzc-yes{background:#ea9216;color:#fff}
+#nz-cookie .nzc-no{background:transparent;color:#fff}
+#nz-cookie button:focus-visible,#nz-cookie a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:767px){#nz-cookie{left:8px;right:8px;bottom:8px;width:auto;max-width:none;padding:10px 12px;font-size:12px;border-radius:10px}#nz-cookie p{margin-bottom:8px}#nz-cookie button{padding:6px 14px;font-size:13px;min-height:34px}}

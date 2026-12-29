@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Enquiry;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
@@ -34,7 +36,10 @@ class DashboardController extends Controller
         $recaptcha = (SiteSetting::get('recaptcha_site_key') ?: config('nz.recaptcha.site_key')) && (SiteSetting::secret('recaptcha_secret_key') ?: config('nz.recaptcha.secret_key'));
         $ghl = (SiteSetting::secret('ghl_api_token') ?: config('nz.ghl.token')) && (SiteSetting::get('ghl_location_id') ?: config('nz.ghl.location_id'));
 
+        $visitors = Schema::hasTable('page_views') ? $this->visitors($days) : null;
+
         return view('admin.dashboard', [
+            'visitors' => $visitors,
             'days' => $days,
             'total' => $rows->count(),
             'newInPeriod' => $statuses['new'],
@@ -58,5 +63,31 @@ class DashboardController extends Controller
                 ['ok' => Enquiry::where('ghl_status', 'failed')->count() === 0, 'title' => 'No failed GoHighLevel syncs', 'fix' => route('admin.enquiries.index'), 'hint' => 'Some enquiries did not reach GoHighLevel.'],
             ],
         ]);
+    }
+
+    /** Page views and unique visitors from the cookie-free counter (App\Http\Controllers\TrackController). */
+    private function visitors(int $days): array
+    {
+        $pv = fn () => DB::table('page_views');
+        $thisMonth = now()->format('Y-m');
+        $stat = fn (string $m) => ['views' => $pv()->where('month', $m)->count(), 'unique' => $pv()->where('month', $m)->distinct()->count('visitor')];
+        $from = now()->subDays($days - 1)->toDateString();
+        $perDay = array_fill_keys(array_map(fn ($i) => now()->subDays($days - 1 - $i)->toDateString(), range(0, $days - 1)), 0);
+        foreach ($pv()->where('day', '>=', $from)->selectRaw('day, count(distinct visitor) as n')->groupBy('day')->get() as $r) { $perDay[(string) $r->day] = (int) $r->n; }
+        $months = [];
+        for ($i = 11; $i >= 0; $i--) { $m = now()->startOfMonth()->subMonths($i)->format('Y-m'); $months[$m] = $stat($m); }
+
+        return [
+            'now' => $stat($thisMonth),
+            'last' => $stat(now()->startOfMonth()->subMonth()->format('Y-m')),
+            'today' => $pv()->where('day', now()->toDateString())->distinct()->count('visitor'),
+            'period' => $pv()->where('day', '>=', $from)->distinct()->count('visitor'),
+            'perDay' => $perDay,
+            'months' => $months,
+            'pages' => $pv()->where('day', '>=', $from)->selectRaw('path, count(*) as n')->groupBy('path')->orderByDesc('n')->limit(6)->pluck('n', 'path'),
+            'referrers' => $pv()->where('day', '>=', $from)->whereNotNull('referrer')->selectRaw('referrer, count(*) as n')->groupBy('referrer')->orderByDesc('n')->limit(6)->pluck('n', 'referrer'),
+            'mobile' => $pv()->where('day', '>=', $from)->where('device', 'mobile')->count(),
+            'all' => $pv()->where('day', '>=', $from)->count(),
+        ];
     }
 }

@@ -53,6 +53,8 @@ class MirrorOptimizer
         // the skip link (#content) needs a focusable target
         $html = preg_replace('~(<(?:main|div)\b(?![^>]*tabindex)[^>]*\sid="content")~i', '$1 tabindex="-1"', $html, 1) ?? $html;
 
+        // 2b. the Cookie Notice plugin (stylesheet, settings, script and banner markup): replaced by public/nz-site (cookie banner + visitor counting)
+        $html = preg_replace(['~<link\b[^>]*cookie-notice-front-css[^>]*>~i', '~<script\b[^>]*id=["\']cookie-notice-front-js-before["\'][^>]*>.*?</script>~is', '~<script\b[^>]*cookie-notice/js/front\.min\.js[^>]*></script>~i', '~<div id="cookie-notice".*?<!-- / Cookie Notice plugin -->~is'], '', $html) ?? $html;
         // 2a. the same trackers' no-JavaScript fallbacks (a 1x1 picture from facebook.com/tr, googletagmanager.com/ns ...)
         $html = preg_replace('~<noscript>(?:(?!</noscript>).)*?(?:facebook\.com/tr|googletagmanager\.com/ns|bat\.bing\.com|clarity\.ms|powerstarsbuilding\.com)(?:(?!</noscript>).)*?</noscript>~is', '', $html) ?? $html;
         // 2. + 3. trackers out, heavy third-party widgets after the first interaction
@@ -159,8 +161,11 @@ class MirrorOptimizer
         // 7. fixes (css + js) and the interaction loader
         $v = max((int) @filemtime(public_path('nz-fixes/fixes.js')), (int) @filemtime(public_path('nz-fixes/fixes.css')));
         if (! self::off('fx')) { $head .= self::off('crit') ? '<link rel="stylesheet" href="/nz-fixes/fixes.css?v='.$v.'">' : '<style>'.@file_get_contents(public_path('nz-fixes/fixes.css')).'</style>'; }
+        $v2 = max((int) @filemtime(public_path('nz-site/site.js')), (int) @filemtime(public_path('nz-site/site.css')));
+        $head .= '<link rel="stylesheet" href="/nz-site/site.css?v='.$v2.'">';
         $loader = '<script>'.file_get_contents(public_path('nz-fixes/loader.js')).'</script>'
-            .(self::off('fx') ? '' : '<script src="/nz-fixes/fixes.js?v='.$v.'" defer></script>');
+            .(self::off('fx') ? '' : '<script src="/nz-fixes/fixes.js?v='.$v.'" defer></script>')
+            .'<script src="/nz-site/site.js?v='.$v2.'" defer></script>';
 
         if (request()->query('nzdelay')) {
             $html = preg_replace_callback('~<script\b([^>]*)>(.*?)</script>~is', function ($m) {
