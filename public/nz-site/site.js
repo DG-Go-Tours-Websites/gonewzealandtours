@@ -22,9 +22,6 @@
     for (var i = 0; i < all.length; i++) {
       var e = all[i], cs = getComputedStyle(e), hit = null;
       if (e.matches('a.ekit-menu-nav-link')) continue; // the top-level menu links are handled in fixes.css
-      // a dark box (navy section, drop-down panel): everything inside it that takes the theme's orange (hover and active colours too) gets the lighter one
-      var own = cs.backgroundColor, om = own.match(/[\d.]+/g);
-      if (om && (om.length < 4 || parseFloat(om[3]) > 0.9) && lum(own) < 0.2) e.classList.add('nz-dark');
       for (var k = 0; k < props.length; k++) if (cs[props[k][0]] === NEW) { hit = hit || []; hit.push(props[k][1]); }
       if (!hit) continue;
       var bg = bgOf(e);
