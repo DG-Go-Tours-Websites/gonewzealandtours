@@ -10,7 +10,7 @@ class SeoFilesController extends Controller
     public function robots()
     {
         $origin = request()->getSchemeAndHttpHost();
-        $txt = config('nz.noindex')
+        $txt = \App\Support\Indexing::off()
             ? "User-agent: *\nDisallow: /\n"
             : "User-agent: *\nDisallow: /admin\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: $origin/sitemap.xml\n";
 

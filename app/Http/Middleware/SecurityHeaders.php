@@ -21,10 +21,10 @@ class SecurityHeaders
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $response->headers->set('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'");
         // HSTS only on the real site: staging hostnames and local testing keep working over plain http.
-        if ($request->isSecure() && ! config('nz.noindex')) {
+        if ($request->isSecure() && ! \App\Support\Indexing::off()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000');
         }
-        if (config('nz.noindex')) {
+        if (\App\Support\Indexing::off()) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
         if ($request->is('admin*')) {

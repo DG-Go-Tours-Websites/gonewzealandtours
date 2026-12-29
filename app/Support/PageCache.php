@@ -24,7 +24,7 @@ class PageCache
     {
         $files = [
             app_path('Support/MirrorOptimizer.php'), app_path('Support/MirrorPage.php'), app_path('Support/ContentOverrides.php'),
-            app_path('Support/ContentFixes.php'), app_path('Support/CardImages.php'), app_path('Support/AltText.php'), app_path('Support/Brand.php'), app_path('Support/A11y.php'), app_path('Support/LegalFixes.php'), resource_path('mirror-snippets/alt-text.json'), app_path('Support/SeoTags.php'), app_path('Http/Controllers/MirrorController.php'),
+            app_path('Support/ContentFixes.php'), app_path('Support/CardImages.php'), app_path('Support/AltText.php'), app_path('Support/Brand.php'), app_path('Support/A11y.php'), app_path('Support/Indexing.php'), app_path('Support/LegalFixes.php'), resource_path('mirror-snippets/alt-text.json'), app_path('Support/SeoTags.php'), app_path('Http/Controllers/MirrorController.php'),
             public_path('nz-fixes/fixes.css'), public_path('nz-fixes/fixes.js'), public_path('nz-site/site.js'), public_path('nz-site/site.css'),
             public_path('nz-mobile/mobile-packages.css'), public_path('nz-mobile/mobile-packages.js'),
             \App\Support\MirrorPage::file($path) ?: '',
@@ -34,7 +34,7 @@ class PageCache
             $m .= ($f !== '' ? (int) @filemtime($f) : 0).'|';
         }
 
-        return md5($m.Cache::rememberForever(self::TOKEN, fn () => bin2hex(random_bytes(8))).config('nz.noindex'));
+        return md5($m.Cache::rememberForever(self::TOKEN, fn () => bin2hex(random_bytes(8))).json_encode(config('nz.noindex')).json_encode(config('nz.production_hosts')));
     }
 
     private static function file(string $path, string $origin): string

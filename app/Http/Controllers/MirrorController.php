@@ -52,6 +52,11 @@ class MirrorController extends Controller
             $html = \App\Support\LegalFixes::apply($html, $path);
             // Share previews and structured data, built from the page's final title and description.
             $html = \App\Support\SeoTags::add($html, $path, request()->getSchemeAndHttpHost());
+            // Staging, local and pre-launch addresses are never indexed (App\Support\Indexing): a robots meta tag on every page, plus the X-Robots-Tag header.
+            if (\App\Support\Indexing::off()) {
+                $html = preg_replace('~<meta[^>]+name=["\']robots["\'][^>]*>~i', '', $html);
+                $html = preg_replace('~</head>~i', '<meta name="robots" content="noindex, nofollow"></head>', $html, 1);
+            }
             // The saved HTML carries the original site's reCAPTCHA key, which only works on the original domain. Use ours.
             if ($key = \App\Services\Recaptcha::siteKey()) {
                 $html = str_replace('6LdO4HUsAAAAAAINMCCLTixdCWIbGhdJ0DHDgv2E', $key, $html);
