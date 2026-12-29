@@ -8,14 +8,14 @@
     <div><label class="a-label" for="alt">Description for screen readers (optional)</label><input class="a-input" id="alt" name="alt" maxlength="200"></div>
     <button class="a-btn">Upload</button>
 </form>
-<form method="POST" action="{{ route('admin.media.import') }}" class="mb-4 flex flex-wrap items-center gap-3">@csrf<button class="a-btn-ghost">Add existing images</button><span class="text-sm text-gray-600">Lists pictures that were uploaded or imported before this screen existed. Safe to press again.</span></form>
+<form method="POST" action="{{ route('admin.media.import') }}" class="mb-4 flex flex-wrap items-center gap-3">@csrf<button class="a-btn-ghost">Add existing images</button><span class="text-sm text-gray-600">Lists the website's pictures and anything uploaded before this screen existed. Safe to press again.</span></form>
 <form method="GET" class="mb-4 flex gap-2"><label class="sr-only" for="q">Search</label><input class="a-input" id="q" name="q" value="{{ $q }}" placeholder="Search by file name or description"><button class="a-btn-ghost">Search</button></form>
 @if ($items->isEmpty())
     <p class="a-card text-sm text-gray-600">No images yet. Images uploaded anywhere in the admin (content, packages, testimonials) appear here.</p>
 @else
 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
     @foreach ($items as $m)
-        @php $url = '/storage/'.$m->path; $thumb = '/storage/'.($m->variants[480] ?? $m->variants['480'] ?? $m->path); @endphp
+        @php $url = $m->url(); $thumb = $m->thumbUrl(); @endphp
         <div class="a-card !p-3">
             <a href="{{ $url }}" target="_blank" rel="noopener"><img src="{{ $thumb }}" alt="{{ $m->alt }}" loading="lazy" class="mb-2 h-36 w-full rounded object-cover"></a>
             <p class="mb-2 text-xs text-gray-600">{{ $m->width }} &times; {{ $m->height }} &middot; {{ $m->created_at?->format('j M Y') }}</p>
@@ -27,7 +27,7 @@
                 <button class="a-btn-ghost !py-1">Save</button>
             </form>
             <input class="a-input mt-2 text-xs" readonly value="{{ $url }}" aria-label="Image address" onfocus="this.select()">
-            <form method="POST" action="{{ route('admin.media.destroy', $m) }}" class="mt-2" onsubmit="return confirm('Delete this image for good? Any page using it will lose its picture.')">@csrf @method('DELETE')<button class="a-btn-danger !py-1">Delete</button></form>
+            <form method="POST" action="{{ route('admin.media.destroy', $m) }}" class="mt-2" onsubmit="return confirm('{{ $m->isSite() ? 'Take this picture off the list? The picture itself stays on the website.' : 'Delete this image for good? Any page using it will lose its picture.' }}')">@csrf @method('DELETE')<button class="a-btn-danger !py-1">{{ $m->isSite() ? 'Remove from list' : 'Delete' }}</button></form>
         </div>
     @endforeach
 </div>

@@ -56,7 +56,12 @@ class MediaController extends Controller
 
     public function destroy(Media $media, MediaService $service)
     {
-        foreach (($media->variants ?: [$media->path]) as $p) {
+        if ($media->isSite()) { // a picture the website itself uses: only the list entry goes
+            $media->delete();
+
+            return back()->with('status', 'Removed from the list. The picture is still on the website.');
+        }
+        foreach (array_unique(array_merge([$media->path], array_values((array) $media->variants))) as $p) {
             $service->delete($p);
         }
         $media->delete();

@@ -82,9 +82,18 @@ class AdminAccessTest extends TestCase
             Storage::disk('public')->put($f, $png);
         }
         $this->actingAs($this->admin(), 'admin');
-        $this->post('/admin/media/import')->assertSessionHas('status', 'Added 2 existing images to the library.');
-        $this->assertSame(2, Media::count());
+        $this->post('/admin/media/import')->assertSessionHas('status');
+        $this->assertSame(1, Media::where('path', 'like', 'media/pic%')->count());
+        $this->assertSame(1, Media::where('path', 'content/2026/01/solo.png')->count());
+        $site = Media::where('path', 'like', 'wp-content/uploads/%')->first();
+        $this->assertNotNull($site, 'the website pictures are listed');
+        $this->assertTrue($site->isSite());
+        $this->assertStringStartsWith('/wp-content/uploads/', $site->url());
+        $before = Media::count();
         $this->assertSame('media/pic-abc-1280.webp', Media::where('path', 'like', 'media/pic%')->first()->path);
         $this->post('/admin/media/import')->assertSessionHas('status', 'Every image in storage is already listed.');
+        $this->assertSame($before, Media::count());
+        $this->delete('/admin/media/'.$site->id);
+        $this->assertFileExists(public_path($site->path), 'the website picture itself is kept');
     }
 }
