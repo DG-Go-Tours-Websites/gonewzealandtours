@@ -28,7 +28,7 @@
       if (!bg) continue;
       // dark background: the original light orange; a tinted light background where the new orange is still under 4.5:1: a deeper orange
       var L = lum(bg), col = L < 0.2 ? OLD : ((L + 0.05) / (lum(NEW) + 0.05) < 4.5 ? '#8f4a00' : null);
-      if (col) hit.forEach(function (p) { e.style.setProperty(p, col, 'important'); });
+      if (col) hit.forEach(function (p) { e.classList.add(col === OLD ? 'nz-lod-' + p.replace('-color', '') : 'nz-deep-' + p.replace('-color', '')); });
     }
   }
   function whenIdle() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(lightOnDark); }

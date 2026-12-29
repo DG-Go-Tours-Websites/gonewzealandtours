@@ -9,3 +9,13 @@
 #nz-cookie .nzc-no{background:transparent;color:#fff}
 #nz-cookie button:focus-visible,#nz-cookie a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:767px){#nz-cookie{left:8px;right:8px;bottom:8px;width:auto;max-width:none;padding:10px 12px;font-size:12px;border-radius:10px}#nz-cookie p{margin-bottom:8px}#nz-cookie button{padding:6px 14px;font-size:13px;min-height:34px}}
+
+/* orange on a dark background goes back to the original lighter orange (set by site.js); a deeper orange on tinted light ones */
+.nz-lod-color{color:#ea9216!important}
+.nz-lod-border{border-color:#ea9216!important}
+.nz-lod-fill{fill:#ea9216!important}
+.nz-deep-color{color:#8f4a00!important}
+.nz-deep-border{border-color:#8f4a00!important}
+.nz-deep-fill{fill:#8f4a00!important}
+/* when the pointer is on (or keyboard focus is in) a button or link its own hover style takes over again: white text on the dark orange */
+a:hover .nz-lod-color,a:hover.nz-lod-color,a:focus-visible .nz-lod-color,a:focus-visible.nz-lod-color,button:hover .nz-lod-color,button:hover.nz-lod-color,button:focus-visible .nz-lod-color,button:focus-visible.nz-lod-color{color:#fff!important}
