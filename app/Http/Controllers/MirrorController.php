@@ -48,6 +48,10 @@ class MirrorController extends Controller
             $html = ContentOverrides::apply($html, $path);
             // Contact details, banner figures and heading outline (App\Support\ContentFixes).
             $html = \App\Support\ContentFixes::apply($html);
+            // The reviews section, built from Admin > Testimonials (App\Support\Reviews).
+            if (! in_array('reviews', explode(',', (string) request()->query('nzoff', '')), true)) {
+                $html = \App\Support\Reviews::apply($html, $path);
+            }
             // Corrections to the privacy policy and terms (App\Support\LegalFixes).
             $html = \App\Support\LegalFixes::apply($html, $path);
             // Share previews and structured data, built from the page's final title and description.

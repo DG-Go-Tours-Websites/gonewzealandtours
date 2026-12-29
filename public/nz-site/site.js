@@ -55,6 +55,25 @@
     document.documentElement.classList.remove('nz-fixing');
     headingOrder();
   }
+  // Reviews slider (4 or more reviews): the arrows move one screenful, and are switched off at the ends
+  function reviewSliders() {
+    var wraps = document.querySelectorAll('[data-nz-slider]');
+    Array.prototype.forEach.call(wraps, function (w) {
+      var tr = w.querySelector('.nz-reviews'), pv = w.querySelector('.nz-reviews-prev'), nx = w.querySelector('.nz-reviews-next');
+      if (!tr || w.getAttribute('data-ready')) return;
+      w.setAttribute('data-ready', '1');
+      function state() { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; }
+      function go(dir) { tr.scrollBy({ left: dir * tr.clientWidth, behavior: 'smooth' }); }
+      pv.addEventListener('click', function () { go(-1); });
+      nx.addEventListener('click', function () { go(1); });
+      tr.addEventListener('scroll', state, { passive: true });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+      window.addEventListener('resize', state);
+      state();
+    });
+  }
+  reviewSliders();
+
   // Heading order: a heading may only be one level deeper than the visible heading before it. Where the saved page jumps further, give the
   // heading the level that fits (aria-level; nothing changes visually). Hidden headings (other breakpoints, closed pop-ups) do not count.
   function headingOrder() {

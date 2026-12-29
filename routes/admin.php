@@ -54,7 +54,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('faqs', [FaqController::class, 'index'])->name('faqs.index');
 
         Route::get('testimonials', [TestimonialController::class, 'index'])->name('testimonials.index');
+        Route::post('testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
         Route::put('testimonials', [TestimonialController::class, 'update'])->name('testimonials.update');
+        Route::delete('testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->name('testimonials.destroy');
 
         Route::get('quiz', [QuizController::class, 'index'])->name('quiz.index');
         Route::put('quiz', [QuizController::class, 'update'])->name('quiz.update');

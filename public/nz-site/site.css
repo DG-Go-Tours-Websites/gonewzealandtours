@@ -29,3 +29,26 @@ a:hover .nz-lod-color,a:hover.nz-lod-color,a:focus-visible .nz-lod-color,a:focus
 
 /* no colour animation while the readable colours are being applied (otherwise buttons fade from the saved colour after load) */
 html.nz-fixing *,html.nz-fixing *::before,html.nz-fixing *::after{transition:none!important}
+
+/* Reviews section (App\Support\Reviews): 3 or fewer = a centred row, 4 or more = a slider */
+.nz-reviews{display:flex;gap:24px;width:100%}
+.nz-review{display:flex;box-sizing:border-box}
+.nz-review>*{width:100%;height:auto;box-sizing:border-box}
+.nz-reviews--row{flex-wrap:wrap;justify-content:center;align-items:stretch}
+.nz-reviews--row>.nz-review{flex:1 1 300px;max-width:calc((100% - 48px)/3)}
+.nz-reviews-wrap{position:relative;width:100%;padding:0 52px;box-sizing:border-box}
+.nz-reviews--slider{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch}
+.nz-reviews--slider::-webkit-scrollbar{display:none}
+.nz-reviews--slider>.nz-review{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+.nz-reviews--slider:focus-visible{outline:2px solid #183448;outline-offset:4px}
+.nz-reviews-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#183448;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.nz-reviews-btn:hover{background:#b15a00}
+.nz-reviews-btn:focus-visible{outline:2px solid #b15a00;outline-offset:2px}
+.nz-reviews-btn[disabled]{opacity:.35;cursor:default;background:#183448}
+.nz-reviews-prev{left:0}.nz-reviews-next{right:0}
+.nz-avatar{display:inline-flex;align-items:center;justify-content:center;width:55px;height:55px;border-radius:50%;background:#183448;color:#fff;font-weight:600;font-size:20px}
+@media (max-width:900px){
+  .nz-reviews--row>.nz-review{flex:1 1 100%;max-width:520px}
+  .nz-reviews--slider>.nz-review{flex:0 0 100%}
+  .nz-reviews-wrap{padding:0 44px}
+}
