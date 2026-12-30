@@ -1,0 +1,32 @@
+Plugin,Version,Status on live site,What it is for,Decision,Where it stands on the new site
+Advanced Custom Fields PRO,6.7.0.2,Active,Custom fields on packages / team / pages,Covered,Admin screens for packages / team / testimonials / FAQs / page content
+All-in-One WP Migration and Backup,7.115,Active,Export / import the whole WordPress site,Drop,Replaced by git deploy on Hostinger
+All-in-One WP Migration Pro,1.47,Active,Extension for storage and cloud backups,Drop,Replaced by git deploy on Hostinger
+Better Search Replace,1.4.10,Active,Find and replace in the database (URL changes),Drop,Not needed; no WordPress database
+Classic Editor,1.6.7,Active,Old WordPress editor,Drop,Not needed
+Cookie Notice & Compliance for GDPR / CCPA,2.5.11,Active,Cookie banner,To confirm,Legal text rewritten; banner not yet verified
+Custom Post Type UI,1.18.3,Active,"Registers Packages, Team, Package Reviews, Locations, Tour types",Drop,Structure lives in saved pages and admin
+Duplicate Page,4.5.6,Active,Copy posts and pages,Drop,Not needed
+Dynamic.ooo - Dynamic Content for Elementor,3.4.4,Active,Dynamic widgets for Elementor,Drop,Saved pages already contain the output
+Dynamic.ooo - Dynamic Shortcodes,1.7.1,Active,Dynamic values / shortcodes,Drop,Saved pages already contain the output
+DynamicConditions,1.7.5,Active,Show / hide widgets by condition,Drop,Saved pages already contain the output
+Elementor,4.4.4,Active,Page builder,Drop,Saved pages already contain the output; edit in admin
+Elementor Pro,4.2.2,Active,"Theme builder, popups, forms",Drop,Saved pages already contain the output; popups kept
+ElementsKit Lite,4.6.0,Active,"Header / footer builder, mega menu, widgets",Drop,Saved pages already contain the output
+GSheetConnector For Ninja Forms,2.0.2,Active,Sends form submissions to Google Sheets,To implement,Google Sheets lead sync (needs a Sheet and service-account key)
+HandL UTM Grabber,2.9.21,Active,Captures UTM values into forms,To implement,First-party UTM cookie
+Hostinger Hub,3.0.11,Active,Hostinger onboarding / hosting tools,Drop,Not needed
+ManageWP - Worker,4.9.39,Active,Remote management and backups,Drop,Replaced by git deploy
+Ninja Forms,3.15.6,Active,"Contact, enquiry, quote, quiz and newsletter forms",Built,Forms render from saved copy; our handler stores each enquiry
+Ninja Forms - Conditional Logic,3.1.1,Active,Show / hide form fields,Built,Kept in the saved form definitions
+Ninja Forms - Layout & Styles,3.0.30,Active,Form layout and styling,Built,Kept in the saved form definitions
+Ninja Forms - Multi-Part Forms,3.0.27,Active,Multi-step forms (quiz),Built,Kept in the saved form definitions
+Ninja Forms - Webhooks,3.0.8,Active,Sends submissions to GoHighLevel,Built,GHL integration built; needs Location ID then ghl:test
+Popup Maker,1.25.1,Inactive,Popups,Drop,Quote and Escorted popups already kept
+SheetLink Forms,1.11.0,Inactive,Sends form data to Google Sheets,Drop,Replaced by the Sheets sync to be built
+Simple History,5.29.0,Active,Audit log of changes,Built,Admin history / trash / restore
+WordPress Importer,0.9.5,Active,Import WordPress export files,Drop,Not needed
+WP Fastest Cache,1.5.7,Active,Page caching,Built,Page cache + serve-time optimizer + lazy-load
+WP File Manager,8.0.7,Active,File manager in admin,Drop,Not needed
+WP Mail SMTP,4.7.1,Active,Sends site email through SMTP,Partly built,Enquiry email + nz:mail-test built; real SMTP not set up
+WPCode Lite,2.4.0,Active,Header / footer scripts and code snippets (tracking),To implement,"GTM, GA4, Ads, Meta, UET tracking"

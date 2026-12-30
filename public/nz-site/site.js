@@ -143,6 +143,53 @@
     d.cookie = KEY + '=' + v + '; max-age=' + (v === 'yes' ? 31536000 : 15552000) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
   }
 
+  // UTM capture (replaces the HandL UTM Grabber plugin). The campaign tags in the address (utm_*, gclid, fbclid, msclkid) go into the forms'
+  // hidden fields so each enquiry says which advert or link it came from. They are only remembered for 90 days, across pages, after
+  // the visitor accepts cookies; without that, a form still gets the tags of the page it is on.
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid'];
+  var UTM_LABELS = { 'utm source': 'utm_source', 'utm medium': 'utm_medium', 'utm campaign': 'utm_campaign', 'utm term': 'utm_term', 'utm content': 'utm_content', 'utm gclid': 'gclid' };
+  function utmNow() {
+    var o = {}, q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return o; }
+    UTM.forEach(function (k) { var v = q.get(k); if (v) o[k] = v.slice(0, 200); });
+    return o;
+  }
+  function utmSaved() {
+    var m = d.cookie.match(/(?:^|; )nz_utm=([^;]+)/);
+    try { return m ? JSON.parse(decodeURIComponent(m[1])) : {}; } catch (e) { return {}; }
+  }
+  function utmKeep(o) {
+    if (!Object.keys(o).length) return;
+    d.cookie = 'nz_utm=' + encodeURIComponent(JSON.stringify(o)) + '; max-age=7776000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function utmValues() {
+    var now = utmNow(), has = Object.keys(now).length > 0;
+    if (get() === 'yes') { if (has) utmKeep(now); return has ? now : utmSaved(); }
+    if (get() === 'no' && d.cookie.indexOf('nz_utm=') > -1) d.cookie = 'nz_utm=; max-age=0; path=/; SameSite=Lax'; // declined: forget an older tag
+    return now;
+  }
+  function putField(id, v) {
+    try { var m = window.nfRadio && nfRadio.channel('fields').request('get:field', id); if (m) m.set('value', v); } catch (e) {}
+    var el = d.getElementById('nf-field-' + id); if (el) el.value = v;
+  }
+  function fillForms() {
+    var vals = utmValues();
+    (window.nfForms || []).forEach(function (f) {
+      (f.fields || []).forEach(function (x) {
+        if (x.type !== 'hidden') return;
+        var l = String(x.label || '').replace(/<[^>]*>/g, '').trim().toLowerCase();
+        if (UTM_LABELS[l]) putField(x.id, vals[UTM_LABELS[l]] || '');
+        else if (l === 'url source') putField(x.id, location.origin + location.pathname); // the saved copy holds a wrong baked path here
+      });
+    });
+  }
+  if (window.jQuery) jQuery(d).on('nfFormReady', fillForms);
+  window.addEventListener('load', function () { setTimeout(fillForms, 800); });
+  d.addEventListener('nz-consent', function (e) {
+    if (e.detail === 'yes') utmKeep(utmNow());
+    else d.cookie = 'nz_utm=; max-age=0; path=/; SameSite=Lax';
+  });
+
   // 1. page view (no cookies; counts only once the tab is actually visible)
   function count() {
     var body = 'p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(d.referrer || '');

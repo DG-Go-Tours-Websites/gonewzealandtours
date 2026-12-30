@@ -55,6 +55,10 @@ class MirrorOptimizer
 
         // 2b. the Cookie Notice plugin (stylesheet, settings, script and banner markup): replaced by public/nz-site (cookie banner + visitor counting)
         $html = preg_replace(['~<link\b[^>]*cookie-notice-front-css[^>]*>~i', '~<script\b[^>]*id=["\']cookie-notice-front-js-before["\'][^>]*>.*?</script>~is', '~<script\b[^>]*cookie-notice/js/front\.min\.js[^>]*></script>~i', '~<div id="cookie-notice".*?<!-- / Cookie Notice plugin -->~is'], '', $html) ?? $html;
+        // 2c. the HandL UTM Grabber plugin (its cookie library, settings and script): replaced by the UTM filler in public/nz-site/site.js
+        if (! self::off('utm')) {
+            $html = preg_replace(['~<script\b[^>]*handl-utm-grabber/js/[^>]*></script>~i', '~<script\b[^>]*id=["\']handl-utm-grabber-js-extra["\'][^>]*>.*?</script>~is'], '', $html) ?? $html;
+        }
         // 2a. the same trackers' no-JavaScript fallbacks (a 1x1 picture from facebook.com/tr, googletagmanager.com/ns ...)
         $html = preg_replace('~<noscript>(?:(?!</noscript>).)*?(?:facebook\.com/tr|googletagmanager\.com/ns|bat\.bing\.com|clarity\.ms|powerstarsbuilding\.com)(?:(?!</noscript>).)*?</noscript>~is', '', $html) ?? $html;
         // 2. + 3. trackers out, heavy third-party widgets after the first interaction
