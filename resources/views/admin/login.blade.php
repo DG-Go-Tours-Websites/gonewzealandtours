@@ -95,6 +95,9 @@
 
             <label class="remember"><input type="checkbox" name="remember" value="1"> Keep me signed in on this device</label>
             <button class="btn" id="submit"><span id="submit-text">Sign in</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            @if (\App\Http\Controllers\Admin\GoogleLoginController::enabled())
+            <p style="text-align:center;margin:18px 0 0"><a class="site-link" style="color:var(--navy);border-color:#9fb0bd" href="{{ route('admin.google') }}">Sign in with Google</a></p>
+            @endif
         </form>
     </main>
 </div>
