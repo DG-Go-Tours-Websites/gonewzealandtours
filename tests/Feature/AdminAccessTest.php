@@ -116,8 +116,14 @@ class AdminAccessTest extends TestCase
     public function test_each_team_member_gets_their_own_admin_user(): void
     {
         $this->actingAs($this->admin(), 'admin');
-        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.com', 'password' => 'long-enough-pass-1', 'password_confirmation' => 'long-enough-pass-1'])->assertSessionHasNoErrors();
-        $this->assertDatabaseHas('admin_users', ['email' => 'sam@example.com']);
+        $pw = 'long-enough-pass-1';
+        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.com', 'password' => $pw])->assertRedirect('/admin/users');
+        $sam = AdminUser::where('email', 'sam@example.com')->firstOrFail();
+        $this->assertDatabaseHas('revisions', ['type' => 'admin_user', 'action' => 'created', 'subject_id' => $sam->id]);
+        $this->put('/admin/users/'.$sam->id, ['name' => 'Sam Two', 'email' => 'sam@example.com', 'password' => ''])->assertRedirect('/admin/users');
+        $this->assertSame('Sam Two', $sam->fresh()->name);
+        $this->delete('/admin/users/'.$sam->id)->assertRedirect('/admin/users');
+        $this->assertSoftDeleted('admin_users', ['id' => $sam->id]);
     }
 
     public function test_existing_images_in_storage_can_be_added_to_the_library(): void

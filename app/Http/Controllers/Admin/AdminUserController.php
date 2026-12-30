@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminUser;
+use App\Support\History;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
 
